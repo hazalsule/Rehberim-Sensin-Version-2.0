@@ -1,0 +1,172 @@
+.content{
+    &.advice{
+        background-image: url(/assets/img/mobile/bg/blue.webp);
+        background-repeat: no-repeat;
+        width: 100%;
+        height: auto;
+        padding-bottom: 1rem;
+        h1{
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 30px;
+            text-align: center;
+            color: $blue;
+            margin-bottom: 1rem;
+        }
+        .sub-title{
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            line-height: 18px;
+            display: block;
+            text-align: center;
+            color:  $light-blue;
+            margin-bottom: 1.9rem;
+        }
+        .card{
+            margin: 0 0rem 1.5rem 0rem;
+            width: 45% !important;
+            height: 45% !important;
+            max-width: 200px;
+            max-height: 200px;
+            display: inline-block;
+            min-width: 144px;
+            min-height: 144px;
+            aspect-ratio: 3/3;
+            .packages-card{
+                width: 100%;
+                height: 100%;
+                padding: 1.2rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                span{
+                    font-size: 0.6rem;
+                    line-height: 14px;
+                }
+                .icon{
+                    &:before{
+                        width: 3.5rem;
+                        height: 3.5rem;
+                    }
+                }
+            }
+        }
+    }
+    &.packages{
+        .card{
+            border-radius: 35px;
+            box-shadow: 0px 4px 40px rgba(0, 0, 0, 0.16);
+            padding: 1.5rem 1.2rem;
+            border-color: transparent;
+            background-color: $white;
+            margin-bottom: 2rem;
+            margin: 0 1rem 1.25rem 1rem !important;
+            width: inherit !important;
+            height: inherit !important;
+            min-width: none;
+            min-height: none;
+            max-width: none;
+            max-height: none;
+            aspect-ratio: 0 !important;
+            .packages-card{
+                padding: 1.125rem 1rem !important;
+                width: 144px !important;
+                height: 144px !important;
+            }
+            .name{
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                .icon{
+                    padding-bottom: 0.75rem;
+                    &:before{
+                        width: 2.5rem;
+                        height: 2.5rem;
+                        background-color: $blue;
+                        margin-right: 0;
+                    }
+                }
+                span{
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    line-height: 14px;
+                    text-align: center;
+                    color: $blue;
+                    display: block;
+                }
+            }
+            .border-bottom{
+                border-bottom: 2px solid !important;
+                border-color: $blue !important;
+                width: 100%;
+                padding: 0 0 1.5rem 0;
+            }
+            .description{
+                p{
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    line-height: 20px;
+                    text-align: left;
+                    color: $blue;
+                    display: block;
+                    padding-top: 1.5rem;
+                }
+            }
+        }
+        .modal-body{
+            .name{
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding-bottom: 2rem;
+                .icon{
+                    padding-bottom: 1.25rem;
+                    &:before{
+                        width: 2.5rem;
+                        height: 2.5rem;
+                        background-color: $blue;
+                        margin-right: 0;
+                    }
+                }
+                span{
+                    font-size: 0.7rem;
+                    font-weight: 600;
+                    line-height: 14px;
+                    text-align: center;
+                    color: $blue;
+                    display: block;
+                }
+            }
+            ul{
+                text-align: center;
+                margin-bottom: 1rem;
+                li{
+                    span{
+                        font-size: 0.7rem;
+                        font-weight: 600;
+                        line-height: 15px;
+                        text-align: center;
+                        color: $blue;
+                        display: block;
+                    }
+                }
+            }
+            p{
+                font-size: 0.7rem;
+                font-style: italic;
+                font-weight: 500;
+                text-align: center;
+                color: $blue;
+                display: block;
+            }
+            .btn-primary{
+                margin-top: 2.7rem;
+                padding: 0.5rem 2.5rem !important;
+            }
+        }
+    }
+}

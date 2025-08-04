@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--<html lang="[Kod-Lang]" [Kod-Rtl]>-->
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
+     <!--
+    <link rel="shortcut icon" href="[Kod-Site-Favicon]"/>
+    [Kod-Meta]
+    [Kod-RichSnippets]
+	  [Kod-Css]-->    
+    <!--Ek Css-->
+
+    <!--Yayında alınmayacak kodlar -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/assets/css/style.min.css">
+    <title>Rehberim Sensin</title>
+  </head>
+  <body>
+    <div class="container-fluid px-0 inner-page">
+        <!--partial:_header-counter-page-->
+        <main>
+            <!--RenderBody-->
+        </main>
+        <!--partial:_footer-->
+    </div>
+  </body>
+  <script>
+    function updateCountdown(targetDate) {
+      const currentDate = new Date();
+      const difference = targetDate - currentDate;
+      const isContiue = difference > 0;
+      const days = isContiue ? Math.floor(difference / (1000 * 60 * 60 * 24)) : 0;
+      const hours = isContiue ? Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)) : 0;
+      const minutes = isContiue ? Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)) : 0;
+      const seconds = isContiue ? Math.floor((difference % (1000 * 60)) / 1000) : 0;	
+      return { isContiue, days, hours, minutes, seconds };
+    }
+  
+    document.addEventListener("DOMContentLoaded", (event) => {
+      // Örnek 2
+      const sinavTarihi2 = new Date('2025-06-14T10:15:00');
+  
+      function makeDouble(v) {
+        if(v < 10) {
+          return '0' + v;
+        }
+        return v;
+      }
+  
+      var countdownInterval2 = setInterval(function() {	
+        const t2 = updateCountdown(sinavTarihi2);
+        if(t2.isContiue) {
+          document.getElementById("countdown2").innerHTML = 
+            "<span class=\"day\">" + makeDouble(t2.days) + "</span>" + 
+            "<span class=\"hour\">" + makeDouble(t2.hours) + "</span>" + 
+            "<span class=\"minute\">" + makeDouble(t2.minutes) + "</span>" + 
+            "<span class=\"second\">" + makeDouble(t2.seconds) + "</span>";
+        }
+        else {
+          document.getElementById("countdown2").innerHTML = "Sınav Tarihi Geldi!";
+        }	
+      }, 1000);
+    });
+  </script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="/assets/js/bootstrap/bootstrap.bundle.min.js"></script>
+  <script type="text/javascript" src="/assets/js/app.js"></script>
+  <script src="/js/app.js"></script>
+  <!--Ek JS-->
+
+  <!--[Kod-OzelTag]-->
+</html>

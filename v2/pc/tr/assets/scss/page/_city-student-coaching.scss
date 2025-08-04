@@ -1,0 +1,155 @@
+.content{
+    &.city-student-coaching{
+        &.advice{
+            background-image: none !important;
+        }
+        width: 100%;
+        height: 100%;
+        min-height: 2080px;
+        background-image: url(/assets/img/bg/full-secreen-pink-blue.webp) !important;
+        background-repeat: no-repeat;
+        background-size: cover;
+        padding-top: 5rem;
+        .box {
+            text-align: center;
+            width: 100%;
+            min-height: 116px;
+            display: flex;
+            border-radius: 20px;
+            color: #6d4796;
+            padding: 1.5rem .5rem;
+            margin: 2.5%;
+            background: #f0f5fd;
+            filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.16));
+            border: none;
+            transition: all .3s ease-out;
+            align-items: center;
+            justify-content: center;
+            &:hover {
+                text-align: center;
+                border-radius: 20px;
+                filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.16));
+                border: none;
+                transition: all .3s ease-out;
+                background-color: #6d4796;
+                color: #fff;
+                cursor: pointer;
+                span{
+                    color: $white;
+                }
+            }
+            span {
+                color: #000;
+                font-weight: 600;
+            }
+        }
+        h1{
+            font-weight: 600;
+            font-size: 3rem;
+            letter-spacing: -0.02em;
+            line-height: 72px;
+            color: $purple;
+            text-align: center;
+            display: block;
+            margin-bottom: 3rem;
+        }
+        h2, h3, h4{
+            font-size: 2rem;
+            font-weight: 600;
+            color: #a35fc1;
+        }
+        .advice{
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        .card{
+            background: transparent;
+            border-radius: 40px;
+            margin: 3rem 0 4rem;
+            .packages-card{
+                display: block;
+                width: 370px;
+                height: 370px;
+                padding: 5rem;
+                border: 2px solid #3854a2;
+                border-radius: 35px;
+                background: #fff;
+                color: #3854a2;
+                transition: all .2s ease-in;
+                .icon{
+                    &::before{
+                        width: 5.5rem;
+                        height: 5.5rem;
+                        background-color: #3854a2;
+                        margin-right: 0;
+                        margin-bottom: 1.5rem;
+                    }
+                }
+                span {
+                    font-size: 1.5rem;
+                    font-weight: 600;
+                    line-height: 34px;
+                    text-align: center;
+                    display: block;
+                }
+                &:hover {
+                    background-color: #3854a2;
+                    border: 2px solid #3854a2;
+                    color: #fff;
+                    i{
+                        &::before{
+                            background-color: #fff;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width:1220px){
+    .content{
+        &.city-student-coaching{
+            .advice{
+                .card{
+                    a{
+                        width: 290px;
+                        height: 290px;
+                        padding: 2.5rem;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        span{
+                            font-size: 1rem;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+@media (max-width:992px){
+    .content{
+        &.city-student-coaching{
+            h1{
+                font-size: 2rem;
+                line-height: 50px;
+                margin: 2rem !important;
+            }
+            .advice{
+                display: flex;
+                justify-content: center;
+                margin-top: 3rem;
+                flex-direction: column !important;
+                align-items: center;
+                .card{
+                    margin: 0 0rem 1.5rem 0rem;
+                    min-width: 144px;
+                    min-height: 144px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,343 @@
+.content{
+    &.how-are-we-progressing{
+        background-image: url(/assets/img/bg/full-screen-blue.webp);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center 0px;
+        width: 100%;
+        // height: auto;
+        padding-top: 2rem;
+        height: 100%;
+        overflow: hidden;
+        // padding-bottom: 3rem;
+        .aside{
+            margin: 0 0 4rem 1rem !important;
+        }
+        h1{
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 72px;
+            color: $blue;
+            text-align: center;
+            display: block;
+            margin-bottom: 4rem;
+        }
+        .ag-timeline-card_point-box {
+            display: inline-block;
+            margin: 4rem 14px 0 -28px;
+            .ag-timeline-card_point {
+                height: 65px;
+                width: 65px;
+                line-height: 65px;
+                // border: 3px solid #FF0;
+                // background-color: #1d1d1b;
+                text-align: center;
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: $white;
+                -webkit-border-radius: 50%;
+                -moz-border-radius: 50%;
+                border-radius: 50%;
+            }
+        }
+        .ag-timeline {
+            display: inline-block;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            position: relative;     
+            img {
+                max-width: 100%;
+            }
+            .ag-timeline_line {
+                width: 3px;
+                position: absolute;
+                top: 2px;
+                left: 50%;
+                bottom: 125px !important;
+                overflow: hidden;
+                background-size: 3px 20px, 100% 20px;
+                background-image: linear-gradient(to bottom, #000 60%, transparent 40%);
+                -webkit-transform: translateX(-50%);
+                -moz-transform: translateX(-50%);
+                -ms-transform: translateX(-50%);
+                -o-transform: translateX(-50%);
+                transform: translateX(-50%);
+            }
+            .ag-timeline_list{
+                .ag-timeline-card_box {
+                    // padding: 0 0 20px 50%;
+                    padding: 0 0 0px 50%;
+                }
+                .ag-timeline_item{
+                    // height: 500px;
+                    .ag-timeline-card_meta-box {
+                        display: inline-block;
+                        position: relative;
+                        /* top: 5rem; */
+                        .ag-timeline-card_meta {
+                            background-repeat: no-repeat;
+                            padding: 1rem 0 0 3rem;
+                            .content{
+                                h3{
+                                    text-align: left;
+                                    margin-bottom: 1rem;
+                                    font-size: 1.25rem;
+                                    font-weight: 700;
+                                    line-height: 28px;
+                                }
+                                p{
+                                    width: 400px;
+                                    height: 220px;
+                                    position: relative;
+                                    font-size: 1rem;
+                                    font-weight: 500;
+                                    line-height: 26px;
+                                    color: $black;
+                                    text-align: left;
+                                }
+                            }
+                        }
+                    }
+                    .ag-timeline-card_item {
+                        display: inline-block;
+                        opacity: 0;
+                        -webkit-border-radius: 6px;
+                        -moz-border-radius: 6px;
+                        border-radius: 6px;
+                        -webkit-box-shadow: 0 0 0 0 rgba(0,0,0,.5);
+                        -moz-box-shadow: 0 0 0 0 rgba(0,0,0,.5);
+                        -o-box-shadow: 0 0 0 0 rgba(0,0,0,.5);
+                        box-shadow: 0 0 0 0 rgba(0,0,0,.5);
+                        -webkit-transition: -webkit-transform .5s, opacity .5s;
+                        -moz-transition: -moz-transform .5s, opacity .5s;
+                        -o-transition: -o-transform .5s, opacity .5s;
+                        transition: transform .5s, opacity .5s;
+                        position: relative;
+                        .ag-timeline-card_img {
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+        }
+        .ag-timeline_item {
+            margin: 4rem 0 0px;
+            position: relative;
+            height: 400px;
+            &.recognition{
+                .ag-timeline-card_point{
+                    background-color: #a35fc1;
+                }
+                .ag-timeline-card_meta{
+                    background-image: url(/assets/img/how-is-it-progressing/path/recognition.png);
+                    background-repeat: no-repeat;
+                    height: 245px;
+                    .content{
+                        padding-right: 3rem;
+                        width: 425px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 165px;
+                        h3{
+                            color: #a35fc1;
+                        }
+                    }
+                }
+                .ag-timeline-card_item{
+                    bottom: 21rem;
+                    left: 11rem;
+                }
+                .ag-timeline-card_meta-box{
+                    // top: 5rem;
+                    bottom: 2.5rem;
+                }
+            }
+            &.analysis{
+                margin: 0 !important;
+                height: 300px;
+                .ag-timeline-card_point{
+                    background-color: #7e4d94;
+                }
+                .ag-timeline-card_meta{
+                    background-image: url(/assets/img/how-is-it-progressing/path/analysis.png);
+                    background-repeat: no-repeat;
+                    background-position: right;
+                    height: 245px;
+                    .content{
+                        padding-right: 3rem;
+                        width: 425px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 165px;
+                        h3{
+                            color: #7e4d94;
+                        }
+                    }
+                }
+                .ag-timeline-card_meta-box{
+                    bottom: 3rem;
+                }
+                .ag-timeline-card_item{
+                    bottom: 25rem;
+                    right: 11rem;
+                }
+            }
+            &.correct-learning{
+                margin: 0 !important;
+                height: 380px;
+                .ag-timeline-card_point{
+                    background-color: #5b4495;
+                }
+                .ag-timeline-card_meta{
+                    background-image: url(/assets/img/how-is-it-progressing/path/correct-learning.png);
+                    background-repeat: no-repeat;
+                    height: 245px;
+                    .content{  
+                        padding-right: 3rem;
+                        width: 425px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 165px;
+                        h3{
+                            color: #5b4495;
+                        }
+                    }
+                }
+                .ag-timeline-card_item{
+                    bottom: 23rem;
+                    left: 11rem;
+                }
+                .ag-timeline-card_meta-box{
+                    bottom: 3rem;
+                }
+            }
+            &.plan-program{
+                margin: 0 !important;
+                height: 300px;
+                .ag-timeline-card_point{
+                    background-color: #5ec4e5;
+                }
+                .ag-timeline-card_meta{
+                    background-image: url(/assets/img/how-is-it-progressing/path/plan.png);
+                    background-repeat: no-repeat;
+                    background-position: right;
+                    height: 265px;
+                    .content{
+                        padding-right: 3rem;
+                        width: 425px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 165px;
+                        h3{
+                            color: #5ec4e5;
+                        }
+                    }
+                }
+                .ag-timeline-card_item{
+                    bottom: 28rem;
+                    right: 4rem;
+                }
+                .ag-timeline-card_meta-box{
+                    bottom: 3rem;
+                }
+            }
+            &.professional-follow-up{
+                margin: 0 !important;
+                .ag-timeline-card_point{
+                    background-color: #3b89c4;
+                }
+                .ag-timeline-card_meta{
+                    background-image: url(/assets/img/how-is-it-progressing/path/professional.png);
+                    background-repeat: no-repeat;
+                    height: 245px;
+                    .content{  
+                        padding-right: 3rem;
+                        width: 425px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 165px;
+                        h3{
+                            color: #3b89c4;
+                        }
+                    }
+                }
+                .ag-timeline-card_item{
+                    bottom: 25rem;
+                    left: 10rem;
+                }
+                .ag-timeline-card_meta-box{
+                    bottom: 3rem;
+                }
+            }
+            &.net-increase{
+                margin: 0 !important;
+                .ag-timeline-card_point{
+                    background-color: #3854a2;
+                }
+                .ag-timeline-card_meta{
+                    background-image: url(/assets/img/how-is-it-progressing/path/net-increase.png);
+                    background-repeat: no-repeat;
+                    background-position: right;
+                    height: 265px;
+                    .content{
+                        padding-right: 3rem;
+                        width: 425px;
+                        display: flex;
+                        flex-direction: column;
+                        height: 165px;
+                        h3{
+                            color: #3854a2;
+                        }
+                    }
+                }
+                .ag-timeline-card_item{
+                    bottom: 28rem;
+                    right: 4rem;
+                }
+                .ag-timeline-card_meta-box{
+                    bottom: 3rem;
+                }
+            }
+        }
+        .ag-timeline_item:nth-child(2n) {
+            text-align: right;
+            // display: flex;
+            // justify-content: end;
+            // flex-direction: row;
+        }
+        .ag-timeline_item:nth-child(2n) .ag-timeline-card_box {
+            // padding: 0 50% 20px 0;
+            padding: 0 50% 0px 0;
+        }
+        .ag-timeline_item:nth-child(2n) .ag-timeline-card_point-box {
+            margin: 0 -28px 0 14px;
+        }
+        .ag-timeline_item:nth-child(2n+1) .ag-timeline-card_item {
+            -webkit-transform: translateX(-200%);
+            -moz-transform: translateX(-200%);
+            -ms-transform: translateX(-200%);
+            -o-transform: translateX(-200%);
+            transform: translateX(-200%);
+        }
+        .ag-timeline_item:nth-child(2n) .ag-timeline-card_item {
+            -webkit-transform: translateX(200%);
+            -moz-transform: translateX(200%);
+            -ms-transform: translateX(200%);
+            -o-transform: translateX(200%);
+            transform: translateX(200%);
+            /* right: 10rem; */
+        }
+        .js-ag-active.ag-timeline_item:nth-child(2n+1) .ag-timeline-card_item,
+        .js-ag-active.ag-timeline_item:nth-child(2n) .ag-timeline-card_item {
+            opacity: 1;
+            -webkit-transform: translateX(0);
+            -moz-transform: translateX(0);
+            -ms-transform: translateX(0);
+            -o-transform: translateX(0);
+            transform: translateX(0);
+            /* right: 10rem; */
+        }
+    }
+}

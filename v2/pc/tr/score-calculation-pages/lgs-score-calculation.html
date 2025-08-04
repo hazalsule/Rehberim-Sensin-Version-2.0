@@ -1,0 +1,419 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="LGS Puan Hesaplama" page="score-calculation-lgs">
+    <div class="content score-calculation">
+        <h1 class="text-center">
+            LGS Puan Hesaplama
+        </h1>
+        <div class="container-xxl">
+            <div class="row">
+                <div class="col-lg-3">
+                <div class="menu">
+                    <ul>
+                    <li class="active">
+                        <a href="/lgs-puan-hesaplama">
+                        <span>LGS PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/dgs-puan-hesaplama">
+                        <span>DGS PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/kpss-puan-hesaplama">
+                        <span>KPSS PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/ales-puan-hesaplama">
+                        <span>ALES PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                        </a>
+                    </li>
+                    </ul>
+                </div>
+                </div>
+                <div class="col-lg-9" id="calc-area">
+                <div class="accordion" id="accordionLgs">
+                    <!-- TÜrkçe -->
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTurkish">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTurkish" aria-expanded="true" aria-controls="collapseTurkish">
+                        1. Türkçe (20 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseTurkish" class="accordion-collapse collapse show" aria-labelledby="headingTurkish" data-bs-parent="#accordionLgs">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="turkishTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="turkishFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateLgs()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <!-- TC İnkılap Tarihi ve Atatürkçülük -->
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingInkılap">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInkılap" aria-expanded="true" aria-controls="collapseInkılap">
+                        2. TC İnkılap Tarihi ve Atatürkçülük (10 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseInkılap" class="accordion-collapse collapse" aria-labelledby="headingInkılap" data-bs-parent="#accordionLgs">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="inkilapTrue" data-min="0" data-max="10">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="inkilapFalse" data-min="0" data-max="10">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateLgs()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <!-- Din Kültürü -->
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingReligionCulture">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReligionCulture" aria-expanded="true" aria-controls="collapseReligionCulture">
+                        3. Din Kültürü ve Ahlak Bilgisi (10 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseReligionCulture" class="accordion-collapse collapse" aria-labelledby="headingReligionCulture" data-bs-parent="#accordionLgs">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="religionCultureTrue" data-min="0" data-max="10">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="religionCultureFalse" data-min="0" data-max="10">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateLgs()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <!-- Yabancı Dil -->
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingLanguage">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLanguage" aria-expanded="true" aria-controls="collapseLanguage">
+                        4. Yabancı Dil (10 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseLanguage" class="accordion-collapse collapse" aria-labelledby="headingLanguage" data-bs-parent="#accordionLgs">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="languageTrue" data-min="0" data-max="10">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="languageFalse" data-min="0" data-max="10">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateLgs()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <!-- Matematik -->
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingMath">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMath" aria-expanded="true" aria-controls="collapseMath">
+                        4. Matematik (20 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseMath" class="accordion-collapse collapse" aria-labelledby="headingMath" data-bs-parent="#accordionLgs">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="mathTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="mathFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateLgs()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <!-- Fen Teknoloji -->
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingScience">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseScience" aria-expanded="true" aria-controls="collapseScience">
+                        5. Fen Teknoloji (20 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseScience" class="accordion-collapse collapse" aria-labelledby="headingScience" data-bs-parent="#accordionLgs">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="scienceTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="scienceFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateLgs()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <article class="card-bg">
+                    <figure>
+            <div class="image">
+                <img src="[Kod-Sayfa-Gorsel]" alt="[Kod-Sayfa-Baslik]" width="800px" height="450px">
+            </div>
+            </figure>
+                    <p>
+                    LGS, "Liseye Geçiş Sınavı"nın kısaltmasıdır. Türkiye'de, 8. sınıf öğrencilerinin ortaokuldan liseye geçişlerinde kullanılan bir sınav sistemidir. ÖSYM değil, MEB (Millî Eğitim Bakanlığı) tarafından düzenlenir.
+                    </p>
+                    <p>
+                    LGS, öğrencilerin liselerdeki yerleştirme işlemleri için kullanılan puanın hesaplanmasında önemli bir role sahiptir. LGS puanı, 8. sınıf öğrencilerinin sınavdaki başarılarına ve aynı zamanda 6, 7 ve 8. sınıflarda elde ettikleri yılsonu başarı puanlarına dayanarak hesaplanır.
+                    </p>
+                    <p>
+                    Liselere Geçiş Sınavı (LGS), Türkiye’de ortaokuldan liseye geçiş yapacak öğrenciler için hayati bir önem taşır. Sınavın sonuçları, öğrencilerin hangi okullara yerleşebileceğini belirleyen yüzdelik dilimleri ve puanları hesaplamak için kullanılır. Ancak bu puanların nasıl hesaplandığını anlamak, hem öğrenciler hem de veliler için karmaşık bir süreç olabilir. Puan hesaplaması, doğru stratejiler geliştirmek ve sınav başarısını artırmak için kritik bir unsurdur.
+                    </p>
+                    <h2 style="color: #000;">LGS Puan Hesaplama Nasıl Yapılır?</h2>
+                    <p>LGS puan hesaplama işlemi, sınavda yer alan testlerden elde edilen doğru ve yanlış sayıları kullanılarak yapılır. Sınavda her dersin farklı bir katsayı değeri vardır, bu yüzden her doğru cevap farklı bir etkiye sahiptir. LGS sonuçlarının açıklanması sonrasında, öğrencilerin aldıkları puanlar, yerleştirme puanı olarak bilinen "LGS puanı" ile değerlendirilir. Bu puan, öğrencinin tercih ettiği okullara başvurusunda büyük rol oynar.
+            </p>
+            <p>Sınavda yanıtlanan her sorunun doğru cevabı öğrencinin LGS puanına pozitif katkı sağlarken, yanlış cevaplar net puanın düşmesine neden olabilir. Öğrencinin net puanı, toplam doğru cevaplarından, yanlış cevaplarının dörtte birinin çıkarılmasıyla hesaplanır.
+            </p>
+            <p>Net sayılar hesaplandıktan sonra, her dersin katsayıları kullanılarak puan hesaplanır. Örneğin, Matematik testinden elde edilen net sayısı, daha yüksek bir katsayı ile çarpılırken, Türkçe testinden elde edilen net sayısı farklı bir katsayı ile çarpılır. Bu şekilde her ders için elde edilen puanlar toplanarak, öğrencinin toplam LGS puanı bulunur.
+            </p>
+                    <h2 style="color: #000;">Rehberim Sensin LGS Yüzdelik Dilimli Hesaplama Motoru Ne İşe Yarar?</h2>
+            <p>LGS sonuçları açıklandıktan sonra, öğrenciler puanlarını öğrendikleri gibi yüzdelik dilimlerini de öğrenmek isterler. Yüzdelik dilim, öğrencinin Türkiye genelinde diğer adaylar arasında hangi sıralamada yer aldığını gösteren bir orandır. Yüzdelik dilim hesaplama motorları, bu işlemi otomatik olarak yapar ve öğrencilerin yerleştirme şanslarını daha net bir şekilde görmelerine yardımcı olur.
+            </p>
+            <p>Rehberim Sensin gibi platformlarda sunulan yüzdelik dilim hesaplama motoru, öğrencilerin elde ettikleri puanlara göre hangi yüzdelik dilime düştüklerini öğrenmelerini sağlar. Bu da onların hangi okullara yerleşme ihtimalleri olduğunu anlamalarına yardımcı olur. Bu araçlar ayrıca önceki yılların verilerini de baz alarak öğrencinin hangi okullara başvuru yapabileceğine dair tahminlerde bulunabilir.
+                    </p>      
+                    <h2 style="color: #000;">LGS Puan Hesaplama Formülü Nedir?</h2>
+                    <p>LGS (Liselere Geçiş Sınavı) puanını hesaplamak için MEB tarafından belirlenen bir formül kullanılır. İşte genel bir örneği:</p>
+                    <p><strong>İlk olarak netlerinizi hesaplayın:</strong></p>
+                    <p>Net = (Doğru Sayısı) − (Yanlış Sayısı / 4)</p>
+                    <p><strong>Sonra, puanı hesaplayın:</strong></p>
+                    <p><strong>Her dersle ilgili ağırlıklı puanınızı hesaplamak için netleriniz alttaki tabloda belirtilen katsayılarla çarpılır.</strong></p>
+                    <figure>
+                    <img src="/contents/lgs-ders-katsayilari.webp" alt="LGS Ders Katsayıları">
+                    </figure>
+                    <p>Öğrencilerin her bir alt testine ait standart puanı (SP), o teste ait ortalama ve standart sapma kullanılarak tüm öğrencilerin ham puanlarının ortalamasını 50'ye, standart sapmasını 10'a getiren bir dönüştürme işlemi sonunda elde edilir. </p>
+                    <p>Ardından testlerin ağırlıklı standart puanları toplanarak, Toplam Ağırlıklı Standart Puan (TASP) bulunur. </p>
+                    <p>Öğrencilerin Standart sapma puanları aşağıdaki formül üzerinden hesaplanılır.</p>
+                    <figure>
+                    <img src="/contents/lgs-standart-sapma-formul.webp" alt="Standart Sapma Puan Hesaplama Formülü ">
+                    </figure>
+                    <p>“Öğrencilerin Toplam Ağırlıklı Standart Puan (TASP) Hesaplaması” da alttaki gibi yapılarak asıl formül uygulanır. </p>
+                    <figure>
+                    <img src="/contents/lgs-tasp-hesaplama.webp" alt="LGS TASP Hesaplama">
+                    </figure>
+                    <p>
+                    Hesaplanan Toplam Ağırlıklı Standart Puan, kendi içinde en küçüğü 100 ve en büyüğü 500 olan bir puan dağılımına dönüştürülecektir. Bu puanların bulunmasında aşağıdaki formül uygulanacaktır.
+                    </p>
+                    <figure>
+                    <img src="/contents/lgs-puan-hesaplama.webp" alt="LGS Puan Hesaplama Formülü">
+                    </figure>
+                    <p class="mb-0">Not:</p>
+                    <p><strong>En Küçük TASP:&nbsp;</strong>Hiçbir testi ikili ya da toplu kopya nedeniyle iptal edilmeyen öğrenciler içindeki en küçük TASP</p>
+                    <p><strong>En Büyük TASP:&nbsp;</strong>Tüm Öğrenciler İçindeki En Büyük TASP</p>
+                    <p>Benzer şekilde diğer dersler için de puanınızı hesaplayabilirsiniz. Ancak, bu formül ve katsayılar zamanla değişebileceğinden, en güncel bilgiler için MEB'in resmi web sitesini kontrol etmenizi öneririz.
+                    </p>
+                            <div class="aside">
+                    <div class="background">
+                        <div class="d-flex justify-content-between align-items-center">
+                        <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                        <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+                        </div>
+                    </div>
+                    </div>
+                    <h2 style="color: #000;">LGS Nedir?</p>
+                    <p>Liselere Geçiş Sınavı (LGS), Türkiye'de ortaokuldan liseye geçişte kullanılan merkezi bir sınav sistemidir. LGS, 8. sınıf öğrencilerinin girdiği ve aldıkları puanlarla çeşitli liselere yerleşmelerine olanak sağlayan bir sınavdır. 2018 yılında getirilen bu sistem, merkezi sınavın öğrencilerin akademik başarılarını değerlendirmek amacıyla uygulanır. LGS, öğrencilerin fen liseleri, Anadolu liseleri, sosyal bilimler liseleri ve meslek liseleri gibi farklı türdeki okullara yerleşmelerine yardımcı olur.
+                    </p>
+                    <h3>Liselere Geçiş Sınavı’nın (LGS) Eski İsimleri Nelerdir?</h3>
+                    <p>LGS'nin geçmişi uzun yıllara dayanmaktadır ve birçok isim değişikliği yaşamıştır. Önceki yıllarda, bu sınav SBS (Seviye Belirleme Sınavı) ve OKS (Ortaöğretim Kurumları Sınavı) gibi isimlerle anılmıştır. Her ne kadar ismi değişse de temel amacı hep aynı olmuştur: Öğrencilerin ortaöğretime geçişini kolaylaştırmak ve adil bir yerleştirme süreci sunmak.
+                </p> 
+                <h2 style="color: #000;">LGS Nasıl Bir Sınavdır?</h2>
+                    <p>LGS, Türkiye genelinde milyonlarca öğrencinin katıldığı ve iki oturum halinde yapılan bir sınavdır. İlk oturum, sabah saatlerinde başlar ve Türkçe, Matematik, Fen Bilimleri gibi derslerden oluşur. İkinci oturum ise daha kısa sürelidir ve genellikle Sosyal Bilgiler, Din Kültürü ve Ahlak Bilgisi ile Yabancı Dil derslerinden sorular içerir. Her testte yer alan sorular, öğrencilerin analitik düşünme becerilerini, yorumlama yeteneklerini ve temel ders bilgilerini ölçmeyi amaçlar.
+            </p>
+                    <h3>LGS'de Hangi Konular ve Sorular Çıkıyor?</h3>
+                    <p>LGS’de çıkan sorular, Milli Eğitim Bakanlığı (MEB) tarafından belirlenen müfredata dayalıdır. Özellikle Türkçe, Matematik, Fen Bilimleri gibi derslerde öğrencilerin problem çözme ve mantık yürütme becerilerini ölçen sorularla karşılaşılır. Bunun yanı sıra Din Kültürü, İnkılap Tarihi ve Atatürkçülük, Yabancı Dil gibi derslerden de soru çıkmaktadır. Her yıl yayımlanan örnek sorular ve MEB’in açıkladığı kazanım testleri, öğrencilerin sınavdaki soruların yapısı hakkında bilgi edinmelerine yardımcı olur.
+            </p>
+                    <p class="mb-0"><strong>Türkçe</strong></p>
+                    <ul>
+                    <li>Dil bilgisi konuları</li>
+                    <li>Paragraf ve metin analizi</li>
+                    <li>Sözcükte ve cümlede anlam</li>
+                    </ul>
+                    <p class="mb-0"><strong>Matematik</strong></p>
+                    <ul>
+                    <li>Rasyonel sayılar</li>
+                    <li>Üslü ve köklü ifadeler</li>
+                    <li>Cebirsel ifadeler ve özdeşlikler</li>
+                    </ul>
+                    <p class="mb-0"><strong>Fen Bilimleri</strong></p>
+                    <ul>
+                    <li>Madde ve özellikleri</li>
+                    <li>Fiziksel ve kimyasal değişimler</li>
+                    <li>Enerji</li>
+                    </ul>
+                    <p class="mb-0"><strong>İnkılap Tarihi ve Atatürkçülük</strong></p>
+                    <ul>
+                    <li>Türk İnkılâp Tarihi</li>
+                    <li>Atatürk ilke ve inkılapları</li>
+                    <li>Türkiye Cumhuriyeti tarihi ve Atatürk'ün hayatı</li>
+                    </ul>
+                    <p class="mb-0"><strong>Yabancı Dil (İngilizce, Almanca, Fransızca vb. seçenekler)</strong></p>
+                    <ul>
+                    <li>Temel dil bilgisi konuları</li>
+                    <li>Okuduğunu anlama</li>
+                    <li>Cümlede anlam</li>
+                    </ul>
+                    <p class="mb-0"><strong>Din Kültürü ve Ahlak Bilgisi</strong></p>
+                    <ul>
+                    <li>İslam'ın temel kavramları</li>
+                    <li>İslam tarihi</li>
+                    <li>Ahlaki kavramlar ve değerler</li>
+                    </ul>
+                    <p>Tüm LGS konuları ve soru dağılımları için <a href="https://www.rehberimsensin.com/lgs-konulari-ve-soru-dagilimi">tıklayınız.</a></p>
+                    <p>
+                    LGS'de bu derslerin müfredatında bulunan konulardan sorular yöneltilir. Sınav sorularını çözerken adaylara belirli bir süre verilir. Öğrencilerin başarılı olabilmeleri için bu süre zarfında soruları doğru ve hızlı bir şekilde çözmeleri gerekmektedir. Sınavın formatı ve soru sayısı her yıl MEB (Millî Eğitim Bakanlığı) tarafından belirlenir ve ilan edilir. Bu nedenle her sene için geçerli olabilecek spesifik bilgilere ulaşabilmek adına MEB'in resmi duyurularını takip etmek faydalı olacaktır.
+                    </p>
+                    <h3>2025 Yılında LGS Ne Zaman Yapılacak?</h3>
+                    <p><a href="https://www.rehberimsensin.com/lgs-ye-kac-gun-kaldi"><b>2025 LGS sınav tarihi</b></a>, Milli Eğitim Bakanlığı tarafından genellikle yılın başında duyurulur. Ancak genel olarak sınavlar, haziran ayının ilk pazar günü yapılmaktadır. LGS 2025: 1 Haziran 2025 tarihinde, Pazar günü saat 09.30'da gerçekleştirilecektir. Öğrencilerin hazırlık sürecine erken başlamaları ve bu tarihlere dikkat etmeleri, başarılı bir sınav süreci geçirmelerine yardımcı olabilir.
+            </p>
+                    <h3>Sınav Kaç Dakika Sürecek?</h3>
+                    <p>LGS, iki oturumdan oluşan bir sınavdır ve toplamda 155 dakika sürer. Birinci oturumda öğrencilere verilen süre 75 dakika iken, ikinci oturum 80 dakika olarak belirlenmiştir. Bu süreler içinde öğrenciler, toplamda 90 soruyu cevaplandırmak durumundadır.
+                    </p>
+                    <h3>LGS'de Hangi Derslerden Kaç Soru Var?</h3>
+                    
+                    <p>
+                    LGS’de iki oturum vardır. LGS sınavında, her test için belirli bir soru sayısı vardır. Türkçe, Matematik ve Fen Bilimleri testleri, öğrencilere 20’şer soru yöneltirken; Sosyal Bilgiler, Din Kültürü ve Ahlak Bilgisi ile Yabancı Dil testlerinde ise 10’ar soru yer alır. Böylece toplamda 90 soru sorulur.
+                    </p>
+                    <p>Birinci oturumda Sözel alan dersleri yer alır ve toplam 50 soru vardır.
+                    </p>
+                    <figure>
+                    <img src="/contents/lgs-birinci-oturum.webp" alt="LGS Birinci Oturum Dersleri">
+                    </figure>
+                    <p>
+                    İkinci oturumda sayısal alan dersleri yer alır ve toplam 40 soru yer alır. 
+                    </p>
+                    <figure>
+                    <img src="/contents/lgs-ikinci-oturum.webp" alt="LGS İkinci Oturum Dersleri">
+                    </figure>
+                    <h2 style="color: #000;">LGS 2025’e Nasıl Başvurulur?</h2>
+                    <p>2025 LGS başvuru süreci, genellikle sınav tarihinden birkaç ay önce başlar. Öğrenciler, başvurularını e-Okul sistemi üzerinden yapar. Bu sistem üzerinden öğrenci bilgileri otomatik olarak güncellenir ve başvuru sürecinin tamamlanması sağlanır. Sınava girecek tüm öğrencilerin e-Okul bilgilerini eksiksiz doldurması ve başvuru tarihlerini takip etmesi son derece önemlidir. Başvuru sürecinin sonunda sınav giriş belgesi çıkar ve öğrenciler bu belgeyle sınava katılır.
+                    </p>        
+                </article>
+                </div>
+                <div class="col-lg-9 hidden" id="calc-result">
+                <div class="card-bg">
+                    <div class="top d-flex justify-content-between align-items-center">
+                    <h2>LGS Puan Hesaplama Sonuçları</h2>
+                    <a href="javascript:void(0);" class="btn btn-secondary" onclick="location.reload();">Tekrar Hesapla</a>
+                    </div>
+                    <div class="result-bg">
+                    <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                    <span class="name">LGS Puanı</span>
+                    <span class="point" id="lgsPuan">231.625</span>
+                    </div>
+                    <div class="lesson-result">
+                    <ul>
+                        <li>
+                        <span class="lesson">Türkçe (20 Soru)</span>
+                        <span class="net" id="turkceNet">17.00 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">TC İnkılap Tarihi ve Atatürkçülük (10 Soru)</span>
+                        <span class="net" id="inkilapNet">0.00 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">Din Kültürü ve Ahlak Bilgisi (10 Soru)</span>
+                        <span class="net" id="dinKulturuNet">0.00 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">Yabancı Dil (10 Soru)</span>
+                        <span class="net" id="yabanciDilNet">0.00 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">Matematik (20 Soru)</span>
+                        <span class="net" id="matNet">0.00 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">Fen Teknoloji (20 Soru)</span>
+                        <span class="net" id="fenTekNet">0.00 Net</span>
+                        </li>
+                    </ul>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="aside hidden" id="aside">
+            <!-- <img src="/assets/img/bg/aside.png" alt=""> -->
+            <div class="background">
+            <div class="d-flex justify-content-between align-items-center">
+                <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+            </div>
+            </div>
+        </div>
+    </div>
+</template>

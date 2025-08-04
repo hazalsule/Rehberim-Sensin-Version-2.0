@@ -1,0 +1,72 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_inner" title="Eğitmen Ol" page="become-a-trainer">
+    <div class="content advice trainer application-form">
+        <h1>Eğitmen Ol</h1>
+        <div class="container">
+            <span class="login mb-3 d-block">Zaten danışman mısınız? <a href="https://portal.rehberimsensin.com/Login" target="_blank">Giriş Yap</a>
+            </span>
+            <form method="post" id="danismanForm" action="javascript:void(0);" enctype="multipart/form-data">
+                <input type="hidden" name="addDanismanToken" value="4cea72b8ad157806885a1421c7eb122fb82f065ba90c6b86eb968af932978d09">
+                <div class="row">
+                <div class="col-lg-6">
+                    <div class="input-field mb-4">
+                    <label for="addDanismanName" class="form-label">Ad Soyad*</label>
+                    <input type="text" class="form-control" id="addDanismanName" name="addDanismanName" required placeholder="Ad Soyad">
+                    <small id="name-error">Bu alan boş bırakılamaz.</small>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-field mb-4">
+                    <label for="addDanismanTc" class="form-label">T.C Kimlik Numarası*</label>
+                    <input type="text" class="form-control" id="addDanismanTc" name="addDanismanTc" required placeholder="T.C Kimlik Numarası" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="11">
+                    <small id="tc-error">Bu alan boş bırakılamaz.</small>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-field mb-4">
+                    <label for="addDanismaTelefon" class="form-label">Telefon*</label>
+                    <input type="tel" class="form-control" id="addDanismaTelefon" name="addDanismaTelefon" required oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="10" placeholder="(5xx) xxx xx xx">
+                    <small id="phone-error">Bu alan boş bırakılamaz.</small>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-field mb-4">
+                    <label for="addDanismanEmail" class="form-label">E-Posta Adresi*</label>
+                    <input type="email" class="form-control" id="addDanismanEmail" name="addDanismanEmail" required placeholder="E-Posta Adresi">
+                    <small id="email-error">E-posta adresi eksik veya hatalı.</small>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-field mb-4">
+                    <label for="addDanismanAciklama" class="form-label">Notunuz*</label>
+                    <textarea class="form-control" id="addDanismanAciklama" name="addDanismanAciklama" required rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="input-field mb-4">
+                    <label for="addDanismanAdres" class="form-label">Ev Adresi*</label>
+                    <textarea class="form-control" id="addDanismanAdres" name="addDanismanAdres" required rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="file-upload mb-4">
+                    <label for="fileUpload" class="form-label">CV*</label>
+                    <input class="form-control" type="file" id="account-upoadFiles" name="account-upoadFiles" required accept=".jpg, .jpeg, .png, .pdf, .doc" placeholder="CV">
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="form-check mb-4">
+                    <input class="form-check-input" type="radio" name="Kvkkbuton" id="Kvkkbuton" value="Kvkkbuton" required>
+                    <label class="form-check-label" for="Kvkkbuton">
+                        <a href="/aydinlatma-metni" title="KVKK Aydınlatma metni" target="_blank">KVKK Aydınlatma metni</a>, &nbsp; <a href="/acik-riza-metni" title="Açık Rıza Metni" target="_blank">Açık Rıza Metni</a>, &nbsp; <a href="/kullanici-sozlesmesi" title="Kullanıcı Sözleşmesi" target="_blank">Kullanıcı Sözleşmesi</a>&nbsp;ve&nbsp; <a href="/gizlilik-ve-cerez-politikasi" title="Gizlilik ve Çerez Politikası" target="_blank">Gizlilik ve Çerez Politikası</a>'nı&nbsp;okudum, anladım ve onaylıyorum. </label>
+                    </div>
+                    <div>
+                    <button type="submit" class="btn btn-secondary btnkaydetDanisman" onclick="javascript  : return formKontrol();">Başvuru Yap </a>
+                    </div>
+                </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</template>

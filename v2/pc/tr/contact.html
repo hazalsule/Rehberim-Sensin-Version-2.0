@@ -1,0 +1,49 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_inner" title="iletişim" page="contact">
+    <div class="content contact">
+        <div class="container-xl">
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="card">
+                        <form>
+                            <div class="mb-3"><input class="form-control" id="isim" name="isim" placeholder="İsim Soyisim" required="" type="text" fdprocessedid="udidme"></div>
+                            <div class="mb-3"><input class="form-control" id="eposta" name="eposta" placeholder="E-Posta Adresiniz" required="" type="text" fdprocessedid="g0rkz"></div>
+                            <div class="mb-3"><input class="form-control" id="telefon" maxlength="11" name="telefon" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="Telefon Numaranız" required="" type="text" fdprocessedid="927sq"></div>
+                            <div class="mb-3"><input class="form-control" id="konu" name="konu" placeholder="Konu" required="" type="text" fdprocessedid="wbfo4t"></div>
+                            <div class="mb-3"><textarea class="form-control" id="mesaj" name="mesaj" placeholder="Mesajınızı Yazınız" required="" rows="4"></textarea></div>
+                            <div class="form-group mb-3">
+                            <div class="form-check"><input class="form-check-input" id="acik-riza-metni" name="acik-riza-metni" required="" style="height: 1em;" type="checkbox" value="acik-riza-metni"><label class="form-check-label" for="acik-riza-metni">Kişisel Verilerimin Korunması <a href="/acik-riza-metni" style="color: red;">Açık Rıza Metnini</a> Okudum Kabul Ediyorum.</label></div>
+                            <div class="form-check"><input class="form-check-input" id="aydinlatma-metni" name="aydinlatma-metni" style="height: 1em;" type="checkbox" value="aydinlatma-metni"><label class="form-check-label" for="aydinlatma-metni">Kişisel Verilerimin Korunması <a href="/aydinlatma-metni" style="color: red;">Aydınlatma Metnini</a> Okudum Kabul Ediyorum.</label></div>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                            <div style="display:none" g-recaptcha-sitekey="6LfFyncoAAAAAKV_IHF34tFvjYEIky2Q0_xjj4ha"></div>
+                            <a class="btn btn-primary radius" form-id="1" href="javascript:void(0);" onclick="(()=>{ helper.formSubmitQuick(this, 'Bilgiler gönderildi.', 'Bilgiler Gönderilemedi!'); })()">Gönder</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>   
+                <div class="col-lg-1"></div>  
+                <div class="col-lg-6">
+                    <div class="contact-area">
+                        <div>
+                            <h1>Rehberim Sensin İletişim</h1>
+                            <p class="description">
+                                Rehberim Sensin yalnızca bilimsel araştırmalarla etkili olduğu kanıtlanmış öğrenim strateji ve tekniklerini kullanır.
+                            </p>
+                        </div>
+                        <div class="info">
+                            <h2 class="mb-2">Bize Ulaşın;</h2>
+                            <a href="tel:+905545379725"> <i class="icon phone"></i><span>+90 554 537 97 25</span></a>
+                            <a href="mailto:bilgidestek@rehberimsensin.com"> <i class="icon mail"></i><span>bilgidestek@rehberimsensin.com</span></a>
+                            <h2 class="mt-4 mb-2 fs-5 lh-base">Genel Merkez</h2>
+                            <span><i class="icon address"></i><span>Sancak Caddesi No:9 Palandöken/Erzurum</span></span>
+                            <h2 class="my-2 fs-5 lh-base">AR-GE</h2>
+                            <span><i class="icon address"></i><span>Beylikdüzü/İstanbul</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

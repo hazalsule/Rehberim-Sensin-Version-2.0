@@ -1,0 +1,270 @@
+.content{
+    &.time-counter{
+        h1{
+            font-weight: 600;
+            font-size: 2.8rem;
+            letter-spacing: -0.02em;
+            line-height: 72px;
+            color: $dark-purple;
+            text-align: center;
+            display: block;
+        }
+        .sub-title{
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            line-height: 40px;
+            text-align: center;
+            color: $subtitle-purple;
+            display: block;
+            margin-bottom: 3rem;
+        }
+        h2, h3, h4{
+            font-size: 1.8rem;
+            color: #343434;
+            font-weight: 600;
+        }
+        .buttons{
+            a{
+                font-size: 1rem;
+                font-weight: 600;
+                color: $purple-text;
+                &.btn-light{
+                    border-radius: 20px;
+                    border: 1px solid $dark-pink;
+                    color: $dark-pink;
+                    box-shadow: none;
+                    box-shadow: 0px 1px 10px rgba(178, 104, 167, 0.63);
+                    &:hover{
+                        background-color: #b268a7 !important;
+                        color: $white !important;
+                    }
+                    &:focus-visible {
+                        background-color: #b268a7 !important;
+                        color: $white !important;
+                    }
+                    &:active{
+                        background-color: #b268a7 !important;
+                        color: $white !important;
+                    }
+                }
+            }
+        }
+        ul{
+            li {
+                padding: 7px 0px 7px 45px;
+                // padding-left: 45px;
+                // margin-bottom: 1rem;
+                background-image: url(/contents/right-down-icon.svg);
+                background-repeat: no-repeat;
+                background-position: left center;
+                list-style-type: none;
+                background-size: 32px 32px; /* İkonun genişlik ve yüksekliğini ayarlar */                      
+            }
+        }
+        figure{
+            margin: 0;
+            img{
+                border-radius: 22px;
+                object-fit: cover;
+                max-height: 180px;
+                margin-bottom: 1rem;
+            }
+        }
+        .counter-review{
+            margin: 3rem 0;
+            background: linear-gradient(90deg, rgb(132 81 155) 10%, #918cbd 100%);
+            border-radius: 40px;
+            box-shadow: 0px 0px 17px 1px #737373;
+            .headline{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: $white !important;
+                font-weight: 600;
+                border-radius: 40px;
+                margin: 1rem auto 3rem;
+                padding: 2rem 2.3rem 0rem;
+                .icon-box{
+                    img{
+                        max-width: 140px;
+                        position: relative;
+                        z-index: 1;
+                    }
+                }
+                .time{
+                    background-color: $white;
+                    padding: 1rem 2rem 1rem 3rem;
+                    border-radius: 60px;
+                    // border-bottom-right-radius: 60px;
+                    box-shadow: 0px 0px 17px 1px #ddd;
+                    position: relative;
+                    left: -2rem;
+                    h2{
+                        font-size: 1.8rem;
+                        font-weight: 600;
+                        margin-bottom: 0;
+                    }
+                }
+            }
+            #countdown2{
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                width: 100%;
+                justify-content: center;
+                margin: 2rem 0;
+                padding: 0rem 2.3rem .5rem;
+                .day, .hour, .minute, .second {
+                    width: 100%;
+                    height: 100%;
+                    max-width: 230px;
+                    min-height: 80px;
+                    font-size: 1.8rem;
+                    text-align: center;
+                    color: #111;
+                    background-color: #f7f7f7;
+                    // border-left: 0;
+                    border-radius: 60px;
+                    box-shadow: 0px 0px 17px 1px #dddddd;
+                    margin: 0 37px 4.8rem;
+                    display: flex;
+                    justify-content: center;
+                    position: relative;
+                    align-items: center;
+                    // overflow: hidden;
+                }
+                .day{
+                    &::before{
+                        content: 'GÜN';
+                        padding: 1rem;	
+                        color: $white;
+                        position: absolute;
+                        // right: -4rem;
+                        bottom: -4.4rem;
+                        font-size: 1.5rem;
+                    }
+                }
+                .hour{
+                    &::before{
+                        content: 'SAAT';
+                        padding: 1rem;	
+                        color: $white;
+                        position: absolute;
+                        // right: -4rem;
+                        bottom: -4.4rem;
+                        font-size: 1.5rem;
+                    }
+                }
+                .minute{
+                    &::before{
+                        content: 'DAKİKA';
+                        padding: 1rem;	
+                        color: $white;
+                        position: absolute;
+                        // right: -4rem;
+                        bottom: -4.4rem;
+                        font-size: 1.5rem;
+                    }
+                }
+                .second{
+                    &::before{
+                        content: 'SANİYE';
+                        padding: 1rem;	
+                        color: $white;
+                        position: absolute;
+                        // right: -4rem;
+                        bottom: -4.4rem;
+                        font-size: 1.5rem;
+                    }
+                }
+            }
+            #countdown2 span:nth-of-type(1):after,
+            #countdown2 span:nth-of-type(3):after { 
+                content: ':';
+                padding: 1rem;	
+                color: $white;
+                position: absolute;
+                right: -4rem;
+                font-size: 3rem;
+            }
+            .time-title{
+                display: flex;
+                justify-content: center;
+                .box-headline{
+                    text-align: center;
+                    width: 192px;
+                    max-width: 192px;
+                    margin: 0 17px;
+                    padding: 18px 0;
+                    .title{
+                        font-size: 2rem;
+                        font-weight: 700;
+                    }
+                }
+            }
+        }
+        .card{
+            border: 2px solid #918cbd;
+            box-shadow: 0px 0px 17px 1px #959595ad;
+            color: $black;
+            align-items: flex-start;
+            padding: 2rem;
+            border-radius: 22px;
+            min-height: 120px;
+            .card-title{
+                font-size: 1.8rem;
+                font-weight: 600;
+                line-height: 1;
+                text-align: center;
+            }
+        }
+        
+    }
+}
+@media (max-width:737px) {
+    .content{
+        &.time-counter{
+            .counter-review{
+                #countdown2{
+                    .day, .hour, .minute, .second {
+                        max-width: 150px !important;
+                    }
+                }
+            }
+        }
+    }
+}
+@media (max-width:577px) {
+    .content{
+        &.time-counter{
+            .counter-review{
+                .headline{
+                    .icon-box{
+                        img{
+                            max-width: 74px !important;
+                            left: 1rem;
+                        }
+                    }
+                    .time{
+                        left: -1rem !important;
+                        h2{
+                            font-size: 1.2rem;
+                        }
+                    }
+                }
+                #countdown2{
+                    .day, .hour, .minute, .second {
+                        max-width: 70% !important;
+                        min-height: 60px !important;
+                        font-size: 1.5rem;
+                    }
+                }
+                #countdown2 span:nth-of-type(1):after,
+                #countdown2 span:nth-of-type(3):after { 
+                    content: none !important;
+                }
+            }
+        }
+    }
+}

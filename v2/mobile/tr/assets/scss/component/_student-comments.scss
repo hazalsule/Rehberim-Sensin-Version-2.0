@@ -1,0 +1,81 @@
+.student-comments{
+    .card{
+        background-color: #ded4f9;
+        border-radius: 20px;
+        border: none;
+        padding: 1rem;
+        // height: 371px;
+        .icon{
+            &:before{
+                width: 1.5rem;
+                height: 1.5rem;
+                background-color: $subtitle-purple;
+                opacity: 0.5;
+            }
+            margin-bottom: 8px;
+        }
+        .comments{
+            display: block;
+            max-height: 120px;
+            height: 100%;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            p{
+                max-height: 110px;
+                margin-bottom: 0;
+                width: calc(100% - 0.5rem);
+                touch-action: pan-y;
+            }
+            &::-webkit-scrollbar-track{
+                height: 7px !important;
+            }
+        }
+        p, span{
+            font-size: 0.8rem;
+            font-weight: 500;
+            line-height: 18px;
+            color: $subtitle-purple;
+            text-align: left;
+            display: block;
+        }
+        .writer{
+            display: flex;
+            align-items: center;
+            .image{
+                width: 48px;
+                height: 48px;
+                overflow: hidden;
+                border: 3px solid #84519b;
+                border-radius: 9px;
+                margin-right: 0.7rem;
+                img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+            // .info{
+            //     span{
+            //         display: block;
+            //         margin-bottom: 0.5rem;
+            //     }
+            // }
+        }
+    }
+    .swiper-pagination {
+        position: relative;
+        .swiper-pagination-bullet{
+            border-radius: 2px;
+            width: 23px;
+            height: 4px;
+            background-color: #e1e8f1;
+            opacity: 1;
+        }
+        .swiper-pagination-bullet-active{
+            background-color: $subtitle-purple;
+        }
+    }
+    .swiper-horizontal>.swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal, .swiper-pagination-custom, .swiper-pagination-fraction {
+        bottom: -6px;
+    }
+}

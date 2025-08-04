@@ -1,0 +1,89 @@
+.content{
+    &.contact{
+        padding-top: 0rem;
+        background-image: url(/assets/img/mobile/bg/gradient-contact.webp);
+        background-repeat: no-repeat;
+        background-position: -167px 0px;
+        // background-position: 0 60px;
+        width: 100%;
+        height: auto;
+        padding-bottom: 1rem;
+        // padding: 8rem 2rem 0 2rem;
+        .contact-area{
+           padding: 9rem 2rem 0 2rem;
+           margin-bottom: 4rem;
+            // height: 320px;
+            h1{
+                font-size: 1.2rem;
+                font-weight: 600;
+                // line-height: 70px;
+                text-align: left;
+                color: $white;
+                margin-bottom: 0.7rem;
+            }
+            p{
+                font-size: 0.8rem;
+                font-weight: 500;
+                color: $white;
+                line-height: 17px;
+                text-align: left;
+                margin-bottom: 1rem;
+            }
+            .info{
+                h2{
+                    font-size: 0.9rem;
+                    font-weight: 500;
+                    color: $white;
+                    text-align: left;
+                    margin-bottom: 0.7rem;
+                }
+                a, span{
+                    display: flex;
+                    // align-items: center;
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                    text-align: left;
+                    color: $white;
+                    // line-height: 22px;
+                    margin-bottom: 0.5rem;
+                }
+                .icon{
+                    &:before{
+                        margin-top: 0.2rem;
+                        width: 0.8rem;
+                        height: 0.8rem;
+                        background-color: $white;
+                    }
+                }
+            }
+        }
+        .card{
+            box-shadow: 0px 4px 40px rgba(0, 0, 0, 0.1);
+            padding: 2.4rem 1.3rem;
+            border-radius: 20px;
+            border: none;
+            margin: 0 0.75rem 0 0.75rem;
+            input, textarea{
+                font-size: 0.8rem;
+                font-weight: 500;
+                text-align: left;
+                color: #343434;
+                border-radius: 7px;
+                border: 1px solid #c4c4c4;
+                resize: none;
+                &::placeholder{
+                    font-size: 0.8rem;
+                    font-weight: 500;
+                    text-align: left;
+                    color: #343434;
+                }
+                &:focus, &:active{
+                    box-shadow: none;
+                }
+            }
+            input{
+                height: 40px;
+            }
+        }
+    }
+}

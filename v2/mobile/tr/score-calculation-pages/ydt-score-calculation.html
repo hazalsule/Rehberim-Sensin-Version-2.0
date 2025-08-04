@@ -1,0 +1,388 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="YDT Puan Hesaplama" page="score-calculation-ydt">
+    <h1 class="text-center">
+        YDT Puanını Hesapla!
+    </h1>
+    <div class="container-xxl">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="menu">
+                    <ul>
+                        <li>
+                        <a href="/tyt-puan-hesaplama">
+                            <span>TYT PUAN HESAPLAMA</span>
+                            <i class="icon arrow-right"></i>
+                        </a>
+                        </li>
+                        <li>
+                        <a href="/ayt-puan-hesaplama">
+                            <span>AYT PUAN HESAPLAMA</span>
+                            <i class="icon arrow-right"></i>
+                        </a>
+                        </li>
+                        <li class="active">
+                        <a href="/ydt-puan-hesaplama">
+                            <span>YDT PUAN HESAPLAMA</span>
+                            <i class="icon arrow-right"></i>
+                        </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-12" id="calc-area"> 
+                <div class="accordion" id="accordionYdt">
+                <!-- Diploma Puanı -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingDiploma">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiploma" aria-expanded="true" aria-controls="collapseDiploma">
+                        1. Diploma Puanı
+                    </button>
+                    </h2>
+                    <div id="collapseDiploma" class="accordion-collapse collapse show" aria-labelledby="headingDiploma" data-bs-parent="#accordionYdt">
+                    <div class="container">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Önce diploma puanınızı seçin.</p>
+                            <div class="slider-container" id="diplomaPoints" data-min="50" data-max="100">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">50</div>
+                            </div>
+                            <p class="mb-4">Geçen sene bir bölüme yerleştim.</p>
+                            <div class="form-check custom-check">
+                            <input id="settled" type="checkbox">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Türkçe -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTurkish">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTurkish" aria-expanded="true" aria-controls="collapseTurkish">
+                        2. Türkçe (40 Soru)
+                    </button>
+                    </h2>
+                    <div id="collapseTurkish" class="accordion-collapse collapse" aria-labelledby="headingTurkish" data-bs-parent="#accordionYdt">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="turkishTrue" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="turkishFalse" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateYdt()">Hesapla</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Sosyal Bilimler -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingSocial">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSocial" aria-expanded="true" aria-controls="collapseSocial">
+                        3. Sosyal Bilimler (20 Soru)
+                    </button>
+                    </h2>
+                    <div id="collapseSocial" class="accordion-collapse collapse" aria-labelledby="headingSocial" data-bs-parent="#accordionYdt">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="socialTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="socialFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateYdt()">Hesapla</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Temel Matematik -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingMath">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMath" aria-expanded="true" aria-controls="collapseMath">
+                        4. Temel Matematik (40 Soru)
+                    </button>
+                    </h2>
+                    <div id="collapseMath" class="accordion-collapse collapse" aria-labelledby="headingMath" data-bs-parent="#accordionYdt">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="mathTrue" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="mathFalse" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateYdt()">Hesapla</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Fen Bilimleri -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingScience">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseScience" aria-expanded="true" aria-controls="collapseScience">
+                        5. Fen Bilimleri (20 Soru)
+                    </button>
+                    </h2>
+                    <div id="collapseScience" class="accordion-collapse collapse" aria-labelledby="headingScience" data-bs-parent="#accordionYdt">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="scienceTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="scienceFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateYdt()">Hesapla</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Yabancı Dil -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingLanguage">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLanguage" aria-expanded="true" aria-controls="collapseLanguage">
+                        5. Yabancı Dil (80 Soru)
+                    </button>
+                    </h2>
+                    <div id="collapseLanguage" class="accordion-collapse collapse" aria-labelledby="headingLanguage" data-bs-parent="#accordionYdt">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="languageTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="languageFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateYdt()">Hesapla</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <article class="card-bg">
+                <figure>
+                    <div class="image">
+                    <img src="[Kod-Sayfa-Gorsel]" alt="[Kod-Sayfa-Baslik]" class="img-responsive" width="100%" height="100%">
+                    </div>
+                </figure>
+                <p>
+                    "YDT" ya da tam adıyla "Yabancı Dil Testi", ÖSYM tarafından düzenlenen ve üniversiteye giriş sürecinin bir parçası olan AYT (Alan Yeterlilik Testi) sınavının bir bölümüdür.
+                </p>
+                <p>
+                    YDT, üniversite adaylarının yabancı dil bilgisi seviyelerini ölçmek amacıyla yapılan bir sınavdır. YDT'ye katılan adaylar, üniversitelerin yabancı dilde eğitim veren programlarına veya çeşitli bölümlerin yabancı dil şartını karşılamak amacıyla bu sınavı tercih ederler.
+                </p>
+                <p><b>YDT'de şu dillere yönelik sınavlar yapılmaktadır:</b></p>
+                <ul>
+                    <li>İngilizce</li>
+                    <li>Almanca</li>
+                    <li>Fransızca</li>
+                    <li>İspanyolca</li>
+                    <li>İtalyanca</li>
+                    <li>Rusça</li>
+                    <li>Arapça</li>
+                </ul>
+                <p>
+                    Sınav, genellikle dil bilgisi, kelime bilgisi, okuma ve anlama becerileri üzerine odaklanır. Ayrıca YDT'nin formatı, soru sayısı ve değerlendirme yöntemi gibi detaylar ÖSYM'nin resmi duyuruları ve sınav kılavuzunda belirtilir. Adaylar, sınav hazırlığı sürecinde ÖSYM'nin geçmiş yıllara ait YDT sorularını kullanarak kendilerini test edebilirler.
+                </p>
+                <h3>YDT (Yabancı Dil Testi) Puanı Nedir?</h3>
+                <p>
+                    YDT (Yabancı Dil Testi) puanı, üniversite adaylarının yabancı dil bilgisini ölçmek için yapılan sınavın sonucunda elde edilen puanı ifade eder. YDT, ÖSYM tarafından düzenlenen üniversiteye giriş sınavlarının bir parçası olan AYT'nin (Alan Yeterlilik Testi) yabancı dil bölümüdür.
+                </p>
+                <p>
+                    YDT puanı hesaplanırken, adayların YDT'de doğru ve yanlış cevapları dikkate alınarak ham puanları hesaplanır. Daha sonra bu ham puanlar, belirli bir istatistiksel dönüşümle standartlaştırılarak YDT puanına dönüştürülür.
+                </p>
+                <p>
+                    YDT puanıyla öğrenciler, üniversitelerde yabancı dilde eğitim veren programlara ve bazı bölümlere yerleştirilir. Ayrıca, bazı üniversite bölümleri için belirli bir yabancı dil puanı şartı bulunabilir; bu durumda adayların YDT puanı bu şartı karşılamada kullanılır.
+                </p>
+                <section class="aside">
+                    <div class="background">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                        <a href="/danismanlik-al" class="btn btn-secondary radius">Danışmanlık&nbsp;Al</a>
+                    </div>
+                    </div>
+                </section>
+                <h3>YDT (Yabancı Dil Testi) Sınavında Hangi Konular ve Sorular Çıkıyor?</h3>
+                <p>Bu sınavda genellikle aşağıda sıralanan konular üzerinden sorular sorulmaktadır:</p>
+                <p class="mb-0"><strong>Dil Bilgisi (Grammar)</strong></p>
+                <ul>
+                    <li>Zamanlar (Tenses)</li>
+                    <li>Cümle yapıları</li>
+                    <li>Edatlar (Prepositions)</li>
+                    <li>Bağlaçlar (Conjunctions)</li>
+                    <li>Fiil yapıları ve kipler</li>
+                    <li>Zamirler (Pronouns)</li>
+                    <li>Sıfatlar (Adjectives) ve zarflar (Adverbs)</li>
+                    <li>Diğer temel dil bilgisi konuları</li>
+                </ul>
+                <p class="mb-0"><strong>Kelime Bilgisi (Vocabulary)</strong></p>
+                <ul>
+                    <li>Sözcükte anlam</li>
+                    <li>Eşanlamlılar (Synonyms)</li>
+                    <li>Zıtanlamlılar (Antonyms)</li>
+                    <li>Kelime tamamlama soruları</li>
+                    <li>Temel kelime bilgisi ve kelime çevirileri</li>
+                </ul>
+                <p class="mb-0"><strong>Okuma Anlama (Reading Comprehension)</strong></p>
+                <ul>
+                    <li>Farklı türde metinlerin (haber, makale, öykü, bilgilendirme yazıları vb.) okunup anlaşılması</li>
+                    <li>Metinden yargılama yapma</li>
+                    <li>Metinde belirtilen bilgilere göre soruları cevaplama</li>
+                </ul>
+                <p class="mb-0"><strong>Cümle Tamamlama</strong></p>
+                <p>Verilen cümleyi ya da metni anlamlı bir şekilde tamamlama</p>
+        
+                <p class="mb-0"><strong>Diyalog Tamamlama</strong></p>
+                <p>Verilen diyalogta eksik kalan kısımları tamamlama</p>
+        
+                <p class="mb-0"><strong>Cloze Test</strong></p>
+                <p>Metin içindeki boşlukları, metnin bağlamına uygun olarak doldurma</p>
+        
+                <p class="mb-0"><strong>Kelime Anlamı (Word Meaning)</strong></p>
+                <p>Verilen kelimenin anlamını veya cümledeki kullanımını belirleme</p>
+                <p>Bu konular, sınavın yapıldığı dile göre farklılık gösterebilir, ancak genel olarak yabancı dil testlerinde bu tür konular üzerinden sorular sorulmaktadır. </p>
+        
+                <h3>YDT Puan Hesaplama Formülü</h3>
+                <p>ÖSYM'nin düzenlediği Yabancı Dil Testi (YDT) puanını hesaplamak için genellikle şöyle bir formül kullanılır:</p>
+                <p>TYT puanları dahil edilecekse ve TYT’nin %40 alınacağından katsayıları kabul edilir. TYT netlerinizi alttaki katsayılarla çarpın. Önce netinizi bulmayı öğretelim. </p>
+                <p>Net: (Doğru Sayısı- (Yanlış Sayısı / 4)) şeklindeki formülle bulabilirsiniz.</p>
+        
+                <p class="mb-0"><strong>TYT:&nbsp;</strong></p>
+                <ul>
+                    <li><strong>Matematik:&nbsp;</strong>1,32 Puan</li>
+                    <li><strong>Türkçe:&nbsp;</strong>1,32 Puan</li>
+                    <li><strong>Fen:&nbsp;</strong>1,36 Puan</li>
+                    <li><strong>Sosyal:&nbsp;</strong>1,36 Puan</li>
+                </ul>
+        
+                <p class="mb-0"><strong>YDT:&nbsp;</strong></p>
+                <ul>
+                    <li><strong>İngilizce:&nbsp;</strong>3 Puan</li>
+                    <li><strong>Arapça:&nbsp;</strong>3 Puan</li>
+                    <li><strong>Almanca:&nbsp;</strong>3 Puan</li>
+                    <li><strong>Fransızca:&nbsp;</strong>3 Puan</li>
+                    <li><strong>Rusça:&nbsp;</strong>3 Puan</li>
+                </ul>
+        
+                <p>Kabul edilir. Her bir TYT netinizi bu puanlarla çarpıp ÖSYM’ nin her aday için verdiği 100 puanı ekleyip OBP’nizi de dahil ettikten sonra YDT’ deki netlerinizi belirlenen 3 Puan katsayı ile çarpın.  </p>
+                <p>YDT Puanı = Net: (Doğru Sayısı- (Yanlış Sayısı / 4)) </p>
+                <p>Çıkan netinizi 3 Puan ile çarptığınızda yerleştirme sonucunuzu bulmuş olacaksınız. </p>
+                <p><strong>Bu formülde:</strong></p>
+                <ul>
+                    <li>"Doğru sayısı" testte doğru yanıtladığınız soru sayısını temsil eder.</li>
+                    <li>"Yanlış sayısı" ise yanlış yanıtladığınız soru sayısını temsil eder.</li>
+                </ul>
+                <p>Ayrıca, bu tip puan hesaplamaları yıllara göre değişiklik gösterebilir. ÖSYM'nin belirlediği güncel formül ve katsayıları kullanmanız gerekebilir.</p>
+                </article>
+            </div>
+            <div class="col-lg-12 hidden" id="calc-result">
+                <div class="card-bg">
+                <div class="top d-flex justify-content-between align-items-center">
+                    <h2>YDT Puan Hesaplama Sonuçları</h2>
+                            <a href="javascript:void(0);" class="btn btn-secondary" onclick="location.reload();">Tekrar&nbsp;Hesapla</a>
+                </div>
+                <div class="result-bg">
+                    <span class="name">TYT Ham Puan</span>
+                    <span class="point" id="rawPoints">331.625</span>
+                </div>
+                <div class="result-bg mb-3">
+                    <span class="name">TYT Yerleştirme Puan</span>
+                    <span class="point" id="placementPoints">376.625</span>
+                </div>
+                <div class="result-bg">
+                    <span class="name">Yabancı Dil Ham Puan</span>
+                    <span class="point" id="languageRawPoints">361.730</span>
+                </div>
+                <div class="result-bg mb-3">
+                    <span class="name">Yabancı Dil Yerleştirme Puan</span>
+                    <span class="point" id="languagePlacementPoints">406.730</span>
+                </div>
+                <div class="lesson-result">
+                    <ul>
+                    <li>
+                        <span class="lesson">Türkçe (40 Soru)</span>
+                        <span class="net" id="turkishNet">20.25 Net</span>
+                    </li>
+                    <li>
+                        <span class="lesson">Sosyal Bilimler (20 Soru)</span>
+                        <span class="net" id="socialNet">9.00 Net</span>
+                    </li>
+                    <li>
+                        <span class="lesson">Temel Matematik (40 Soru)</span>
+                        <span class="net" id="basicMathNet">26.50 Net</span>
+                    </li>
+                    <li>
+                        <span class="lesson">Fen Bilimleri (20 Soru)</span>
+                        <span class="net" id="scienceNet">13.75 Net</span>
+                    </li>
+                    <li>
+                        <span class="lesson">Yabancı Dil (80 Soru)</span>
+                        <span class="net" id="languageNet">57.50 Net</span>
+                    </li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="aside hidden" id="aside">
+        <div class="background">
+          <div class="d-flex justify-content-between align-items-center">
+            <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+            <a href="/danismanlik-al" class="btn btn-secondary radius">Danışmanlık&nbsp;Al</a>
+          </div>
+        </div>
+    </section>
+</template>

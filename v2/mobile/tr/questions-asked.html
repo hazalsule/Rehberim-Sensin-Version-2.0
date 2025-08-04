@@ -1,0 +1,803 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_inner" title="S.S.S." page="questions-asked">
+    <div class="content questions-asked">
+        <div class="container">
+            <h1>SIK SORULAN SORULAR</h1>
+            <span class="sub-title">Merhaba,<br>Sana nasıl yardımcı olabiliriz?</span>
+            <div class="search-container container-sm">
+                <input type="text"  id="searchInput" placeholder="Soru ve probleminizi yazınız." name="search">
+                <button type="submit"><i class="icon search"></i></button>
+            </div>
+            <div class="tabs-menu">
+                <ul class="nav nav-pills d-flex" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="popular-titles-tab" data-bs-toggle="pill" onclick="selectCategory = 1;createAndFilterCards();">Popüler Başlıklar</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="period-tab" data-bs-toggle="pill" onclick="selectCategory = 2;createAndFilterCards();">Süreç</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="meeting-tab" data-bs-toggle="pill" onclick="selectCategory = 3;createAndFilterCards();">Görüşmeler</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="plan-tab" data-bs-toggle="pill" onclick="selectCategory = 4;createAndFilterCards();">Plan</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="rehberim-sensin-tab" data-bs-toggle="pill" onclick="selectCategory = 5;createAndFilterCards();">Rehberim Sensin</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="payment-tab" data-bs-toggle="pill" onclick="selectCategory = 6;createAndFilterCards();">Ödeme</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="trainer-tab"  data-bs-toggle="pill" onclick="selectCategory = 7;createAndFilterCards();">Eğitmen</button>
+                    </li>
+                </ul>
+                <div class="">
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" role="tabpanel">
+                            <div id="questionsContainer" class="row justify-content-center">
+                                    
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Modal Sorular-->
+        <!--Danışmanımı seçebiliyor muyum?-->
+        <div class="modal fade questions-asked" id="staticQuestions1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions1Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Danışmanımı seçebiliyor muyum?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Rehberim Sensin, her bir eğitim bileşenine hakim, binlerce öğrenciyle çalışmış danışmanlarıyla sınav odaklı planlamaları, hızlı gelişim sağlama tekniklerini,
+                                    deneme planlama ve süre yönetim tekniklerini tüm öğrencilerine bilimsel metotlarla ortak sistemiyle sunduğundan danışman seçimi yapılamamaktadır. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Danışmanın neye göre belirleniyor?-->
+        <div class="modal fade questions-asked" id="staticQuestions2" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions2Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Danışmanın neye göre belirleniyor?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Yapay zeka destekli analizin sonucuna göre senin gelişimine en hızlı şekilde katkı sunabilecek danışmanın,
+                                    yapay zeka tarafından otomatik olarak tespit edilerek sana sunulur.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Ara sınıflar katılabilir mi?-->
+        <div class="modal fade questions-asked" id="staticQuestions3" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions3Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Ara sınıflar katılabilir mi?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Evet katılabilirler, bizimle erkenden başlayan ara sınıflar genellikle 12.sınıfta mezuna kalmadan yerleşirler. Çünkü stratejik olarak farklı teknik ve çalışmalarla kalıcı öğrenirler.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Psikolojik destek nasıl oluyor?-->
+        <div class="modal fade questions-asked" id="staticQuestions4" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions4Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Psikolojik destek nasıl oluyor?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Uzman danışmanlarımız psikolojik danışman ve psikolog olduklarından sınav kaygısı, umutsuzluk, karamsarlık ve erteleme gibi konuları öğrenciyle terapötik ilişki içerisinde ele alarak onlara destek oluyorlar.
+                                    Öğrenci danışmanlığı kapsamında aylık canlı yayınlarla psikoeğitim çerçevesinde psikolojik destek şeklinde oluyor.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşmeler nasıl yapılıyor? -->
+        <div class="modal fade questions-asked" id="staticQuestions5" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions5Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşmeler nasıl yapılıyor? </h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Görüşmeler haftada bir olarak görüntülü bir şekilde sistemimiz üzerinden yapılıyor. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşmelerde ne anlatılıyor? -->
+        <div class="modal fade questions-asked" id="staticQuestions6" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions6Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşmelerde ne anlatılıyor?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Görüşmelerde “Ders nasıl doğru çalışılır, hızlı öğrenme teknikleri nelerdir, deneme nasıl planlanır, tekrar ve programlama nasıl yapılır, paragraf netleri nasıl daha hızlı artar ve problem teknikleri” gibi sınav sürecini yönetmeye dair tüm konular anlatılıyor. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Ne sıklıkla görüşülüyor? -->
+        <div class="modal fade questions-asked" id="staticQuestions7" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions7Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Ne sıklıkla görüşülüyor?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Haftada bir olarak görüntülü görüşülüyor. Sistem üzerinden öğrenci ve danışman hocamızın uygun olduğu sabit bir gün ve saat seçiliyor. Düzenli olarak her hafta seçilen gün ve saatte görüşülüyor.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşmeler öncesinde nelere dikkat etmeliyim? -->
+        <div class="modal fade questions-asked" id="staticQuestions8" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions8Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşmeler öncesinde nelere dikkat etmeliyim?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Görüşmeler öncesinde internet bağlantını kontrol etmelisin ve zamanında katılıma özen göstermelisin. Görüşmelerin ilk 15 dakikasında katılım sağlamazsan görüşme iptal edilir ve yapıldı kabul edilir. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşme sırasında nelere dikkat etmeliyim? -->
+        <div class="modal fade questions-asked" id="staticQuestions9" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions9Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşme sırasında nelere dikkat etmeliyim?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Görüşme sırasında aklındaki tüm soruların cevabını almaya odaklan. Öğretilenleri iyi kavradığına, gereken yerlerde notlarını tutmaya dikkat et. Danışmanına her türlü soruyu yöneltebilirsin. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşmeler dışında danışmanıma nasıl ulaşabilirim? -->
+        <div class="modal fade questions-asked" id="staticQuestions10" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions10Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşmeler dışında danışmanıma nasıl ulaşabilirim?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    <a href="www.rehberimsensin.com" target="_blank">rehberimsensin.com </a>platformu üzerinden danışmanına mesaj gönderebilirsin. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşmeler ne kadar sürüyor? -->
+        <div class="modal fade questions-asked" id="staticQuestions11" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions11Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşmeler ne kadar sürüyor?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Danışmanınla gerçekleştireceğin görüşmeler içeriğe göre en az 30 dakika en fazla 60 dakika sürüyor.
+                                    Sürece ilk başladığında doğru öğrenmenin gerçek metotları sana öğretileceği için bu görüşmelerin süresi daha uzun olacaktır.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşmemi nasıl erteleyebilirim? -->
+        <div class="modal fade questions-asked" id="staticQuestions12" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions12Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşmemi nasıl erteleyebilirim?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Danışmanınla ortak gün ve saatte belirlenen randevunu danışmanınla görüşerek sık olmamak kaydıyla, karşılıklı anlaşarak randevu gününü değiştirebilirsin. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Görüşmelere katılmazsam ne olur? -->
+        <div class="modal fade questions-asked" id="staticQuestions13" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions13Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Görüşmelere katılmazsam ne olur?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Eğer bir ay içerisinde 3 defa danışmanına haber vermeden görüşmelere katılmazsan hesabın sistem tarafından kapatılır.
+                                    Aldığın paketin ödemesi iade edilmez fakat dondurulur. Dilediğinde kaldığın yerden devam edebilirsin. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Nasıl plan yapılıyor? -->
+        <div class="modal fade questions-asked" id="staticQuestions14" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions14Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Nasıl plan yapılıyor?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Yapay zeka destekli sistemle öğrenci tanınıp analiz ediliyor ve bu analizleri danışmanı değerlendirip nokta atışı eksikleri öğrencinin programına dahil ediyor.  
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Planımı nasıl takip edebilirim? -->
+        <div class="modal fade questions-asked" id="staticQuestions15" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions15Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Planımı nasıl takip edebilirim?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Planındaki tüm yapılacakları tek bir panel üzerinden ister telefonundan ister bilgisayarından takip edebilirsin.   
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Planımı her gün doldurmalı mıyım? -->
+        <div class="modal fade questions-asked" id="staticQuestions16" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions16Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Planımı her gün doldurmalı mıyım?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Danışmanınla oluşturduğun programın 3 aşamadan oluşuyor. Program üzerinde hakimiyetini kurmak ve hızlı ilerleyebilmek için
+                                    düzenli olarak programına girip hangi konuda ne kadar ilerlediğini sana sunduğumuz sistemle girmelisin.
+                                    Bu sayede hem ilerleyişin üzerinde kontrolün olur hem de günlük ilerleyişini takip ederek analizlerin ile kıyaslayabilirsin.   
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Planımı nasıl yönetebilirim? -->
+        <div class="modal fade questions-asked" id="staticQuestions17" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions17Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Planımı nasıl yönetebilirim? </h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Danışmanınla birlikte oluşturduğun haftalık programdaki konularını günlük planına dahil edebilirsin. İşlediğin ve bitirdiğin konuları oradan girebilirsin ve analizlerini detaylı inceleyebilirsin.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Yapay Zeka Destekli Akıllı Plan nedir? -->
+        <div class="modal fade questions-asked" id="staticQuestions18" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions18Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Yapay Zeka Destekli Akıllı Plan nedir?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Öğrencinin eksiklerini, tekrarlarını ve rutinleri içinde barındıran bir programdır. Yapay zeka destekli sistemle öğrenciyi tanıyıp onu analiz eder ve
+                                    bu analizleri değerlendirip nokta atışı eksikleri danışmanlarımıza sunar. Her konunun gelişim aşamasını öğrenci bu programla hem günlük hem haftalık takip edebilir.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Analizlerimi nasıl değerlendiririm? -->
+        <div class="modal fade questions-asked" id="staticQuestions19" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions19Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Analizlerimi nasıl değerlendiririm?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Sana sunduğumuz panelde tüm denemelerinin ve testlerinin analizlerini görüntüleyebilir, karşılaştırmalar ve incelemeler yapabilirsin.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Neden Rehberim Sensin’ e başlamalıyım? -->
+        <div class="modal fade questions-asked" id="staticQuestions20" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions20Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Neden Rehberim Sensin’ e başlamalıyım?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Rehberim Sensin yalnızca bilimsel araştırmalarla etkili olduğu kanıtlanmış öğrenim strateji ve tekniklerini kullanır. Yüzlerce öğrencide başarılı olan Türkiye’de benzersiz çalışma sistemini kalıcı öğrenme ve tam öğrenme merkezli programlarıyla yapay zeka tabanlı sistemiyle sunar.
+                                    Bütüncül öğretim anlayışıyla öğrenciyi tanıyıp onu eksiksiz analiz eder, analizleri uzman danışmanlarıyla değerlendirip öğrenciye kişiselleştirir.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Sınava az kaldı Rehberim Sensin işe yarar mı?-->
+        <div class="modal fade questions-asked" id="staticQuestions21" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions21Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Sınava az kaldı Rehberim Sensin işe yarar mı?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Öğrencilerimizi bütüncül değerlendirdiğimiz için sınava 1 ay kalsa dahi öğrenciyi alabilen en sistemli tek kurumuz.
+                                    Öğrencinin eksiklerini özel geliştirdiğimiz analizlerle, öğrenme hızını tespit ettiğimiz testlerle ve hepsini ilişkilendirdiğimiz sistemimizle nokta atışı tespit ediyoruz.
+                                    Kalan günlerini kalıcı öğrenmeye dayanan plan ve programımızla net artırma odaklı ilerlettiğimiz için hedefinize en hızlı giden yolları daha hızlı keşfedersiniz.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Rehberim Sensin gerçekten yararlı mı?-->
+        <div class="modal fade questions-asked" id="staticQuestions22" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions22Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Rehberim Sensin gerçekten yararlı mı?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Herkes için yararlı değil. Psikolojik düzeyi çalışma koşullarına elverişli olmayan kişiler için ve anlattıklarımızı uygulamayanlar için değildir.
+                                    Bire bir dediklerimizi ve verdiğimiz programlara uyup ilerleyenler için hem yararlıdır hem de hedeflerine ulaştırır.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Kursla birlikte Rehberim Sensin’den faydalanabilir miyim?-->
+        <div class="modal fade questions-asked" id="staticQuestions23" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions23Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Kursla birlikte Rehberim Sensin’den faydalanabilir miyim?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Mezunsanız kesinlikle evet. Değilseniz hem okula hem kursa hem de bizim programlarımıza yetişmekte zorlanabilirsiniz. Bu da sizi yıpratabilir. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Kurs mu, Rehberim Sensin mi?-->
+        <div class="modal fade questions-asked" id="staticQuestions24" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions24Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Kurs mu, Rehberim Sensin mi?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Kurs ile Rehberim Sensin'i etkili kullanabilirsiniz.
+                                    Ders çalışma alışkanlığı olmayan, ilk defa bu yıl ders çalışmaya başlayacak kişiler ile evde veya kütüphanede bireysel ders çalışamayanlar kursla ilerleyebilir.
+                                    Rehberim Sensin'den de destek alırsa harika sonuçlar çıkacaktır. Belli bir noktaya gelmiş, bireysel ders çalışabilen ve video derslerle kitaplarını etkili kullanmayı öğrenmek isteyip süreci profesyonel yönetmek isteyenler ise sadece Rehberim Sensin'le ilerlemesi kursa göre daha çok verimlidir.
+                                    Ekonomik olarak daha avantajlıdır. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Sadece Rehberim Sensin’ den ilerlemek yeterli olur mu?-->
+        <div class="modal fade questions-asked" id="staticQuestions25" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions25Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Sadece Rehberim Sensin’ den ilerlemek yeterli olur mu?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    "Sadece"ler bu sınav sürecinde hangi firma derse desin yeterli değildir.
+                                    Önemli olan yapılan çalışmaları öğrencinin takip edebilmesi ve yönetmesidir. Bizimle çalıştığınızda biz öncelikli olarak eğitim yönetimini öğretiyoruz.
+                                    Her şeyi yönetmeyi ve nasıl çalışılması gerektiğini öğrendiğinizde süreci yönetmek daha etkili oluyor.
+                                    Haliyle bu durumda Rehberim Sensin ile ilerlediğinizde her şeyi doğru yönettiğinizden başarı da kaçınılmaz oluyor. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Aldığım danışmanlık hizmetiyle ilgili herhangi bir sorun yaşarsam ne yapmalıyım?-->
+        <div class="modal fade questions-asked" id="staticQuestions26" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions26Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Aldığım danışmanlık hizmetiyle ilgili herhangi bir sorun yaşarsam ne yapmalıyım?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Her türlü şikayet ve önerilerin için destek@rehberimsensin.com adresine e-posta gönderebilir veya uygulama içerisinde bulunan Destek Hattı'mızdan bize mesaj atabilirsin.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Ücretler ne kadar?-->
+        <div class="modal fade questions-asked" id="staticQuestions27" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions27Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Ücretler ne kadar?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Seçtiğiniz danışmanlık paketinin içeriğine ve süresine göre ücretler değişmektedir. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Danışmanların ücretleri farklı mı?-->
+        <div class="modal fade questions-asked" id="staticQuestions28" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions28Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Danışmanların ücretleri farklı mı?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Hayır, seçtiğiniz pakete göre ödeme yaptığınız için danışmanların ücretleri arasında herhangi bir farklılık bulunmamaktadır. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Ödemeler nasıl oluyor?-->
+        <div class="modal fade questions-asked" id="staticQuestions29" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions29Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Ödemeler nasıl oluyor?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Başvuru yapıp analiziniz ve danışmanınız atandıktan sonra ödeme bilgilerinizi girebilir ve kredi/banka kartıyla veya havale/eft yöntemiyle  ödemenizi yaparak randevu alma işleminizi gerçekleştirebilirsiniz.
+                                    Dilerseniz kartlarınızı kaydederek sonraki ödemelerinizi hızlıca gerçekleştirebilirsiniz. Tüm bilgileriniz güvenli bir şekilde Craftgate altyapısıyla saklanmaktadır. 
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Ödemeyi geciktirirsem ne olur?-->
+        <div class="modal fade questions-asked" id="staticQuestions30" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions30Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Ödemeyi geciktirirsem ne olur?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Ödemeler sistem tarafından size hatırlatılır. 
+                                    İlk geciktirmenizde programınıza erişim süreniz 5 gün eklenir eğer ödemenizi 5. günün sonunda yapmazsanız programınıza erişiminiz sistem tarafından otomatik kapatılır.
+                                    Üyeliğiniz devam eder fakat programınıza ve danışmanınıza ulaşamazsınız. Ödemenizi yaptığınızda kaldığınız yerden danışmanınızla devam edebilirsiniz.
+                                    Sonraki aylarda ödemenizi geciktirirseniz tam paket süresi sonunda erişiminiz sistem tarafından kapatılır ve ek ödeme süresi verilmez.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Nasıl danışman olabilirim?-->
+        <div class="modal fade questions-asked" id="staticQuestions31" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions31Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Nasıl danışman olabilirim?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Ekibimiz sayfasından eğitmen ol kısmından başvuru yapabilirsiniz. Gerekli kısımları doldurup gönderebilirsiniz.
+                                    Olumlu sonuçlanırsa mülakat için size dönüş yapılacaktır.
+                                    Müllakattan başarılı olan kişiler, Rehberim Sensin’in ücretli eğitimine dahil edilir. Bu eğitim sonucunda da sıkı bir süpervizyon verilir.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Danışman olmak için kimler başvuru yapabilir?-->
+        <div class="modal fade questions-asked" id="staticQuestions32" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions32Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Danışman olmak için kimler başvuru yapabilir?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Yalnızca psikolojik danışmanlar ve formasyon eğitimi almış psikologlar başvuru yapabilir.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Rehberim Sensin Danışmanlarının farkı nedir?-->
+        <div class="modal fade questions-asked" id="staticQuestions33" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticQuestions33Label" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" data-page="0">  <!-- data-page="0" -->
+                <div class="modal-content">
+                    <div class="modal-header border-0 justify-content-end">
+                        <i class="icon xmark" data-bs-dismiss="modal"></i>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <h3>Rehberim Sensin Danışmanlarının farkı nedir?</h3>
+                            <div class="paragraph">
+                                <i class="icon ldquo"></i>
+                                <p>
+                                    Rehberim Sensin danışmanları alanında uzman psikolojik danışman ve psikologdur.
+                                    Sadece bilimsel araştırmalarla etkili olduğu kanıtlanmış öğrenim strateji ve tekniklerini kullanırlar.
+                                    Yüzlerce öğrencide başarılı olan Türkiye’de benzersiz çalışma sistemini kalıcı öğrenme ve tam öğrenme merkezli programları etkili kullanırlar.
+                                    Psikolojik danışman ve psikolog oldukları için öğrenciyi psikolojik, sosyolojik ve biyolojik süreçler çerçevesinde değerlendirir.
+                                    İleri düzey öğrenme tekniklerini öğrenciye göre kişiselleştirip hem online hem yüz yüze sistematik olarak sunarlar.
+                                </p>
+                                <i class="icon rdquo"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

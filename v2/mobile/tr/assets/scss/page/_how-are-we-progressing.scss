@@ -1,0 +1,254 @@
+.content{
+    &.how-are-we-progressing{
+        background-image: url(/assets/img/mobile/bg/blue.webp);
+        background-repeat: no-repeat;
+        background-position: -170px -1px;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        padding-bottom: 1rem;
+        h1{
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 30px;
+            color: $blue;
+            text-align: center;
+            display: block;
+            margin-bottom: 4rem;
+        }
+        .ag-timeline-card_box{
+            display: flex;
+            margin-top: 1rem;
+        }
+        .ag-section{
+            width: 100%;
+            padding: 0 1.5rem 0 0;
+        }
+        .ag-timeline-card_point-box {
+            display: inline-block;
+            margin: 1rem 10px 0rem 13px;
+            margin-right: 1.5rem;
+            .ag-timeline-card_point {
+                height: 35px;
+                width: 35px;
+                line-height: 35px;
+                text-align: center;
+                font-size: 1rem;
+                font-weight: 700;
+                color: $white;
+                -webkit-border-radius: 50%;
+                -moz-border-radius: 50%;
+                border-radius: 50%;
+            }
+        }
+        .ag-timeline {
+            display: inline-block;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;     
+            img {
+                max-width: 100%;
+            }
+            .ag-timeline_line {
+                width: 3px;
+                position: absolute;
+                top: 2px;
+                left: 2rem;
+                bottom: 0px !important;
+                overflow: hidden;
+                background-size: 3px 20px, 100% 20px;
+                background-image: linear-gradient(to bottom, #000 60%, transparent 40%);
+                -webkit-transform: translateX(-50%);
+                -moz-transform: translateX(-50%);
+                -ms-transform: translateX(-50%);
+                -o-transform: translateX(-50%);
+                transform: translateX(-50%);
+            }
+            .ag-timeline_list{
+                .ag-timeline_item{
+                    .ag-timeline-card_meta-box {
+                        display: inline-block;
+                        position: relative;
+                        .ag-timeline-card_meta {
+                            .content{
+                                padding: 0;
+                                h3{
+                                    text-align: left;
+                                    margin-bottom: 0;
+                                    font-size: 0.9rem;
+                                    font-weight: 700;
+                                    line-height: 28px;
+                                    height: 60px;
+                                }
+                                p{
+                                    font-size: calc(0.7rem + 0.2vw) !important;
+                                    font-weight: 500;
+                                    line-height: 16px;
+                                    color: $black;
+                                    text-align: left;
+                                    padding-left: 1rem;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .ag-timeline-card_meta{
+            .content-border{
+                border: 2px solid #a35fc1;
+                width: 130px;
+                height: 100%;
+                border-right: none !important;
+                border-radius: 6px 0px 0 6px;
+                position: absolute;
+            }
+            .content{
+                position: relative;
+                padding-right: 3rem;
+                display: flex;
+                flex-direction: column;
+                max-width: 600px;
+                .triangle{
+                    position: absolute;
+                    margin: auto;
+                    top: 25px;
+                    left: 0;
+                    left: -10px;
+                    width: 20px;
+                    height: 20px;
+                    transform: rotate(45deg);
+                    -webkit-transform: rotate(135deg);
+                    -moz-transform: rotate(45deg);
+                    -o-transform: rotate(45deg);
+                    -ms-transform: rotate(45deg);
+                    border-right: 2px solid #a35fc1;
+                    border-bottom: 2px solid #a35fc1;
+                }
+            }
+        }
+        .ag-timeline_item {
+            position: relative;
+            &.recognition{
+                .ag-timeline-card_point{
+                    background-color: #a35fc1;
+                }
+                .ag-timeline-card_meta{
+                    .content-border{
+                        border: 2px solid #a35fc1;
+                    }
+                    .content{
+                        padding-right: 3rem;
+                        display: flex;
+                        flex-direction: column;
+                        h3{
+                            color: #a35fc1;
+                        }
+                    }
+                }
+            }
+            &.analysis{
+                margin: 0 !important;
+                .ag-timeline-card_point{
+                    background-color: #7e4d94;
+                }
+                .ag-timeline-card_meta{
+                    .content-border{
+                        border: 2px solid #7e4d94;
+                    }
+                    .content{
+                        .triangle{
+                            border-right: 2px solid #7e4d94;
+                            border-bottom: 2px solid #7e4d94;
+                        }
+                        h3{
+                            color: #7e4d94;
+                        }
+                    }
+                }
+            }
+            &.correct-learning{
+                margin: 0 !important;
+                // height: 380px;
+                .ag-timeline-card_point{
+                    background-color: #5b4495;
+                }
+                .ag-timeline-card_meta{
+                    .content-border{
+                        border: 2px solid #5b4495;
+                    }
+                    .content{  
+                        .triangle{
+                            border-right: 2px solid #5b4495;
+                            border-bottom: 2px solid #5b4495;
+                        }
+                        h3{
+                            color: #5b4495;
+                        }
+                    }
+                }
+            }
+            &.plan-program{
+                margin: 0 !important;
+                .ag-timeline-card_point{
+                    background-color: #5ec4e5;
+                }
+                .ag-timeline-card_meta{
+                    .content-border{
+                        border: 2px solid #5ec4e5;
+                    }
+                    .content{
+                        .triangle{
+                            border-right: 2px solid #5ec4e5;
+                            border-bottom: 2px solid #5ec4e5;
+                        }
+                        h3{
+                            color: #5ec4e5;
+                        }
+                    }
+                }
+            }
+            &.professional-follow-up{
+                margin: 0 !important;
+                .ag-timeline-card_point{
+                    background-color: #3b89c4;
+                }
+                .ag-timeline-card_meta{
+                    .content-border{
+                        border: 2px solid #3b89c4;
+                    }
+                    .content{  
+                        .triangle{
+                            border-right: 2px solid #3b89c4;
+                            border-bottom: 2px solid #3b89c4;
+                        }
+                        h3{
+                            color: #3b89c4;
+                        }
+                    }
+                }
+            }
+            &.net-increase{
+                margin: 0 !important;
+                .ag-timeline-card_point{
+                    background-color: #3854a2;
+                }
+                .ag-timeline-card_meta{
+                    .content-border{
+                        border: 2px solid #3854a2;
+                    }
+                    .content{
+                        .triangle{
+                            border-right: 2px solid #3854a2;
+                            border-bottom: 2px solid #3854a2;
+                        }
+                        h3{
+                            color: #3854a2;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

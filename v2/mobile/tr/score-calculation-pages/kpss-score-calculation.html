@@ -1,0 +1,606 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="KPSS Puan Hesaplama" page="score-calculation-kpss">
+    <h1 class="text-center">
+      KPSS Puanını Hesapla!
+    </h1>
+    <div class="container-xxl">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="menu">
+            <ul>
+              <li>
+                <a href="/lgs-puan-hesaplama">
+                  <span>LGS PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+              <li>
+                <a href="/dgs-puan-hesaplama">
+                  <span>DGS PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+              <li class="active">
+                <a href="/kpss-puan-hesaplama">
+                  <span>KPSS PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+              <li>
+                <a href="/ales-puan-hesaplama">
+                  <span>ALES PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-12" id="calc-area">
+          <div class="accordion" id="accordionKpss">
+            <!-- Genel Yetenek -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingGeneralAbility">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneralAbility" aria-expanded="true" aria-controls="collapseGeneralAbility">
+                  1. Genel Yetenek (60 Soru)
+                </button>
+              </h2>
+              <div id="collapseGeneralAbility" class="accordion-collapse collapse show" aria-labelledby="headingGeneralAbility" data-bs-parent="#accordionKpss">
+                <div class="accordion-body">
+                  <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                    <p class="">Doğru Sayısını Seç</p>
+                    <div class="slider-container" id="generalAbilityTrue" data-min="0" data-max="60">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                    <p class="">Yanlış Sayısını Seç</p>
+                    <div class="slider-container" id="generalAbilityFalse" data-min="0" data-max="60">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateKpss()">Hesapla</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Genel Kültür -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingGeneralCulture">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneralCulture" aria-expanded="true" aria-controls="collapseGeneralCulture">
+                  2. Genel Kültür (60 Soru)
+                </button>
+              </h2>
+              <div id="collapseGeneralCulture" class="accordion-collapse collapse" aria-labelledby="headingGeneralCulture" data-bs-parent="#accordionKpss">
+                <div class="accordion-body">
+                  <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                    <p class="">Doğru Sayısını Seç</p>
+                    <div class="slider-container" id="generalCultureTrue" data-min="0" data-max="60">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                    <p class="">Yanlış Sayısını Seç</p>
+                    <div class="slider-container" id="generalCultureFalse" data-min="0" data-max="60">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateKpss()">Hesapla</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Eğitim Bilimleri -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingEducationalScience">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEducationalScience" aria-expanded="true" aria-controls="collapseEducationalScience">
+                  3. Eğitim Bilimleri (80 Soru)
+                </button>
+              </h2>
+              <div id="collapseEducationalScience" class="accordion-collapse collapse" aria-labelledby="headingEducationalScience" data-bs-parent="#accordionKpss">
+                <div class="accordion-body">
+                  <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                    <p class="">Doğru Sayısını Seç</p>
+                    <div class="slider-container" id="educationalScienceTrue" data-min="0" data-max="80">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                    <p class="">Yanlış Sayısını Seç</p>
+                    <div class="slider-container" id="educationalScienceFalse" data-min="0" data-max="80">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateKpss()">Hesapla</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- ÖABT -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingOabt">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOabt" aria-expanded="true" aria-controls="collapseOabt">
+                  4. ÖABT (75 Soru)
+                </button>
+              </h2>
+              <div id="collapseOabt" class="accordion-collapse collapse" aria-labelledby="headingOabt" data-bs-parent="#accordionKpss">
+                <div class="accordion-body">
+                  <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                    <p class="">Doğru Sayısını Seç</p>
+                    <div class="slider-container" id="oabtTrue" data-min="0" data-max="75">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                    <p class="">Yanlış Sayısını Seç</p>
+                    <div class="slider-container" id="oabtFalse" data-min="0" data-max="75">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateKpss()">Hesapla</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <article class="card-bg">
+            <figure>
+              <div class="image">
+                <img src="[Kod-Sayfa-Gorsel]" alt="[Kod-Sayfa-Baslik]" class="img-responsive" width="100%" height="100%">
+              </div>
+            </figure>
+            <p>
+              KPSS, Kamu Personeli Seçme Sınavı'nın kısaltmasıdır. Türkiye'de, kamu sektöründe çalışabilmek için adayların girmesi gereken bir sınavdır. ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi) tarafından düzenlenir. KPSS, genel olarak iki ana grupta düzenlenir: KPSS A ve KPSS B. İşte bu grupların bazı özellikleri:
+            </p>
+            <p><strong>KPSS A Grubu</strong></p>
+            <p>KPSS A Grubu, lisans mezunları için düzenlenen bir sınavdır ve genellikle şu alanları kapsar:</p>
+            <figure>
+              <img src="/contents/kpss-a-grup.webp" alt="KPSS A Grubu" class="img-responsive" width="100%" height="100%">
+            </figure>
+            <p>
+              KPSS A sınavı, adayların kamu kurumlarındaki uzman, müfettiş, denetçi vb. pozisyonlara atanabilmeleri için gereklidir.
+            </p>
+            <p><strong>KPSS B Grubu</strong></p>
+            <p>
+              KPSS B Grubu sınavı, bütün lisans mezunları ya da mezun olabilecek durumda olan tüm adaylar KPSS B Lisans sınavına girebilir. KPSS B grubu kadrosal alımlar 2 ayıl aralıklarlarla yani çift yıllarda yapılır.
+            </p>
+            <p>
+              Tek yıllarda yapılan KPSS'ye sadece lisans (4 yıllık) mezunları katılabilirken, çift yıllarda yapılan KPSS'ye lise, ön lisans ve lisans mezunları katılabilmektedir. 
+            </p>
+            <p>
+              B Grubu Lisans kadrolarına <b>P3</b>, B Grubu Ön Lisans kadrolarına <b>P93</b>, ortaöğretim mezunlarına ayrılan B grubu kadrolara ise <b>P94</b> puan türü ile atama yapılmaktadır. Bu puanlar 2 yıl geçerlidir.
+            </p>
+            <section class="aside">
+              <div class="background">
+                <div class="d-flex justify-content-between align-items-center">
+                  <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                  <a href="/danismanlik-al" class="btn btn-secondary radius">Danışmanlık&nbsp;Al</a>
+                </div>
+              </div>
+            </section>
+            <p><strong>Genel Yetenek Soruların Testteki Yaklaşık Ağırlığı</strong></p>
+            <p class="mb-0"><strong>1&#41;&nbsp;Sözel Bölüm %50</strong></p>
+            <p>Sözel akıl yürütme (muhakeme) becerilerini, dil bilgisi ve yazım kurallarını ölçmeye yönelik sorulardan oluşacaktır.</p>
+            <p class="mb-0"><strong>2&#41;&nbsp;Sayısal Bölüm %50</strong></p>
+            <p>Sayısal ve mantıksal akıl yürütme (muhakeme) becerilerini ölçmeye yönelik sorulardan oluşacaktır.</p>
+            <p><strong>Genel Kültür Soruların Testteki Yaklaşık Ağırlığı</strong></p>
+            <p class="mb-0"><b>1&#41;&nbsp;Tarih %45</b></p>
+            <p class="mb-0">
+              <b>a&#41;&nbsp;</b>Osmanlı Öncesi Türk Devletleri Tarihi (Siyasal, sosyal, ekonomik ve kültürel gelişmeler) (%5)
+            </p>
+            <p class="mb-0">
+              <b>b&#41;&nbsp;</b>Osmanlı Tarihi (XIII. yüzyıldan XX. yüzyıl başlarına kadar yaşanan siyasal, sosyal, ekonomik ve kültürel gelişmeler) (%15)
+            </p>
+            <p class="mb-0">
+              <b>c&#41;&nbsp;</b>Atatürk İlkeleri ve İnkılap Tarihi (XX. yüzyıl başından XX. Yüzyılın ortalarına kadar, Osmanlı Devleti’nin yıkılışından İkinci Dünya Savaşı’nın sonuna kadar Türkiye tarihinde yaşanan siyasal, sosyal, ekonomik ve kültürel gelişmeler) (%20)
+            </p>
+            <p>
+              <b>ç&#41;&nbsp;</b>Çağdaş Türk ve Dünya Tarihi (XX. yüzyılın başlangıcından günümüze kadar Dünyada; İkinci Dünya Savaşı’ndan günümüze kadar
+              Türkiye’de yaşanan siyasal, sosyal, ekonomik ve kültürel gelişmeler) (%5)
+            </p>
+            <p class="mb-0"><b>2&#41;&nbsp;Türkiye Coğrafyası %30</b></p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Türkiye’nin fiziki özellikleri (%12)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Türkiye’nin beşerî özellikleri (%5)</p>
+            <p><b>c&#41;&nbsp;</b>Türkiye’nin ekonomik özellikleri (%13)</p>
+    
+            <p class="mb-0"><b>3&#41;&nbsp;Temel Yurttaşlık Bilgisi %15</b></p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Hukuk başlangıcı (%5)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Anayasa, İnsan Hakları Hukuku (%5)</p>
+            <p><b>c&#41;&nbsp;</b>İdare (%5)</p>
+    
+            <p><b>4&#41;&nbsp;Türkiye ve Dünya ile İlgili Genel, Kültürel ve Sosyoekonomik Konular %10</b></p>
+            <p class="mb-0"><b>Eğitim Bilimleri Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Öğretim İlke ve Yöntemleri %26</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Sınıf Yönetimi %6</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Öğretim Teknolojileri ve Materyal Tasarımı %6</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Program Geliştirme %6</p>
+            <p class="mb-0"><b>5&#41;&nbsp;</b>Ölçme ve Değerlendirme %15</p>
+            <p class="mb-0"><b>6&#41;&nbsp;</b>Öğrenme Psikolojisi %15</p>
+            <p class="mb-0"><b>7&#41;&nbsp;</b>Gelişim Psikolojisi %13</p>
+            <p><b>8&#41;&nbsp;</b>Rehberlik ve Özel Eğitim %13</p>
+    
+            <p class="mb-0"><b>Öğretmenlik Alan Bilgisi* Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi %80</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Alan Eğitimi %20</p>
+            <p>Not: İngilizce ile Sınıf Öğretmenliği alanlarında Alan Bilgisi % 60, Alan Eğitimi %40’dır.</p>
+    
+            <p class="mb-0"><b>Kamu Yönetimi Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Siyaset Bilimi %20</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Anayasa %15</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Yönetim Bilimleri %20</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Yönetim Hukuku %20</p>
+            <p class="mb-0"><b>5&#41;&nbsp;</b>Kentleşme ve Çevre Sorunları %15</p>
+            <p><b>6&#41;&nbsp;</b>Türk Siyasi Hayatı (Osmanlıdan Günümüze Siyasi Olaylar) %10</p>
+    
+            <p class="mb-0"><b>Hukuk Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Anayasa Hukuku %10</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>İdare Hukuku ve İdari Yargı %15</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Ceza Hukuku (Genel Hükümler ve Ceza Muhakemesi Hukuku) %15</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Medeni Hukuk %15</p>
+            <p class="mb-0"><b>5&#41;&nbsp;</b>Borçlar Hukuku (Genel Hükümler) %15</p>
+            <p class="mb-0"><b>6&#41;&nbsp;</b>Ticaret Hukuku %15</p>
+            <p><b>7&#41;&nbsp;</b>İcra ve İflas Hukuku %15</p>
+    
+            <p class="mb-0"><b>İktisat Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>İktisadi Doktrinler Tarihi %5</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Mikro İktisat %30</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Makro İktisat %25</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Para-Banka-Kredi %10</p>
+            <p class="mb-0"><b>5&#41;&nbsp;</b>Uluslararası İktisat %10</p>
+            <p class="mb-0"><b>6&#41;&nbsp;</b>Kalkınma-Büyüme %10</p>
+            <p><b>7&#41;&nbsp;</b>Türkiye Ekonomisi %10</p>
+    
+            <p class="mb-0"><b>İşletme Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Temel Kavramlar %10</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>İşletme Yönetimi %25</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Üretim Yönetimi %25</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Pazarlama Yönetimi %20</p>
+            <p><b>5&#41;&nbsp;</b>Finansal Yönetim %20</p>
+    
+            <p class="mb-0"><b>Maliye Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Maliye Teorisi %10</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Kamu Gelirleri %15</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Kamu Giderleri %15</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Kamu Borçları %15</p>
+            <p class="mb-0"><b>5&#41;&nbsp;</b>Bütçe %15</p>
+            <p class="mb-0"><b>6&#41;&nbsp;</b>Vergi Hukuku %15</p>
+            <p><b>7&#41;&nbsp;</b>Maliye Politikası %15</p>
+    
+            <p class="mb-0"><b>Muhasebe Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Genel Muhasebe %70</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Mali Tablolar Analizi %20</p>
+            <p><b>3&#41;&nbsp;</b>İhtisas Muhasebesi (Maliyet Muhasebesi, Yönetim Muhasebesi, Denetim, TFRS, TMS) %10</p>
+    
+            <p class="mb-0"><b>Çalışma Ekonomisi ve Endüstri İlişkileri Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>İş ve Sosyal Güvenlik Hukuku %55</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>İş Hukuku ve Teorisi (%20)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Sosyal Güvenlik Hukuku ve Teorisi (%25)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Sosyal Politika (%10)</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Çalışma Ekonomisi %30</p>
+            <p><b>3&#41;&nbsp;</b>Çalışma Psikolojisi ve Çalışma Sosyolojisi %15</p>
+    
+            <p class="mb-0"><b>İstatistik Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Olasılık ve Stokastik Süreçler %15</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Matematiksel İstatistik %15</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Yöneylem Araştırması %5</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Çok Değişkenli Analizler %10</p>
+            <p class="mb-0"><b>5&#41;&nbsp;</b>Parametrik Olmayan Testler %5</p>
+            <p class="mb-0"><b>6&#41;&nbsp;</b>Uygulamalı İstatistik %15</p>
+            <p class="mb-0"><b>7&#41;&nbsp;</b>Zaman Serileri %5</p>
+            <p class="mb-0"><b>8&#41;&nbsp;</b>Deney Tasarımı ve Varyans Analizi %10</p>
+            <p class="mb-0"><b>9&#41;&nbsp;</b>Örnekleme %10</p>
+            <p><b>10&#41;&nbsp;</b>Regresyon Analizi %10</p>
+    
+            <p class="mb-0"><b>Uluslararası İlişkiler Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Uluslararası İlişkiler Teorisi %20</p>
+            <p class="mb-0"><b>2&#41;&nbsp;</b>Uluslararası Hukuk %25</p>
+            <p class="mb-0"><b>3&#41;&nbsp;</b>Siyasi Tarih %20</p>
+            <p class="mb-0"><b>4&#41;&nbsp;</b>Uluslararası Güncel Sorunlar %10</p>
+            <p class="mb-0"><b>5&#41;&nbsp;</b>Uluslararası Örgütler %10</p>
+            <p><b>6&#41;&nbsp;</b>Türk Dış Politikası %15</p>
+    
+            <p><b>ÖABT</b></p>
+            <p class="mb-0"><b>Türkçe Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Anlama ve Anlatma Teknikleri (%27)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Dil Bilgisi ve Dil Bilimi (%20)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Çocuk Edebiyatı (%5)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Türk Halk Edebiyatı (%7)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Yeni Türk Edebiyatı (%7)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Eski Türk Edebiyatı (%7)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>Edebiyat Bilgi ve Kuramları (%7)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>İlköğretim Matematik Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Analiz (%28)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Cebir (%20)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Geometri (%20)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Uygulamalı Matematik (%12)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Fen Bilimleri Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Fizik (%24)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Kimya (%22)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Biyoloji (%22)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Yer Bilimi (Jeoloji) (%4)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Astronomi (%4)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Çevre Bilimi (%4)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Sosyal Bilgiler Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Tarih (%32)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Coğrafya (%28)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Siyaset Bilimi (%12)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Diğer Sosyal Bilim Alanları (%8)</p>
+            <p class="mb-0">Sosyal Bilgilerin Temelleri, Bilim, Teknoloji ve Toplum,</p>
+            <p class="mb-0">Sosyal Antropoloji ve Medeniyet Tarihi</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Türk Dili ve Edebiyatı Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Eski Türk Dili ve Yeni Türk Dili (%24)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Türk Halk Edebiyatı (%16)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Eski Türk Edebiyatı (%16)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Yeni Türk Edebiyatı (%24)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Tarih Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Tarih Metodu (%7)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Osmanlı Türkçesi (%5)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Eski Çağ Tarihi (%4)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>İslamiyet Öncesi Türk Tarihi (%9)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Orta Çağ İslam Tarihi (%11)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Osmanlı Tarihi (%13)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>Türkiye Cumhuriyeti Tarihi (%12)</p>
+            <p class="mb-0"><b>g&#41;&nbsp;</b>Ortaçağ'dan 20. Yüzyıl'a Dünya Tarihi (%11)</p>
+            <p class="mb-0"><b>ğ&#41;&nbsp;</b>20. Yüzyıl Türk ve Dünya Tarihi (%8)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Coğrafya Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Fiziki Coğrafya (%33)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Beşerî ve Ekonomik Coğrafya (%33)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Kıtalar ve Ülkeler Coğrafyası (%14)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Fizik Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Mekanik (%20)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Elektrik ve Manyetizma (%20)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Madde ve Özellikleri (%10)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Dalgalar ve Optik (%10)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Modern Fizik (%20)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Kimya/Kimya Teknolojisi Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Temel Kimya (%12)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Analitik Kimya (%20)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Anorganik Kimya (%20)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Organik Kimya (%20)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Fizikokimya (%8)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Biyoloji Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Hücre ve Metabolizma (%16)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Bitki Biyolojisi (%10)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>İnsan ve Hayvan Biyolojisi (%20)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Ekoloji (%10)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Canlıların Sınıflandırılması (%8)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Genetik ve Evrim (%16)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Matematik (Lise) Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Analiz (%28)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Cebir (%20)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Geometri (%16)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Uygulamalı Matematik (%16)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>İngilizce Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %60</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Dil Yeterliği (%34)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Dil Bilimi (%13)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Edebiyat (%13)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %40</p>
+    
+            <p class="mb-0"><b>Rehberlik Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Temel Psikolojik Kavramlar (%13)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Psikolojik Danışma Kuram İlke ve Teknikleri (%19)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Davranış ve Uyum Problemleri (%11)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Bireyi Tanıma Teknikleri (%9)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Bireyle ve Grupla Psikolojik Danışma (%9)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Mesleki Rehberlik ve Kariyer Danışmanlığı (%8)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>Psikolojik Danışma ve Rehberlikte Araştırma ve Program Geliştirme (%7)</p>
+            <p class="mb-0"><b>g&#41;&nbsp;</b>Meslek Etiği ve Yasal Konular (%4)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Sınıf Öğretmenliği Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %60</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>İlkokulda Temel Matematik (%12)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>İlkokulda Temel Fen Bilimleri (%12)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Türk Dili (%12)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Türk Tarihi ve Kültürü (%8)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Türkiye Coğrafyası ve Jeopolitiği (%8)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Çevre Eğitimi (%4)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>İlkokulda Drama (%4)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %40</p>
+    
+            <p class="mb-0"><b>Okul Öncesi Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Erken Çocukluk Eğitimine Giriş (%6)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Çocuk Sağlığı ve İlk Yardım (%5)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Erken Çocukluk Döneminde Gelişim (%18)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Çocuk Ruh Sağlığı (%8)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Erken Çocuklukta Oyun Gelişimi (%7)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Erken Çocukluk Dönemi Edebiyatı (%6)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>Erken Çocukluk Eğitiminde Drama (%6)</p>
+            <p class="mb-0"><b>g&#41;&nbsp;</b>Erken Çocukluk Eğitiminde Yaklaşım, Program ve Yöntemler (%19)</p>
+            <p class="mb-0"><b>ğ&#41;&nbsp;</b>Okula Uyum ve Erken Okuryazarlık Eğitimi (%5)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>Dîn Kültürü ve Ahlak Bilgisi Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Kur’an-ı Kerim ve Tecvid (%5)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Tefsir (%7)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Hadis (%7)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Fıkıh (%9)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Kelam (%8)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>İslam Mezhepleri ve Akımları (%5)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>İslam Tarihi (%9)</p>
+            <p class="mb-0"><b>g&#41;&nbsp;</b>İslam Kültür ve Medeniyeti (%6)</p>
+            <p class="mb-0"><b>ğ&#41;&nbsp;</b>İslam Felsefesi (%4)</p>
+            <p class="mb-0"><b>h&#41;&nbsp;</b>Din Felsefesi (%4)</p>
+            <p class="mb-0"><b>ı&#41;&nbsp;</b>Din Sosyolojisi (%4)</p>
+            <p class="mb-0"><b>i&#41;&nbsp;</b>Din Psikolojisi (%4)</p>
+            <p class="mb-0"><b>j&#41;&nbsp;</b>Din Eğitimi (%4)</p>
+            <p class="mb-0"><b>k&#41;&nbsp;</b>Dinler Tarihi (%4)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b>İmam-Hatip Lisesi Meslek Dersleri Soruların Testteki Yaklaşık Ağırlığı</b></p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Kur’an-ı Kerim ve Tecvid (%7)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>Tefsir (%9)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Hadis (%8)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Fıkıh (%10)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Kelam (%9)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>İslam Mezhepleri ve Akımları (%5)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>İslam Tarihi (%9)</p>
+            <p class="mb-0"><b>g&#41;&nbsp;</b>İslam Kültür ve Medeniyeti (%5)</p>
+            <p class="mb-0"><b>ğ&#41;&nbsp;</b>İslam Felsefesi (%3)</p>
+            <p class="mb-0"><b>h&#41;&nbsp;</b>Din Felsefesi (%3)</p>
+            <p class="mb-0"><b>ı&#41;&nbsp;</b>Din Sosyolojisi (%3)</p>
+            <p class="mb-0"><b>i&#41;&nbsp;</b>Din Psikolojisi (%3)</p>
+            <p class="mb-0"><b>j&#41;&nbsp;</b>Din Eğitimi (%3)</p>
+            <p class="mb-0"><b>k&#41;&nbsp;</b>Dinler Tarihi (%3)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p class="mb-0"><b></b>Beden Eğitimi Soruların Testteki Yaklaşık Ağırlığı</p>
+            <p class="mb-0"><b>1&#41;&nbsp;</b>Alan Bilgisi Testi %80</p>
+            <p class="mb-0"><b>a&#41;&nbsp;</b>Beden Eğitimi ve Sporun Temelleri (%13)</p>
+            <p class="mb-0"><b>b&#41;&nbsp;</b>İnsan Anatomisi ve Kinesiyoloji (%5)</p>
+            <p class="mb-0"><b>c&#41;&nbsp;</b>Sağlık Bilgisi ve İlk Yardım (%4)</p>
+            <p class="mb-0"><b>ç&#41;&nbsp;</b>Egzersiz Fizyolojisi (%7)</p>
+            <p class="mb-0"><b>d&#41;&nbsp;</b>Antrenman Bilgisi (%4)</p>
+            <p class="mb-0"><b>e&#41;&nbsp;</b>Fiziksel Uygunluk (%5)</p>
+            <p class="mb-0"><b>f&#41;&nbsp;</b>Egzersiz ve Beslenme (%3)</p>
+            <p class="mb-0"><b>g&#41;&nbsp;</b>Engelliler İçin Beden Eğitimi ve Spor (%3)</p>
+            <p class="mb-0"><b>ğ&#41;&nbsp;</b>Psikomotor Gelişim (%5)</p>
+            <p class="mb-0"><b>h&#41;&nbsp;</b>Beden Eğitimi ve Spor Yönetimi (%3)</p>
+            <p class="mb-0"><b>ı&#41;&nbsp;</b>Beceri Öğrenimi (%5)</p>
+            <p class="mb-0"><b>i&#41;&nbsp;</b>Atletizm (%4)</p>
+            <p class="mb-0"><b>j&#41;&nbsp;</b>Takım Sporları (%8)</p>
+            <p class="mb-0"><b>k&#41;&nbsp;</b>Ritim Eğitimi ve Dans, Halk Oyunları (%4)</p>
+            <p class="mb-0"><b>l&#41;&nbsp;</b>Jimnastik (%4)</p>
+            <p class="mb-0"><b>m&#41;&nbsp;</b>Eğitsel Oyunlar (%3)</p>
+            <p><b>2&#41;&nbsp;</b>Alan Eğitimi Testi %20</p>
+    
+            <p>KPSS A Grubu sınavında, adayların kendi branşlarına yönelik bilgileri de test eden bir "Alan Bilgisi" bölümü bulunur.</p>
+            <p>Bu konuların her biri için detaylı bir çalışma yapmak, çeşitli kaynak kitaplar ve deneme sınavları kullanmak önemlidir.</p>
+    
+            <h3>KPSS Puan Hesaplama Formülü</h3>
+            <p>
+              Sınavda yer alan her test kendi içinde değerlendirilecektir. Her testte, örneğin Genel Yetenekte, doğru cevap sayısından yanlış cevap sayısının dörtte biri çıkarılarak ham puanlar bulunacak, bu puanların ortalama ve standart sapmaları kullanılarak standart puanlar hesaplanacaktır. 
+              Bir testte, en az 1 ham puanı (net) bulunmayan adaylar bu test için yapılacak hesaplamalara alınmayacaklar ve bu adaylara bu test için standart puan hesaplanmayacaktır. YDS’de en az 1 ham puanı bulunmayan adayların yabancı dil standart puanı hesaplanmayacaktır.
+            </p>
+            <p><b>Önce net sayınızı hesaplayın:</b></p>
+            <p><b>Net=&nbsp;</b>( Doğru Sayısı ) - ( Yanlış Sayısı / 4 )</p>
+            <p>Daha sonra bu net sayıları kullanarak KPSS puanını hesaplayın:</p>
+            <figure>
+              <img src="/contents/kpss-puan-hesaplama.webp" alt="KPSS Puan Hesaplama Formulü" width="50%" height="50%">
+            </figure>
+            <p class="mb-0"><b>Kısaltmalar</b></p>
+            <p class="mb-0">KPSS: Kamu Personel Seçme Sınavı</p>
+            <p class="mb-0">ASP: Ağırlıklı standart puan</p>
+            <p class="mb-0">X: ASP dağılımının ortalaması</p>
+            <p class="mb-0">S: ASP dağılımının standart sapması</p>
+            <p>B: ASP dağılımındaki en yüksek ASP</p>
+            <p>
+              ÖSYM, farklı puan türleri için farklı formüller ve katsayılar belirler. Bu yüzden, KPSS puanını hesaplarken, hangi KPSS grubu ve puan türü için hesaplama yaptığınıza dikkat etmeniz gerekmektedir.
+            </p>
+            <p>
+              ÖSYM'nin resmi web sitesini ziyaret ederek güncel formül ve katsayı bilgilerini öğrenmenizi öneririz.
+            </p>
+          </article>  
+        </div>
+        <div class="col-lg-12 hidden" id="calc-result">
+          <div class="card-bg">
+            <div class="top d-flex justify-content-between align-items-center">
+              <h2>KPSS Puan Hesaplama Sonuçları</h2>
+                <a href="javascript:void(0);" class="btn btn-secondary" onclick="location.reload();">Tekrar&nbsp;Hesapla</a>
+            </div>
+            <div class="result-bg">
+              <span class="name">KPSS P10 Puan</span>
+              <span class="point" id="p10Points">0</span>
+            </div>
+            <div class="result-bg">
+              <span class="name">KPSS P3 Puan</span>
+              <span class="point" id="p3Points">0</span>
+            </div>
+            <div class="result-bg">
+              <span class="name">KPSS P121 Puan</span>
+              <span class="point" id="p121Points">0</span>
+            </div>
+            <div class="result-bg">
+              <span class="name">KPSS P93 Puan</span>
+              <span class="point" id="p93Points">0</span>
+            </div>
+            <div class="result-bg">
+              <span class="name">KPSS P94 Puan</span>
+              <span class="point" id="p94Points">0</span>
+            </div>
+            <div class="lesson-result">
+              <ul>
+                <li>
+                  <span class="lesson">Genel Yetenek (60 Soru)</span>
+                  <span class="net" id="generalAbilityNet">0 Net</span>
+                </li>
+                <li>
+                  <span class="lesson">Genel Kültür (60 Soru)</span>
+                  <span class="net" id="generalCultureNet">0 Net</span>
+                </li>
+                <li>
+                  <span class="lesson">Eğitim Bilimleri (80 Soru)</span>
+                  <span class="net" id="educationalScienceNet">0 Net</span>
+                </li>
+                <li>
+                  <span class="lesson">ÖABT (75 Soru)</span>
+                  <span class="net" id="oabtNet">0 Net</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="aside hidden" id="aside">
+      <div class="background">
+        <div class="d-flex justify-content-between align-items-center">
+          <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+          <a href="/danismanlik-al" class="btn btn-secondary radius">Danışmanlık&nbsp;Al</a>
+        </div>
+      </div>
+    </section>
+</template>

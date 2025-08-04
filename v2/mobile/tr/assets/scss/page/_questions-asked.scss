@@ -1,0 +1,167 @@
+.content{
+    &.questions-asked{
+        background-image: url(/assets/img/mobile/bg/full-secreen-pink-blue.webp);
+        background-repeat: no-repeat;
+        background-position: center 0px;
+        width: 100%;
+        height: auto;
+        padding-top: 2rem;
+        padding-bottom: 6.5rem;
+        ul#pills-tab {
+            flex-wrap: nowrap;
+            overflow: auto;
+            align-items: flex-end;
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        h1{
+            font-size: 1.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 16px;
+            color: $dark-purple;
+            text-align: center;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+        .sub-title{
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 18px;
+            color: $dark-pink;
+            text-align: center;
+            display: block;
+            margin-bottom: 0.9rem;
+        }
+        .search-container{
+            position: relative;
+            margin-bottom: 3rem;
+            input[type="text"] {
+                display: block;
+                width: 100%;
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: $dark-pink;
+                padding: 1rem 0.8rem;
+                border-radius: 11px;
+                border: 2px solid $dark-pink;
+                &::placeholder{
+                    font-size: 0.75rem;
+                    color: $dark-pink;
+                }
+                &:focus, &:focus-visible{
+                    outline: $dark-pink !important;
+                }
+            }
+            button{
+                position: absolute;
+                right: 0;
+                top: 0;
+                height: 100%;
+                width: 50px;
+                background: transparent;
+                border: transparent;
+                font-size: 20px;
+                color: #4b00ff;
+                cursor: pointer;
+                outline: 0;
+                .icon{
+                    &:before{
+                        background-color: $dark-pink;
+                    }
+                }
+            }
+        }
+        .horizontal{
+            width: 90%;
+        }
+        .card{
+            border: 2px solid $dark-purple;
+            border-radius: 15px;
+            margin-right: 0.5rem;
+            margin-bottom: 1rem;
+            min-width: 133px;
+            min-height: 86px;
+            max-width: 180px;
+            max-height: 100px;
+            width: 45% !important;
+            height: 45% !important;
+            aspect-ratio: 3/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem; 
+            a{
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                &:focus-visible{
+                    outline: none;
+                }
+            }
+            p{
+                font-size: 0.75rem;
+                font-weight: 600;
+                line-height: 17px;
+                text-align: center;
+                color: $dark-purple;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                margin-bottom: 0;
+            }
+        }
+        .modal.questions-asked{
+            .modal-content{
+                min-height: auto;
+            }
+            .modal-body{
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+                h3{
+                    font-size: 0.9rem;
+                    font-weight: 700;
+                    line-height: 24px;
+                    text-align: center;
+                    color: $subtitle-purple;  
+                    margin-bottom: 2rem;
+                }
+                .icon{
+                    &.ldquo{
+                        &:before{
+                            left: 0rem;
+                            bottom: 1rem;
+                            width: 2rem;
+                            height: 2rem;
+                            margin-right: 0;
+                            background-color: $subtitle-purple;
+                        }
+                    }
+                    &.rdquo{
+                        &:before{
+                            float: right;
+                            bottom: 0;
+                            right: 0rem;
+                            width: 2rem;
+                            height: 2rem;
+                            margin-right: 0;
+                            background-color: $subtitle-purple;
+                        }
+                    }
+                }
+                .paragraph{
+                    p{
+                        font-size: 0.75rem;
+                        font-style: italic;
+                        font-weight: 500;
+                        line-height: 17px;
+                        color: $subtitle-purple;
+                        text-align: center;
+                        margin: 0 1.5rem;
+                    }
+                }
+            }
+        }
+    }
+}

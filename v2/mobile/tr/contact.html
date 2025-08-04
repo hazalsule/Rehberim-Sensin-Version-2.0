@@ -1,0 +1,42 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_inner" title="İletişim" page="contact">
+    <div class="content contact">
+        <section class="contact-area">
+            <div>
+                <h1>Rehberim Sensin İletişim</h1>
+                <p class="description">
+                    Rehberim Sensin yalnızca bilimsel araştırmalarla etkili olduğu kanıtlanmış öğrenim strateji ve tekniklerini kullanır.
+                </p>
+            </div>
+            <div class="info">
+                <h2>Bize Ulaşın;</h2>
+                <a href="tel:+905545379725"> <i class="icon phone"></i><span>+90 554 537 97 25</span></a>
+                <a href="mailto:bilgidestek@rehberimsensin.com"> <i class="icon mail"></i><span>bilgidestek@rehberimsensin.com</span></a>
+                <span><i class="icon address"></i><span>Sancak Caddesi No:9 Palandöken/Erzurum</span></span>
+            </div>
+        </section>
+        <section class="card">
+            <form>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="concactName" placeholder="İsim Soyisim">
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="concactEmail" placeholder="E-Posta Adresiniz">
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="concactTel" placeholder="Telefon Numaranız" oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="11">
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="concactsubject" placeholder="Konu">
+                </div>
+                <div class="mb-3">
+                    <textarea class="form-control" id="contactTextarea" rows="4" placeholder="Mesajınızı Yazınız"></textarea>
+                </div>
+                <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-primary radius">Gönder</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</template>

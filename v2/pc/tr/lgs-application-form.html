@@ -1,0 +1,148 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_inner" title="LGS Başvuru Formu" page="lgs-application-form">
+    <div class="content advice application-form">
+        <h1>LGS Başvuru Formu</h1>
+        <span class="sub-title">Rehberim Sensin LGS Başvuru Formu</span>
+        <div class="container">
+            <form method="post" id="formBasvuruLgs">
+                <input type="hidden" name="BlockAddBasvuruToken" value="ceb4005198b09e81d9b62c588c7481bdc3241730368084780006ab229a477b7f">
+                <input type="hidden" name="BlockAddBasvuruType" value="2">
+                <input type="hidden" name="BlockBasvuruPaketAdi" value="Rehberim Sensin LGS Başvuru Formu">
+                <input type="hidden" name="BlockMezunSiralama" value="">
+                <input type="hidden" name="BlockAlanDurum" value="5">
+                <input type="hidden" name="BlockDersDurum22" value="1">
+                <input type="hidden" name="BlockDersDurum23" value="1">
+                <input type="hidden" name="BlockDersDurum24" value="1">
+                <input type="hidden" name="BlockDersDurum25" value="1">
+                <input type="hidden" name="BlockDersDurum26" value="1">
+                <input type="hidden" name="BlockDersDurum27" value="1">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="input-field mb-4">
+                            <label for="BlockAdiSoyadi" class="form-label">Ad Soyad</label>
+                            <input type="text" class="form-control" id="BlockAdiSoyadi" name="BlockAdiSoyadi" required placeholder="Ad Soyad" />
+                            <small id="email-error">Bu alan boş bırakılamaz</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="input-field mb-4">
+                            <label for="BlockEposta" class="form-label">E-Posta Adresi</label>
+                            <input type="text" class="form-control" id="BlockEposta" name="BlockEposta" required placeholder="E-Posta adresinizi yazınız">
+                            <small id="email-error">E-posta adresi eksik veya hatalı</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="input-field mb-4">
+                            <label for="BlockTelefon" class="form-label">Telefon</label>
+                            <input type="text" class="form-control" id="BlockTelefon" name="BlockTelefon" required oninput="this.value = this.value.replace(/[^0-9]/g, '');" maxlength="10" placeholder="(5xx) xxx xx xx">
+                            <small id="email-error">Bu alan boş bırakılamaz</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <label class="form-label mb-4">Öğrenim durumunuzu belirtiniz.</label>
+                        <div class="d-flex justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="BlockOgrenimDurum7" name="BlockOgrenimDurum" required value="7">
+                                <label class="form-check-label" for="BlockOgrenimDurum7">7.Sınıf</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" id="BlockOgrenimDurum8" name="BlockOgrenimDurum" required value="8">
+                                <label class="form-check-label" for="BlockOgrenimDurum8">8.Sınıf</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <label class="form-label mb-4">Dershane veya kursa gidiyor musunuz?</label>
+                    <div class="d-flex justify-content-between">
+                        <div class="form-check">
+                            <input class="form-check-input special-input" type="radio" name="BlockKursDurum" id="BlockKursDurum5" required value="5">
+                            <label class="form-check-label" for="BlockKursDurum5">Evet</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input hide" type="radio" name="BlockKursDurum" id="BlockKursDurum6" required value="6">
+                            <label class="form-check-label" for="BlockKursDurum6">Hayır</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input special-input" type="radio" name="BlockKursDurum" id="BlockKursDurum7" required value="7">
+                            <label class="form-check-label" for="BlockKursDurum7">Özel Ders Alıyorum</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-12 derskursalam" style="display: none;">
+                    <div class="input-field mb-4 show-input" id="showInput">
+                        <label for="BlockKursDurumZaman" class="form-label"> Dershaneye veya kursa gidiyorsanız hangi saatlerde gidiyorsunuz? Giriş ve çıkış saatlerinizi yazın lütfen. </label>
+                        <input type="text" class="form-control" id="BlockKursDurumZaman" name="BlockKursDurumZaman">
+                    </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="input-field mb-4">
+                        <label for="BlockAlanNetortalama" class="form-label"> Deneme çözdüyseniz son 5 LGS netlerinizin ortalamasını yazınız. </label>
+                        <input type="number" class="form-control" id="BlockAlanNetortalama" name="BlockAlanNetortalama" required>
+                    </div>
+                    <div class="input-field mb-4">
+                        <label for="BlockAlanHedefValue" class="form-label"> Hedefinizdeki lise ve yüzdelik dilim nedir? </label>
+                        <input type="text" class="form-control" id="BlockAlanHedefValue" name="BlockAlanHedefValue" required>
+                    </div>
+                    <div class="col-lg-12 mb-4">
+                        <label class="form-label">Daha önce program yapıp uyamadığınız oldu mu?</label>
+                        <div class="row">
+                            <div class="col-lg-2 d-flex justify-content-between">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="BlockDersProgram" id="BlockDersProgram3" value="3" required>
+                                    <label class="form-check-label" for="BlockDersProgram3">Evet</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="BlockDersProgram" id="BlockDersProgram4" value="4" required>
+                                    <label class="form-check-label" for="BlockDersProgram4">Hayır</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="input-field mb-4">
+                            <label for="BlokDersProgramUyku" class="form-label"> Hangi saatlerde uyuyup, hangi saatlerde uyanıyorsunuz? </label>
+                            <input type="text" class="form-control" id="BlokDersProgramUyku" name="BlokDersProgramUyku" required>
+                        </div>
+                        <label class="form-label">Günlük kaç saat ders çalışıyorsunuz?</label>
+                        <div class="col-lg-6 d-flex justify-content-between mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="BlockDersSaat" id="BlockDersSaat6" value="6" required>
+                                <label class="form-check-label" for="BlockDersSaat6">1-3 Saat</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="BlockDersSaat" id="BlockDersSaat7" value="7" required>
+                                <label class="form-check-label" for="BlockDersSaat7">3-5 Saat</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="BlockDersSaat" id="BlockDersSaat8" value="8" required>
+                                <label class="form-check-label" for="BlockDersSaat8">5-7 Saat</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="BlockDersSaat" id="BlockDersSaat9" value="9" required>
+                                <label class="form-check-label" for="BlockDersSaat9">7-9 Saat</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="BlockDersSaat" id="BlockDersSaat10" value="10" required>
+                                <label class="form-check-label" for="BlockDersSaat10">9+ Saat</label>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="BlockBeklenti" class="form-label">Danışmanlıktan beklentileriniz neler, uygun görülürseniz size dönüş yapılacaktır.</label>
+                            <textarea class="form-control" id="BlockBeklenti" name="BlockBeklenti" required rows="3"></textarea>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="radio" name="Kvkkbuton" id="Kvkkbuton" value="Kvkkbuton" required>
+                            <label class="form-check-label" for="Kvkkbuton">
+                            <a href="/aydinlatma-metni" title="KVKK Aydınlatma metni" target="_blank">KVKK Aydınlatma metni</a>, &nbsp; <a href="/acik-riza-metni" title="Açık Rıza Metni" target="_blank">Açık Rıza Metni</a>, &nbsp; <a href="/kullanici-sozlesmesi" title="Kullanıcı Sözleşmesi" target="_blank">Kullanıcı Sözleşmesi</a>&nbsp;ve&nbsp; <a href="/gizlilik-ve-cerez-politikasi" title="Gizlilik ve Çerez Politikası" target="_blank">Gizlilik ve Çerez Politikası</a>'nı&nbsp;okudum, anladım ve onaylıyorum. </label>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn-secondary btnkaydetLgs" onclick="javascript:return kontrolLgs();">Ücretsiz Gönder</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</template>

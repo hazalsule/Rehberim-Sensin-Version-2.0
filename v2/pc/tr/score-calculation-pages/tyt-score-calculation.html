@@ -1,0 +1,450 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="TYT Puan Hesaplama" page="score-calculation-tyt">
+    <div class="content score-calculation">
+        <h1 class="text-center">
+            TYT Puan Hesaplama
+        </h1>
+        <div class="container-xxl">
+            <div class="row">
+                <div class="col-lg-3">
+                <div class="menu">
+                    <ul>
+                    <li class="active">
+                        <a href="/tyt-puan-hesaplama">
+                        <span>TYT PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/ayt-puan-hesaplama">
+                        <span>AYT PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                        </a>
+                    </li>
+                        <li>
+                        <a href="/ydt-puan-hesaplama">
+                        <span>YDT PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                        </a>
+                    </li>
+                    </ul>
+                </div>
+                </div>
+                <div class="col-lg-9" id="calc-area">
+                <div class="accordion" id="accordionTyt">
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingDiploma">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiploma" aria-expanded="true" aria-controls="collapseDiploma">
+                        1. Diploma Puanı
+                        </button>
+                    </h2>
+                    <div id="collapseDiploma" class="accordion-collapse collapse show" aria-labelledby="headingDiploma" data-bs-parent="#accordionTyt">
+                        <div class="container">
+                        <div class="accordion-body">
+                            <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Önce diploma puanınızı seçin.</p>
+                            <div class="slider-container" id="diplomaPoints" data-min="50" data-max="100">
+                                <div class="slider-track"></div>
+                                <div class="slider-thumb"></div>
+                                <div class="slider-value">50</div>
+                            </div>
+                            <p class="mb-4">Geçen sene bir bölüme yerleştim.</p>
+                            <div class="form-check custom-check">
+                                <input id="settled" type="checkbox">
+                            </div>
+                            </div>
+                            <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-continue" onclick="jump(this)">Devam Et</a>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTurkish">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTurkish" aria-expanded="true" aria-controls="collapseTurkish">
+                        2. Türkçe (40 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseTurkish" class="accordion-collapse collapse" aria-labelledby="headingTurkish" data-bs-parent="#accordionTyt">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="turkishTrue" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="turkishFalse" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateTyt()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingSocial">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSocial" aria-expanded="true" aria-controls="collapseSocial">
+                        3. Sosyal Bilimler (20 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseSocial" class="accordion-collapse collapse" aria-labelledby="headingSocial" data-bs-parent="#accordionTyt">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="socialTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="socialFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateTyt()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingMath">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMath" aria-expanded="true" aria-controls="collapseMath">
+                        4. Temel Matematik (40 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseMath" class="accordion-collapse collapse" aria-labelledby="headingMath" data-bs-parent="#accordionTyt">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="mathTrue" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="mathFalse" data-min="0" data-max="40">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateTyt()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingScience">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseScience" aria-expanded="true" aria-controls="collapseScience">
+                        5. Fen Bilimleri (20 Soru)
+                        </button>
+                    </h2>
+                    <div id="collapseScience" class="accordion-collapse collapse" aria-labelledby="headingScience" data-bs-parent="#accordionTyt">
+                        <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                            <p class="">Doğru Sayısını Seç</p>
+                            <div class="slider-container" id="scienceTrue" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                            <p class="">Yanlış Sayısını Seç</p>
+                            <div class="slider-container" id="scienceFalse" data-min="0" data-max="20">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateTyt()">Hesapla</a>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <article class="card-bg">
+                    <figure>
+                    <div class="image">
+                        <img src="[Kod-Sayfa-Gorsel]" alt="[Kod-Sayfa-Baslik]" width="800px" height="450px">
+                    </div>
+                    </figure>
+                    <p>
+                    TYT, "Temel Yeterlilik Testi" anlamına gelir ve Türkiye'de üniversiteye giriş için yapılan iki aşamalı sınavın ilk aşamasıdır. ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi) tarafından düzenlenen bu sınav, genellikle Haziran ayında yapılır. TYT, öğrencilerin Türkçe, temel matematik, sosyal bilimler ve fen bilimleri konularındaki temel yeterliliklerini ölçmeyi amaçlar.
+                    TYT'yi başarıyla geçen öğrenciler, ikinci aşama sınavı olan AYT (Alan Yeterlilik Testi) veya YDT (Yabancı Dil Testi) sınavlarına girebilirler. AYT daha spesifik konuları (örneğin, Matematik-2, Fizik, Kimya, Biyoloji, Tarih, Coğrafya, Felsefe Grubu gibi) kapsar ve öğrencilerin hangi bölüme yerleşebileceği bu ikinci aşama sınavına da bağlıdır.
+                    TYT, üniversiteye giriş sürecinin ilk aşaması olduğu için genellikle çok sayıda öğrenci tarafından büyük önem taşır. Öğrenciler, TYT'ye hazırlanırken çeşitli kaynak kitaplar, deneme sınavları ve kurslar kullanabilirler.
+                    </p>
+                    <p> TYT (Temel Yeterlilik Testi), Türkiye'deki öğrencilerin yükseköğretim kurumlarına girmek için girdikleri önemli bir sınavdır. TYT puan hesaplama sürecini anlamak, stratejik hazırlık ve hedef belirleme için esastır. Bu kapsamlı rehberde, puan hesaplama yöntemleri, formüller ve ipuçları üzerinde duracağız.</p>
+                    <h3>TYT Puanı Nedir?</h3>
+                    <p>
+                    TYT puanı, Türkiye'de üniversiteye giriş için yapılan Temel Yeterlilik Testi'nden (TYT) alınan puanı temsil eder. Sınavın farklı bölümleri vardır: Türkçe, Temel Matematik, Sosyal Bilimler ve Fen Bilimleri. Öğrencilerin bu bölümlerde aldıkları ham puanlar, ÖSYM tarafından belirlenen bir formülle işlenerek TYT puanına dönüştürülür.
+                    </p>
+                    <p>
+                    TYT puanının hesaplanmasında her bir dersin ağırlığı, doğru ve yanlış sayısı gibi faktörler göz önünde bulundurulur. Yanlış cevaplar, doğru cevapları bir miktar etkileyebilir; yani, yanlış cevap vermek doğru cevapların puanını azaltabilir.
+                    </p>
+                    <p>
+                    TYT puanı en küçüğü 100 ile en büyüğü 500 arasında bir değere sahiptir. Öğrenciler, bu puanı alarak iki yıllık ön lisans programlarına veya bazı dört yıllık lisans programlarına yerleşebilirler. Ancak daha yüksek puan gereksinimine sahip dört yıllık lisans programlarına veya özel burslara sahip olabilmek için genellikle AYT (Alan Yeterlilik Testi) veya YDT (Yabancı Dil Testi) sınavlarını da geçmek gereklidir. TYT puanınız hesaplanmasında ilk koşul Türkçe veya Temel Matematik Testinden en az birinden 0.5 ham puan ve üstü almaktır. Aksi halde TYT puanınız hesaplanmaz. TYT puanınız hesaplanmazsa AYT girmiş olsanız bile o da hesaplanmayacaktır.
+                    </p>
+                    <figure>
+                    <img src="/contents/agirlik-puan-hesaplama.webp" alt="Ağırlık Puanının Hesaplanması" class="img-responsive" width="100%" height="100%">
+                    </figure>
+                    <p>
+                    TYT’de ağırlıklı puanların ders bazında ÖSYM verilerine göre değerleri:
+                    </p>
+                    <figure>
+                    <img src="/contents/yks-tyt-puan-turu-hesaplama.webp" alt="YKS-TYT Puan Türünün Hesaplanmasında Testlerin Ağırlıkları" class="img-responsive" width="100%" height="100%">
+                    </figure>
+                    <div class="aside">
+                    <!-- <img src="/assets/img/bg/aside.png" alt=""> -->
+                    <div class="background">
+                        <div class="d-flex justify-content-between align-items-center">
+                        <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                        <a href="/danismanlik-al" class="btn btn-light">Danışmanlık&nbsp;Al</a>
+                        </div>
+                    </div>
+                    </div>
+                    <h3>TYT'de Hangi Konular ve Sorular Çıkıyor?</h3>
+                    <p>
+                    TYT (Temel Yeterlilik Testi) sınavında aşağıdaki derslerden ve konulardan sorular gelmektedir:
+                    </p>
+                    <p class="mb-0"><strong>Türkçe: 40 soru</strong></p>
+                    <ul>
+                    <li>Sözcükte Anlam</li>
+                    <li>Söz Yorumu</li>
+                    <li>Deneyim ve Atasözü</li>
+                    <li>Cümlede Anlam</li>
+                    <li>Paragraf</li>
+                    <li>Paragrafta Anlatım Teknikleri</li>
+                    <li>Paragrafta Düşünceyi Geliştirme Yolları</li>
+                    <li>Paragrafta Yapı</li>
+                    <li>Paragrafta Konu-Ana Düşünce</li>
+                    <li>Paragrafta Yardımcı Düşünce</li>
+                    <li>Ses Bilgisi</li>
+                    <li>Yazım Kuralları</li>
+                    <li>Noktalama İşaretleri</li>
+                    <li>Sözcükte Yapı/Ekler</li>
+                    <li>Sözcük Türleri</li>
+                    <li>İsimler</li>
+                    <li>Zamirler</li>
+                    <li>Sıfatlar</li>
+                    <li>Zarflar</li>
+                    <li>Edat – Bağlaç – Ünlem</li>
+                    <li>Fiiller</li>
+                    <li>Fiilde Anlam (Kip-Kişi-Yapı)</li>
+                    <li>Ek Fiil</li>
+                    <li>Fiilimsi</li>
+                    <li>Fiilde Çatı</li>
+                    <li>Sözcük Grupları</li>
+                    <li>Cümlenin Ögeleri</li>
+                    <li>Cümle Türleri</li>
+                    <li>Anlatım Bozukluğu</li>
+                    </ul>
+                    <p class="mb-0"><strong>Temel Matematik: 40 soru</strong></p>
+                    <ul>
+                    <li>Temel Kavramlar</li>
+                    <li>Sayı Basamakları</li>
+                    <li>Bölme ve Bölünebilme</li>
+                    <li>EBOB – EKOK</li>
+                    <li>Rasyonel Sayılar</li>
+                    <li>Basit Eşitsizlikler</li>
+                    <li>Mutlak Değer</li>
+                    <li>Üslü Sayılar</li>
+                    <li>Köklü Sayılar</li>
+                    <li>Çarpanlara Ayırma</li>
+                    <li>Oran Orantı</li>
+                    <li>Denklem Çözme</li>
+                    <li>Problemler
+                        <ul class="mb-0">
+                        <li>Sayı Problemleri</li>
+                        <li>Kesir Problemleri</li>
+                        <li>Yaş Problemleri</li>
+                        <li>Hareket Hız Problemleri</li>
+                        <li>İşçi Emek Problemleri</li>
+                        <li>Yüzde Problemleri</li>
+                        <li>Kar Zarar Problemleri</li>
+                        <li>Karışım Problemleri</li>
+                        <li>Grafik Problemleri</li>
+                        <li>Rutin Olmayan Problemleri</li>
+                        </ul>
+                    </li>
+                    <li>Kümeler – Kartezyen Çarpım</li>
+                    <li>Mantık</li>
+                    <li>Fonksiyonlar</li>
+                    <li>Polinomlar</li>
+                    <li>2.Dereceden Denklemler</li>
+                    <li>Permütasyon ve Kombinasyon</li>
+                    <li>Olasılık</li>
+                    <li>Veri – İstatistik</li>
+                    <li>
+                        <strong>Geometri</strong>
+                        <ul>
+                        <li>Temel Kavramlar</li>
+                        <li>Doğruda Açılar</li>
+                        <li>Üçgende Açılar</li>
+                        <li>Özel Açılar
+                            <ul class="mb-0">
+                            <li>Dik Üçgen</li>
+                            <li>İkizkenar Üçgen</li>
+                            <li>Eşkenar Üçgen</li>
+                            </ul>
+                        </li>
+                        <li>Açıortay</li>
+                        <li>Kenarortay</li>
+                        <li>Eşlik ve Benzerlik</li>
+                        <li>Üçgende Alan</li>
+                        <li>Üçgende Benzerlik</li>
+                        <li>Açı kenar bağlantıları</li>
+                        <li>Çokgenler</li>
+                        <li>Özel Dörtgenler
+                            <ul class="mb-0">
+                            <li>Dörtgenler</li>
+                            <li>Detroit</li>
+                            <li>Paralelkenar</li>
+                            <li>Eşkenar Dörtgen</li>
+                            <li>Dikdörtgen</li>
+                            <li>Kare</li>
+                            <li>Yamuk</li>
+                            </ul>
+                        </li>
+                        <li>Çember ve Daire
+                            <ul class="mb-0">
+                            <li>Çemberde Açı</li>
+                            <li>Çemberde Uzun</li>
+                            <li>Dairede Çevre ve Alan</li>
+                            </ul>
+                        </li>
+                        <li>Analitik Geometri
+                            <ul class="mb-0">
+                            <li>Noktanın Analitiği</li>
+                            <li>Doğrunun Analitiği</li>
+                            <li>Dönüşüm Geometrisi</li>
+                            <li>Analitik Geometri</li>
+                            </ul>
+                        </li>
+                        <li>Katı Cisimler
+                            <ul class="mb-0">
+                            <li>Prizmalar</li>
+                            <li>Küp</li>
+                            <li>Silindir</li>
+                            <li>Piramit</li>
+                            <li>Koni</li>
+                            <li>Küre</li>
+                            <li>Çember analitiği</li>
+                            </ul>
+                        </li>
+                        </ul>
+                    </li>
+                    </ul>
+                    <p class="mb-0"><strong>Sosyal Bilimler (20 soru):</strong></p>
+                    <ul>
+                    <li style="list-style: none;">Tarih: 5</li>
+                    <li style="list-style: none;">Coğrafya: 5</li>
+                    <li style="list-style: none;">Felsefe: 5</li>
+                    <li style="list-style: none;">Din Kültürü ve Ahlak Bilgisi (veya ilave Felsefe soruları): 5</li>
+                    </ul>
+                    <p class="mb-0"><strong>Fen Bilimleri (20 soru):</strong></p>
+                    <ul>
+                    <li style="list-style: none;">Fizik: 7</li>
+                    <li style="list-style: none;">Kimya: 7</li>
+                    <li style="list-style: none;">Biyoloji: 6</li>
+                    </ul>
+                    <p>
+                    Bu bilgiler, ÖSYM'nin belirlediği TYT ders soru dağılımları temel alarak verilmiştir.
+                    Öğrencilerin sınava girmeden önce ÖSYM'nin güncel konu dağılımlarını ve kılavuzunu incelemesi önerilir.
+                    </p>
+                    <h3>TYT Puan Hesaplama Formülü</h3>
+                    <p>
+                    TYT (Temel Yeterlilik Testi), Türkiye'de üniversiteye giriş sınavlarının bir parçasıdır. TYT puanını hesaplamak için, ÖSYM tarafından belirlenen doğru yanıt sayısına göre belirli bir formül kullanılır. Puan hesaplama formülü şöyledir:
+                    </p>
+                    <p>
+                    <strong>TYT Puanı:&nbsp;</strong>
+                    Yapılan her bir net (Her yanlış 0,25 net olarak doğrulardan çıkarılır yani her 4 yanlış 1 doğruyu götürür. Bu şekilde hesaplanan netleri alttaki puan türleriyle çarptığınızda ve ÖSYM’nin her adaya verdiği 100 puanı eklediğinizde TYT puanınızı bulursunuz.)
+                    </p>
+                    <p><strong>Matematik:&nbsp;</strong>3.3 Puan</p>
+                    <p><strong>Türkçe:&nbsp;</strong>3.3 Puan</p>
+                    <p><strong>Fen:&nbsp;</strong>3.4 Puan</p>
+                    <p><strong>Sosyal:&nbsp;</strong>3.4 Puan</p>
+                    <p>
+                    Bu formülle elde edilen değer bir taban puan olan 100 ile toplanır ulaştığınız sonuca da OBP’nizi ekleyin. (OBP hesabı için diploma puanınızı 0,6 ile çarpın. Örneğin: 55×0,6=33) Bu hesaplamalarla TYT puanınızı hesaplamış olursunuz.
+                    </p>
+                    <p>
+                    Sadece TYT'de puan hesaplamayacaksanız AYT ile birlikte ele alçaksanız bu durumda her derse verilen katsayıları 0.4 ile çarparak AYT ile birlikte yerleştirme sonucunuza ulaşabilirsiniz. Türkçe, Matematik, Fen Bilimleri ve Sosyal Bilimler testlerinin puanları da hesaplanır. TYT puanı, bu dört testin puanlarının bir kombinasyonudur ve şu formül kullanılır:
+                    </p>
+                    <p>
+                    <strong>
+                        TYT Puanı = 100 + ((Türkçe doğru sayısı × 3.3 − (yanlış sayıları / 4 ) × 3,3) + (Matematik doğru sayısı × 3.3− (yanlış sayıları / 4 ) × 3,3) + (Fen Bilimleri doğru sayısı × 3.4− (yanlış sayıları / 4 ) × 3,4) + (Sosyal Bilimler doğru sayısı × 3.3− (yanlış sayıları / 4 ) × 3,4)) 
+                    </strong>
+                    </p>
+                    <p>
+                    Burada doğru ve yanlış sayıları ilgili derslerdeki doğru ve yanlış sayılarınızdır.
+                    </p>
+                    <p>
+                    ÖSYM her yıl formülleri güncelleyebileceği için, güncel formüller için ÖSYM'nin resmî web sitesini kontrol etmek iyi bir fikir olabilir.
+                    </p>
+                </article>
+                </div>
+                <div class="col-lg-9 hidden" id="calc-result">
+                <div class="card-bg">
+                    <div class="top d-flex justify-content-between align-items-center">
+                    <h2>TYT Puan Hesaplama Sonuçları</h2>
+                    <a href="javascript:void(0);" class="btn btn-secondary" onclick="location.reload();">Tekrar Hesapla</a>
+                    </div>
+                    <div class="result-bg">
+                    <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                    <span class="name">TYT Ham Puan</span>
+                    <span class="point" id="rawPoints">0</span>
+                    </div>
+                    <div class="result-bg mb-3">
+                    <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                    <span class="name">TYT Yerleştirme Puan</span>
+                    <span class="point" id="placementPoints">0</span>
+                    </div>
+                    <div class="lesson-result">
+                    <ul>
+                        <li>
+                        <span class="lesson">Türkçe (40 Soru)</span>
+                        <span class="net" id="turkishNet">0 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">Sosyal Bilimler (20 Soru)</span>
+                        <span class="net" id="socialNet">0 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">Temel Matematik (40 Soru)</span>
+                        <span class="net" id="basicMathNet">0 Net</span>
+                        </li>
+                        <li>
+                        <span class="lesson">Fen Bilimleri (20 Soru)</span>
+                        <span class="net" id="scienceNet">0 Net</span>
+                        </li>
+                    </ul>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="aside hidden" id="aside">
+            <!-- <img src="/assets/img/bg/aside.png" alt=""> -->
+            <div class="background">
+                <div class="d-flex justify-content-between align-items-center">
+                    <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                    <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

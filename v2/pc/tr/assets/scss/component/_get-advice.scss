@@ -1,0 +1,272 @@
+
+.get-advice{
+    background-image: url(/assets/img/bg/gradient.webp);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 230px;
+    // background-position: 0 230px;
+    width: 100%;
+    height: 1190px;
+}
+.advice{
+    .card{
+        border-radius: 35px;
+        border:none;
+        margin-right: 2.75rem;
+        &:last-child{
+            margin-right: 0;
+        }
+        a{
+            display: block;
+            width: 370px;
+            height: 370px;
+            padding: 5rem;
+            border: 2px solid $blue;
+            border-radius: 35px;
+            background: #fff;
+            color: $blue;
+            transition: all .2s ease-in;
+            &:hover{
+                background-color: $blue;
+                border: 2px solid $blue;
+                color: $white;
+                @include icon_color($white);
+            }
+            &.btn-primary{
+                &:hover{
+                    background-color: $white !important;
+                    color: #3854a2 !important;
+                }
+            }
+            .icon{
+                &:before{
+                    width: 5.5rem;
+                    height: 5.5rem;
+                    background-color: $blue;
+                    margin-right: 0;
+                    margin-bottom: 1.5rem;
+                }
+            }
+            span{
+                font-size:  1.5rem;
+                font-weight: 600;
+                line-height: 34px;
+                text-align: center;
+                display: block;
+            }
+        }  
+    }
+    &.trainer{
+        background-image: url(/assets/img/bg/full-secreen-pink-blue.webp) !important;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center 0px;
+        width: 100%;
+        height: auto;
+        padding-bottom: 5rem;
+        h1{
+            color: $subtitle-purple !important;
+        }
+        .sub-title{
+            color: $dark-pink !important;
+        }
+        .card{
+            a{
+                border: 2px solid $subtitle-purple !important;
+                color: $subtitle-purple;
+                &:hover{
+                    background-color: $subtitle-purple !important;
+                    border: 2px solid $subtitle-purple !important;
+                    color: $white;
+                    @include icon_color($white);
+                }
+                &.btn-primary{
+                    &:hover{
+                        background-color: $white !important;
+                        color: $subtitle-purple !important;
+                    }
+                }
+            }
+            .icon{
+                &:before{
+                    background-color: $subtitle-purple;
+                }
+            }
+        }
+        &.packages{
+            .card{
+                .name{
+                    .icon{
+                        &:before{
+                            background-color: $subtitle-purple;
+                        }
+                    }
+                    span{
+                        color: $subtitle-purple;
+                    }
+                }
+                .vertical {
+                    border-right: 2px solid $subtitle-purple;
+                }
+                .description{
+                    p{
+                        color: $subtitle-purple;
+                    }
+                }
+                &:hover{
+                    background-color: $subtitle-purple;
+                    .name, span, p, .vertical{
+                        color: $white;
+                        border-color: $white;
+                        @include icon_color($white);
+                    }
+                   
+                }
+            }
+            .modal.packages-trainer{
+                .modal-body{
+                    padding: 1rem 5rem !important;
+                    .name{
+                        .icon{
+                            &:before{
+                                background-color: $subtitle-purple;
+                            }
+                        }
+                        span{
+                            color: $subtitle-purple;
+                        }
+                    }
+                    ul{
+                        li{
+                            span{
+                                color: $subtitle-purple;
+                            }
+                        }
+                    }
+                    p{
+                        color: $subtitle-purple;
+                    }
+                    .btn-secondary{
+                        background-color: $subtitle-purple;
+                        border-color: $subtitle-purple;
+                        color: $white;
+                    }
+                    .choose-a-profession{
+                        .name{
+                            .icon{
+                                padding-right: 1.5rem;
+                                padding-bottom: 0;
+                                &:before{
+                                    width: 5rem;
+                                    height: 5rem;
+                                }
+                            }
+                        }
+                        h4{
+                            font-size: 1.5rem;
+                            font-weight: 700;
+                            line-height: 40px;
+                            text-align: center;
+                            color: $subtitle-purple;
+                        }
+                        .sub-title{
+                            letter-spacing: 0;
+                            margin-bottom: 3.5rem;
+                        }
+                        form{
+                            &.inner{
+                                display: flex;
+                                justify-content: center;
+                                // flex-direction: column;
+                                // align-items: center;
+                                border-radius: 35px;
+                                border:none;
+                                margin-bottom: 1.75rem;
+                                .display-area{
+                                    .icon{
+                                        &:before{
+                                            width: 4rem;
+                                            height: 4rem;
+                                            background-color: $dark-purple;
+                                            margin-right: 0;
+                                            margin-bottom: 1.5rem;
+                                        }
+                                    }
+                                    span{
+                                        font-size:  1.9rem;
+                                        font-weight: 600;
+                                        line-height: 40px;
+                                        text-align: center;
+                                        display: block;
+                                    }
+                                }
+                                .hide-radio{
+                                    display: none;
+                                }
+                                .lbl-radio{
+                                    // display: block;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    width: 386px;
+                                    height: 120px;
+                                    padding: 1rem;
+                                    border: 2px solid #e9c9f7;
+                                    border-radius: 35px;
+                                    background: #fff;
+                                    color: $black;
+                                    transition: all .2s ease-in;
+                                    margin-right: 2.75rem;
+                                    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.16);
+                                    &:hover{
+                                        background-color: #e9c9f7;
+                                        border: 2px solid #e9c9f7;
+                                    }
+                                }
+                                input[type=radio]:checked + .lbl-radio{
+                                    background-color: #e9c9f7;
+                                    border: 2px solid #e9c9f7;
+                                }
+                                label{
+                                    font-size:  1.9rem;
+                                    font-weight: 600;
+                                    line-height: 40px;
+                                    display: block;
+                                }
+                                input[type=text]{
+                                    border: 2px solid #e9c9f7;
+                                    box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.16);
+                                    border-radius: 35px;
+                                    padding: 2.3rem 4rem;
+                                    font-size:  1.9rem;
+                                    font-weight: 600;
+                                    line-height: 40px;
+                                    display: block;
+                                    color: $black;
+                                    &::placeholder{
+                                        font-size:  1.9rem;
+                                        font-weight: 600;
+                                        line-height: 40px;
+                                        display: block;
+                                        color: #dbdbdb;
+                                    }
+                                }
+                            }
+                        }
+                        .icon-next{
+                            .icon{
+                                &:before{
+                                    width: 2rem;
+                                    height: 2rem;
+                                    margin-right: 0;
+                                    background-color: $dark-purple;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+        }
+    }
+}

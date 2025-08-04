@@ -1,0 +1,848 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="AYT Puan Hesaplama" page="score-calculation-ayt">
+    <div class="content score-calculation">
+        <h1 class="text-center">
+            2024 AYT Puan Hesaplama & Sıralama Hesaplama
+        </h1>
+        <div class="container-xxl">
+        <div class="row">
+            <div class="col-lg-3">
+            <div class="menu">
+                <ul>
+                <li>
+                    <a href="/tyt-puan-hesaplama">
+                    <span>TYT PUAN HESAPLAMA</span>
+                    <i class="icon arrow-right"></i>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/ayt-puan-hesaplama">
+                    <span>AYT PUAN HESAPLAMA</span>
+                    <i class="icon arrow-right"></i>
+                    </a>
+                </li>
+                    <li>
+                    <a href="/ydt-puan-hesaplama">
+                    <span>YDT PUAN HESAPLAMA</span>
+                    <i class="icon arrow-right"></i>
+                    </a>
+                </li>
+                </ul>
+            </div>
+            </div>
+            <div class="col-lg-9" id="calc-area">
+            <div class="accordion" id="accordionAyt">
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingDiploma">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiploma" aria-expanded="true" aria-controls="collapseDiploma">
+                    1. Diploma Puanı
+                    </button>
+                </h2>
+                <div id="collapseDiploma" class="accordion-collapse collapse show" aria-labelledby="headingDiploma" data-bs-parent="#accordionAyt">
+                    <div class="container">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Önce diploma puanınızı seçin.</p>
+                        <div class="slider-container" id="diplomaPoints" data-min="50" data-max="100">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">50</div>
+                        </div>
+                        <p class="mb-4">Geçen sene bir bölüme yerleştim.</p>
+                        <div class="form-check custom-check">
+                            <input id="settled" type="checkbox">
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-continue" onclick="jump(this)">Devam Et</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Türkçe -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingTurkish">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTurkish" aria-expanded="true" aria-controls="collapseTurkish">
+                    2. Türkçe (40 Soru)
+                    </button>
+                </h2>
+                <div id="collapseTurkish" class="accordion-collapse collapse" aria-labelledby="headingTurkish" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="turkishTrue" data-min="0" data-max="40">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="turkishFalse" data-min="0" data-max="40">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Sosyal Bilimler -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingSocial">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSocial" aria-expanded="true" aria-controls="collapseSocial">
+                    3. Sosyal Bilimler (20 Soru)
+                    </button>
+                </h2>
+                <div id="collapseSocial" class="accordion-collapse collapse" aria-labelledby="headingSocial" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="socialTrue" data-min="0" data-max="20">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="socialFalse" data-min="0" data-max="20">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Temel Matematik -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingMath">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMath" aria-expanded="true" aria-controls="collapseMath">
+                    4. Temel Matematik (40 Soru)
+                    </button>
+                </h2>
+                <div id="collapseMath" class="accordion-collapse collapse" aria-labelledby="headingMath" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="mathTrue" data-min="0" data-max="40">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="mathFalse" data-min="0" data-max="40">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Fen Bilimleri -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingScience">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseScience" aria-expanded="true" aria-controls="collapseScience">
+                    5. Fen Bilimleri (20 Soru)
+                    </button>
+                </h2>
+                <div id="collapseScience" class="accordion-collapse collapse" aria-labelledby="headingScience" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="scienceTrue" data-min="0" data-max="20">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="scienceFalse" data-min="0" data-max="20">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Türk Dili ve Edebiyatı -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingLiterature">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLiterature" aria-expanded="true" aria-controls="collapseLiterature">
+                    6. Türk Dili ve Edebiyatı (24 Soru)
+                    </button>
+                </h2>
+                <div id="collapseLiterature" class="accordion-collapse collapse" aria-labelledby="headingLiterature" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="literatureTrue" data-min="0" data-max="24">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="literatureFalse" data-min="0" data-max="24">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Tarih 1 -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingHistory1">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistory1" aria-expanded="true" aria-controls="collapseHistory1">
+                    7. Tarih 1 (10 Soru)
+                    </button>
+                </h2>
+                <div id="collapseHistory1" class="accordion-collapse collapse" aria-labelledby="headingHistory1" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="history1True" data-min="0" data-max="10">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="history1False" data-min="0" data-max="10">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Coğrafya 1 -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingGeography1">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeography1" aria-expanded="true" aria-controls="collapseGeography1">
+                    8. Coğrafya 1 (6 Soru)
+                    </button>
+                </h2>
+                <div id="collapseGeography1" class="accordion-collapse collapse" aria-labelledby="headingGeography1" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="geography1True" data-min="0" data-max="6">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="geography1False" data-min="0" data-max="6">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Tarih 2 -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingHistory2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHistory2" aria-expanded="true" aria-controls="collapseHistory2">
+                    9. Tarih 2 (11 Soru)
+                    </button>
+                </h2>
+                <div id="collapseHistory2" class="accordion-collapse collapse" aria-labelledby="headingHistory2" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="history2True" data-min="0" data-max="11">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="history2False" data-min="0" data-max="11">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Coğrafya 2 -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingGeography2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeography2" aria-expanded="true" aria-controls="collapseGeography2">
+                    10. Coğrafya 2 (11 Soru)
+                    </button>
+                </h2>
+                <div id="collapseGeography2" class="accordion-collapse collapse" aria-labelledby="headingGeography2" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="geography2True" data-min="0" data-max="11">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="geography2False" data-min="0" data-max="11">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Felsefe Grubu -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingPhilosophy">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePhilosophy" aria-expanded="true" aria-controls="collapsePhilosophy">
+                    11. Felsefe Grubu (12 Soru)
+                    </button>
+                </h2>
+                <div id="collapsePhilosophy" class="accordion-collapse collapse" aria-labelledby="headingPhilosophy" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="philosophyTrue" data-min="0" data-max="12">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="philosophyFalse" data-min="0" data-max="12">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Din Kültürü -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingReligionCulture">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReligionCulture" aria-expanded="true" aria-controls="collapseReligionCulture">
+                    12. Din Kültürü (6 Soru)
+                    </button>
+                </h2>
+                <div id="collapseReligionCulture" class="accordion-collapse collapse" aria-labelledby="headingReligionCulture" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="religionCultureTrue" data-min="0" data-max="6">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="religionCultureFalse" data-min="0" data-max="6">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Matematik -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingMath2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMath2" aria-expanded="true" aria-controls="collapseMath2">
+                    13. Matematik (40 Soru)
+                    </button>
+                </h2>
+                <div id="collapseMath2" class="accordion-collapse collapse" aria-labelledby="headingMath2" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="math2True" data-min="0" data-max="40">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="math2False" data-min="0" data-max="40">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Fizik -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingPhysical">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePhysical" aria-expanded="true" aria-controls="collapsePhysical">
+                    14. Fizik (14 Soru)
+                    </button>
+                </h2>
+                <div id="collapsePhysical" class="accordion-collapse collapse" aria-labelledby="headingPhysical" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="physicalTrue" data-min="0" data-max="14">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="physicalFalse" data-min="0" data-max="14">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Kimya -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingChemical">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseChemical" aria-expanded="true" aria-controls="collapseChemical">
+                    15. Kimya (13 Soru)
+                    </button>
+                </h2>
+                <div id="collapseChemical" class="accordion-collapse collapse" aria-labelledby="headingChemical" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="chemicalTrue" data-min="0" data-max="13">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="chemicalFalse" data-min="0" data-max="13">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Biyoloji -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingBiology">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBiology" aria-expanded="true" aria-controls="collapseBiology">
+                    16. Biyoloji (13 Soru)
+                    </button>
+                </h2>
+                <div id="collapseBiology" class="accordion-collapse collapse" aria-labelledby="headingBiology" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="biologyTrue" data-min="0" data-max="13">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="biologyFalse" data-min="0" data-max="13">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <!-- Yabancı Dil -->
+                <div class="accordion-item">
+                <h2 class="accordion-header" id="headingLanguage">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLanguage" aria-expanded="true" aria-controls="collapseLanguage">
+                    17. Yabancı Dil (80 Soru)
+                    </button>
+                </h2>
+                <div id="collapseLanguage" class="accordion-collapse collapse" aria-labelledby="headingLanguage" data-bs-parent="#accordionAyt">
+                    <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="languageTrue" data-min="0" data-max="80">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="languageFalse" data-min="0" data-max="80">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">0</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAyt()">Hesapla</a>
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+            <article class="card-bg">
+        <figure>
+        <div class="image">
+            <img src="[Kod-Sayfa-Gorsel]" alt="[Kod-Sayfa-Baslik]" width="800px" height="450px">
+        </div>
+        </figure>
+                <p>
+                Alan Yeterlilik Testi (AYT), Türkiye'de üniversiteye giriş sınavlarının ikinci aşaması olup, adayların hedefledikleri bölüme yerleşmelerinde kritik bir rol oynar. 2024 yılına yaklaşırken, AYT sınavına girecek olan adaylar için puan hesaplama ve netlerin doğru şekilde değerlendirilmesi büyük önem taşıyor. 2024 AYT puan hesaplama, netlerin nasıl hesaplandığı ve AYT netleri arttırma yolları hakkında detaylı bilgi bulacaksınız. Ayrıca, sayısal, sözel ve eşit ağırlık puan türlerinde puan hesaplamanın nasıl yapıldığına da değineceğiz.
+                </p>
+                <h3>AYT Sınav İçeriği<h3>
+                    <p>
+                Öğrenciler, TYT'de belirli bir baraj puanı geçtikten sonra AYT'nin ilgili alanlarına girme hakkı kazanır. AYT'de alınan puanlar, belirli bir ağırlıklandırmaya tabi tutularak TYT puanıyla birleştirilir ve bu şekilde öğrencinin lisans programlarına yerleşimi için kullanılan toplam puan hesaplanır. Öğrencilerin hangi bölüme yerleşebileceği bu puanlara, tercihlerine ve tercih edilen bölümün kontenjanına göre belirlenir.
+                </p>
+                <h4>AYT Sayısal Puan Hesaplama</h4>
+            <p>
+                Sayısal puan hesaplama, özellikle mühendislik, tıp gibi sayısal puan türüyle öğrenci alan bölümlere yerleşmek isteyen adaylar için büyük öneme sahiptir. AYT sayısal puan hesaplama yaparken dikkate almanız gereken temel dersler şunlardır:
+            </p>
+            <ul>
+                <li>Matematik</li>
+                <li>Fizik</li>
+                <li>Kimya</li>
+                <li>Biyoloji</li>
+            </ul>
+            <p>
+                Sayısal puan hesaplamada bu derslerdeki netleriniz, katsayılarıyla çarpılarak toplam puanınızı oluşturur. Matematik ve fen bilimleri derslerinin yüksek katsayıya sahip olması, sayısal puan türünde bu derslerin etkisini artırır. AYT hesaplama işlemini yaparken özellikle sayısal derslerdeki netlerinizi artırmaya çalışmanız, başarıya ulaşmanız için önemli bir adımdır.
+            </p>
+        
+            <h4>AYT Sözel Puan Hesaplama</h4>
+            <p>
+                Sözel puan hesaplaması, edebiyat, tarih, coğrafya gibi sözel derslerde başarılı olan ve bu alanda eğitim almak isteyen adaylar için yapılır. AYT sözel puan hesaplama yaparken dikkate almanız gereken dersler şunlardır:
+            </p>
+            <ul>
+                <li>Türk Dili ve Edebiyatı</li>
+                <li>Tarih</li>
+                <li>Coğrafya</li>
+                <li>Psikoloji</li>
+            <li>Din Kültürü ve Ahlak Bilgisi</li>
+            <li>Sosyoloji</li>
+            <li>Mantık</li>
+            </ul>
+            <p>
+                Bu derslerdeki netlerinizin yüksek olması, sözel puan türünde başarı elde etmenize yardımcı olur. Ayrıca, TYT’deki Türkçe ve sosyal bilimler netleriniz de puanınıza katkı sağlayacaktır.
+            </p>
+        
+            <h4>AYT Eşit Ağırlık Puan Hesaplama</h4>
+            <p>
+                Eşit ağırlık puanı, hem sayısal hem de sözel derslerde başarılı olan adaylar için kullanılır. AYT eşit ağırlık puan hesaplama sırasında dikkat edilmesi gereken dersler şunlardır:
+            </p>
+            <ul>
+                <li>Matematik</li>
+                <li>Türk Dili ve Edebiyatı</li>
+                <li>Coğrafya</li>
+            </ul>
+            <p>
+                Eşit ağırlık bölümlerine yerleşmek isteyen adaylar için hem matematik hem de edebiyat derslerinde iyi netler yapmak büyük önem taşır. Bu iki ders, eşit ağırlık puan hesaplamasında en yüksek katsayıya sahip derslerdir.
+            </p>
+                
+            
+                <h3>AYT Puanı Nedir?</h3>
+                <p>
+                AYT puan hesaplama, sınavda elde edilen netlerin belirli katsayılarla çarpılarak, Temel Yeterlilik Testi (TYT) puanı ile birleştirilmesi sonucunda ortaya çıkan toplam puanı ifade eder. AYT puanı, yerleştirme puanının büyük bir kısmını oluşturan ve üniversiteye girişte kullanılacak ana puandır. Bu nedenle 2024 AYT puan hesaplama sürecini anlamak, hem sınav sırasında stratejik düşünmenizi hem de netlerinizi doğru şekilde analiz etmenizi sağlar.
+            </p>
+        
+            <h4>TYT'nin AYT Puanına Etkisi</h4>
+            <p>
+                AYT puan hesaplamasında TYT puanınız %40 oranında etkilidir. Yani, TYT sınavında elde ettiğiniz başarı, AYT puanınıza doğrudan katkı sağlar. AYT ise puanınızın %60’ını oluşturur. Bu nedenle, AYT hesaplama işlemini yaparken, TYT netlerinizi de hesaba katmalısınız.
+            </p>
+                <div class="aside">
+                <div class="background">
+                    <div class="d-flex justify-content-between align-items-center">
+                    <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                    <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+                    </div>
+                </div>
+                </div>
+                <h3>AYT'de Tüm Derslerden Kaç Soru Çıkıyor?</h3>
+                <p>AYT (Alan Yeterlilik Testi) sınavı, öğrencilere lisans programlarına yerleşme imkânı sunan bir sınavdır. AYT'de sorulan testler ve bu testlerde yer alan konular şu şekildedir:</p>
+                <p class="mb-0"><strong>Türk Dili ve Edebiyatı- Sosyal Bilimler 1: 40 soru</strong></p>
+                <ul>
+                <li>Türk Dili ve Edebiyatı: 24 soru</li>
+                <li>Tarih 1: 10 soru</li>
+                <li>Coğrafya 1: 6 soru</li>
+                </ul>
+                <p class="mb-0"><strong>Sosyal Bilimler 2: 40 soru</strong></p>
+                <ul>
+                <li>Tarih 2: 11 soru</li>
+                <li>Coğrafya 2: 11 soru</li>
+                <li>Felsefe Grubu (Psikoloji, Sosyoloji, Mantık): 12 soru</li>
+                <li>Din Kültürü ve Ahlak Bilgisi/ Ek Felsefe Grubu: 6 soru</li>
+                </ul>
+                <p class="mb-0"><strong>Matematik: 40 soru</strong></p>
+                <ul>
+                <li>Matematik: 30 – 31 soru</li>
+                <li>Geometri: 9 – 10 soru</li>
+                </ul>
+                <p class="mb-0"><strong>Fen Bilimleri (Fizik, Kimya, Biyoloji): 40 soru</strong></p>
+                <ul>
+                <li>Fizik: 14 soru</li>
+                <li>Kimya: 13 soru</li>
+                <li>Biyoloji: 13 soru</li>
+                </ul>
+                <p class="mb-0"><strong>YDT: Her Branş 80 sorudan oluşur.</strong></p>
+                <ul>
+                <li>İngilizce: 80 soru</li>
+                <li>Arapça: 80 soru</li>
+                <li>Almanca: 80 soru</li>
+                <li>Fransızca: 80 soru</li>
+                <li>Rusça: 80 soru</li>
+                </ul>
+                <p>
+                Bu bilgiler, ÖSYM verilerine dayanmaktadır. Öğrencilerin sınava girmeden önce ÖSYM'nin güncel konu dağılımlarını ve kılavuzunu incelemesi önerilir.
+                </p>
+                <h3>AYT Puan Hesaplama Formülü</h3>
+                <p>AYT (Alan Yeterlilik Testi) puanı hesaplamak için belirli bir formül kullanılır. ÖSYM'nin belirlediği katsayılar ve formüllerle puanlar hesaplanır. AYT puanı hesaplamak için aşağıdaki formüller ve katsayılar kullanılır:</p>
+                <p>Öncelikle, netlerinizi bulmak için şu formülü kullanın:</p>
+                <p>Net = (Doğru Sayısı) − (Yanlış Sayısı / 4)</p>
+                <p>Sonrasında, bu netler ile belirli bir dersin katsayısı çarpılarak o ders için ham puan elde edilir. Bu işlem tüm dersler için yapılır ve ham puanlar toplanarak genel bir ham puan elde edilir.</p>
+                <p class="mb-0"><strong>AYT puan türlerinden bazıları şunlardır:</strong></p>
+                <p>Sayısal Puan (SAY): Matematik ve Fen Bilimleri netleri üzerinden hesaplanır.</p>
+                <p>Eşit Ağırlık Puanı (EA): Türk Dili ve Edebiyatı- Sosyal Bilimler-1 ile Matematik netleri üzerinden hesaplanır.</p>
+                <p>Sözel Puan (SÖZ): Türk Dili ve Edebiyatı-Sosyal Bilimler-1 ile Sosyal Bilimler 2 netleri üzerinden hesaplanır.</p>
+                <p>Dil Puanı: YKS-3 yani YDT puanı netleri üzerinden hesaplanır.</p>
+                <p>Puan hesaplama formülleri şöyle hesaplanır.</p>
+                <p class="mb-0"><strong>TYT: </strong></p>
+                <ul>
+                <li><strong>Matematik:&nbsp;</strong>1,32 Puan</li>
+                <li><strong>Türkçe:&nbsp;</strong>1,32 Puan</li>
+                <li><strong>Fen:&nbsp;</strong>1,36 Puan</li>
+                <li><strong>Sosyal:&nbsp;</strong>1,36 Puan</li>
+                </ul>
+        
+                <p class="mb-0"><strong>SAY:</strong></p>
+                <ul>
+                <li><strong>Matematik:&nbsp;</strong>3 Puan</li>
+                <li><strong>Fizik:&nbsp;</strong>2,85 Puan</li>
+                <li><strong>Kimya:&nbsp;</strong>3,07 Puan</li>
+                <li><strong>Biyoloji:&nbsp;</strong>3,07 Puan</li>
+                </ul>
+        
+                <p class="mb-0"><strong>EA:</strong></p>
+                <ul>
+                <li><strong>Matematik:&nbsp;</strong>3 Puan</li>
+                <li><strong>Edebiyat:&nbsp;</strong>3 Puan</li>
+                <li><strong>Tarih-1:&nbsp;</strong>2,8 Puan</li>
+                <li><strong>Coğrafya-1:&nbsp;</strong>3,3 Puan</li>
+                </ul>
+        
+                <p class="mb-0"><strong>SÖZ:</strong></p>
+                <ul>
+                <li><strong>Edebiyat:&nbsp;</strong>3 Puan</li>
+                <li><strong>Tarih-1:&nbsp;</strong>2,8 Puan</li>
+                <li><strong>Coğrafya-1:&nbsp;</strong>3,3 Puan</li>
+                <li><strong>Tarih-2:&nbsp;</strong>2,9 Puan</li>
+                <li><strong>Coğrafya-2:&nbsp;</strong>2,9 Puan</li>
+                <li><strong>Felsefe:&nbsp;</strong>3 Puan</li>
+                <li><strong>Din Kültürü:&nbsp;</strong>3,3 Puan</li>
+                </ul>
+        
+                <p><strong>YDT: 3 Puan olarak kabul edilir. Yani girdiğiniz sınavdaki 80 sorudan oluşan her bir netizi 3 ile çarparsanız istenilen sonuç bilgisine ulaşabilirsiniz. </strong></p>
+                <p><strong>Diğer hesaplamaları ve alanınızdaki puanınıza denk gelen sonucu öğrenmek içinse adım adım olarak her bir netinizi ilgili dersin puanıyla çarpın. Ardından ÖSYM’nin vermiş olduğu 100 puanı ekleyin. OBP puanınızı hesaplayıp eklerseniz yerleştirme puanınızı bulursunuz. </strong></p>
+                <p>
+                2024 AYT sınavında başarıya ulaşmanın en önemli unsurlarından biri doğru puan ve net hesaplaması yapmaktır. 2024 AYT puan hesaplama ve AYT net hesaplama yöntemlerini doğru bir şekilde öğrenerek, sınav sonucunuzu daha iyi öngörebilir ve tercih döneminde stratejik kararlar alabilirsiniz. Sayısal, sözel ve eşit ağırlık puan türlerine göre her dersin farklı katsayıları olduğu için, hedeflediğiniz bölüm doğrultusunda en çok puan getiren derslere ağırlık vermeniz büyük önem taşır.
+                </p>
+            </article>
+            </div>
+            <div class="col-lg-9 hidden" id="calc-result">
+            <div class="card-bg">
+                <div class="top d-flex justify-content-between align-items-center">
+                <h2>YKS Puan Hesaplama Sonuçları</h2>
+                <a href="javascript:void(0);" class="btn btn-secondary" onclick="location.reload();">Tekrar Hesapla</a>
+                </div>
+                <div class="result-bg">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">TYT Ham Puan</span>
+                <span class="point" id="rawPoints">331.625</span>
+                </div>
+                <div class="result-bg mb-3">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">TYT Yerleştirme Puan</span>
+                <span class="point" id="placementPoints">376.625</span>
+                </div>
+                <div class="result-bg">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Sayısal Ham Puan</span>
+                <span class="point" id="numericalRawPoints">258.625</span>
+                </div>
+                <div class="result-bg mb-3">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Sayısal Yerleştirme Puan</span>
+                <span class="point" id="numericalPlacementPoints">300.458</span>
+                </div>
+                <div class="result-bg">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Eşit Ağırlık Ham Puan</span>
+                <span class="point" id="equalWeightRawPoints">104.625</span>
+                </div>
+                <div class="result-bg mb-3">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Eşit Ağırlık Yerleştirme Puan</span>
+                <span class="point" id="equalWeightPlacementPoints">149.625</span>
+                </div>
+                <div class="result-bg">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Sözel Ham Puan</span>
+                <span class="point" id="verbalRawPoints">104.625</span>
+                </div>
+                <div class="result-bg mb-3">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Sözel Yerleştirme Puan</span>
+                <span class="point" id="verbalPlacementPoints">149.625</span>
+                </div>
+                <div class="result-bg">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Yabancı Dil Ham Puan</span>
+                <span class="point" id="languageRawPoints">100.000</span>
+                </div>
+                <div class="result-bg mb-3">
+                <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+                <span class="name">Yabancı Dil Yerleştirme Puan</span>
+                <span class="point" id="languagePlacementPoints">145.000</span>
+                </div>
+                <div class="lesson-result">
+                <ul>
+                    <li>
+                    <span class="lesson">Türkçe (40 Soru)</span>
+                    <span class="net" id="turkishNet">20.25 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Sosyal Bilimler (20 Soru)</span>
+                    <span class="net" id="socialNet">9.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Temel Matematik (40 Soru)</span>
+                    <span class="net" id="basicMathNet">26.50 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Fen Bilimleri (20 Soru)</span>
+                    <span class="net" id="scienceNet">13.75 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Türk Dili ve Edebiyatı (24 Soru)</span>
+                    <span class="net" id="literatureNet">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Tarih 1 (10 Soru)</span>
+                    <span class="net" id="history1Net">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Coğrafya 1 (6 Soru)</span>
+                    <span class="net" id="geography1Net">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Tarih 2 (11 Soru)</span>
+                    <span class="net" id="history2Net">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Coğrafya 2 (11 Soru)</span>
+                    <span class="net" id="geography2Net">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Felsefe Grubu (12 Soru)</span>
+                    <span class="net" id="philosophyNet">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Din Kültürü (6 Soru)</span>
+                    <span class="net" id="religionCultureNet">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Matematik (40 Soru)</span>
+                    <span class="net" id="mathNet">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Fizik (14 Soru)</span>
+                    <span class="net" id="physicalNet">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Kimya (13 Soru)</span>
+                    <span class="net" id="chemicalNet">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Biyoloji (13 Soru)</span>
+                    <span class="net" id="biologyNet">0.00 Net</span>
+                    </li>
+                    <li>
+                    <span class="lesson">Yabancı Dil (80 Soru)</span>
+                    <span class="net" id="languageNet">0.00 Net</span>
+                    </li>
+                </ul>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+        <div class="aside hidden" id="aside">
+            <!-- <img src="/assets/img/bg/aside.png" alt=""> -->
+            <div class="background">
+            <div class="d-flex justify-content-between align-items-center">
+                <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+            </div>
+            </div>
+        </div>
+    </div>
+</template>

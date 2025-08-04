@@ -1,0 +1,292 @@
+.content{
+    &.our-team{
+        background-image: url(/assets/img/bg/purple.webp);
+        background-size: 100% 1632px;
+        background-repeat: no-repeat;
+        background-position: top;
+        width: 100%;
+        height: auto;
+        padding-top: 2rem;
+        padding-bottom: 6.5rem;
+        h1{
+            font-weight: 600;
+            font-size: 3rem;
+            letter-spacing: -0.02em;
+            line-height: 72px;
+            color: $purple;
+            text-align: center;
+            display: block;
+            margin-bottom: 3rem;
+        }
+        .card{
+            border-radius: 20px;
+            height: 371px !important;
+            background-color: #fff;
+            outline: 3px solid #6d4796;
+            padding: 1.8rem;
+            margin-bottom: 1.25rem;
+            margin-right: 3rem;
+            border: 6px solid rgba(0,0,0,0);
+            position: relative;
+            a{
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+            }
+            .circle{
+                width: 146px;
+                height: 146px;
+                border: 4px solid $purple-text;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 1.8rem;
+                .image{
+                    width: 150px;
+                    height: 140px;
+                    overflow: hidden;
+                    img{
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        border-radius: 50%;
+                    }
+                }
+                .icon{
+                    &:before{
+                        width: 4.5rem;
+                        height: 4.5rem;
+                        background-color: $subtitle-purple;
+                        margin-right: 0;
+                        top: 0.5rem;
+                    }
+                }
+            }
+            .name, p{
+                font-size: 1.25rem;
+                font-weight: 700;
+                line-height: 24px;
+                color: $subtitle-purple;
+                margin-bottom: 1rem;
+                text-align: center;
+            }
+            p{
+                font-size: 1rem;
+                font-weight: 500;
+                margin-bottom: 0;
+                height: 67px;
+            }
+            &.trainer{
+                .overlay {
+                    position: absolute;
+                    opacity: 0;
+                    transition:all .3s ease;
+                    background: #e9c9f79d;
+                    outline: 6px solid #e9c9f79d;
+                    border-radius: 20px;
+                    height: 100%;
+                    .content{
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        -ms-transform: translate(-50%, -50%);
+                        overflow: hidden;
+                        .icon{
+                            &:before{
+                                width: 4.2rem;
+                                height: 4.2rem;
+                                margin-right: 0;
+                                background-color: #a35fc1;
+                            }
+                        }
+                    }
+                }
+                .overlayFade{
+                    height: 100%;
+                    width:100%;
+                    top:0;
+                    left:0;
+                    background-color: #e9c9f79d;
+                    // opacity: 0.5;
+                    border-radius: 20px;
+                    cursor: pointer;
+                    // border: 6px solid #e9c9f79d;
+                }
+                &:hover{
+                    .overlay, .overlayFade{
+                        opacity: 1;
+                    }
+                }
+            }
+            &.be-a-trainer{
+                &:hover{
+                    border: 6px solid $purple-text;
+                    box-shadow: 0px 3px 6px $purple;    
+                }
+            }
+        }
+        
+    }
+    .modal.our-team{
+        h2{
+            font-size: 1.5rem !important;
+            font-weight: 700 !important;
+            line-height: 40px !important;
+            text-align: center !important;
+            color: $dark-pink !important;
+        }
+        .modal-body{
+            padding: 1.5rem 5rem;
+            .image{
+                width: 118px;
+                height: auto;
+                overflow: hidden;
+                border: 3px solid $subtitle-purple;
+                border-radius: 20px;
+                margin-bottom: 1rem;
+                img{
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 20px;
+                }
+            }
+            .name{
+                font-size: 1.25rem;
+                font-weight: 700;
+                line-height: 24px;
+                color: $subtitle-purple;
+                display: block;
+                text-align: center;
+                margin-bottom: 1rem;
+            }
+            .description{
+                font-size: 1rem;
+                font-weight: 500;
+                line-height: 24px;
+                text-align: center;
+                color: $subtitle-purple;
+            }
+            .icon{
+                &.ldquo{
+                    &:before{
+                        width: 4rem;
+                        height: 4rem;
+                        margin-right: 0;
+                        background-color: $subtitle-purple;
+                        right: 2rem;
+                        bottom: 2rem;
+                    }
+                }
+                &.rdquo{
+                    &:before{
+                        width: 4rem;
+                        height: 4rem;
+                        margin-right: 0;
+                        background-color: $subtitle-purple;
+                        float: right;
+                        bottom: 2rem;
+                    }
+                }
+            }
+            .paragraph{
+                margin: 0 2rem;
+                p{
+                    font-size: 1.25rem;
+                    font-style: italic;
+                    font-weight: 500;
+                    line-height: 30px;
+                    color: $subtitle-purple;
+                    text-align: center;
+                }
+            }
+            form{
+                input{
+                    border: 1px solid #c4c4c4;
+                }
+                .file-input{
+                    display: flex;
+                    label {
+                        background-color: $subtitle-purple;
+                        border: 1px solid $subtitle-purple; 
+                        color: $white;
+                        font-size: 1rem;
+                        font-weight: 500;
+                        border-radius: 50px;        
+                        padding: 0.5rem 3rem !important;
+                        margin-bottom: 1.25rem;
+                        text-align: center;
+                        display: block;
+                        box-shadow: 0px 0px 6px #e9c9f7;
+                        
+                      }
+                      #file-chosen{
+                        // padding: 0.5rem;
+                        margin-right: 1.7rem;
+                        font-family: sans-serif;
+                        // border: 1px solid gray;
+                        // width: 100%;
+                        display: inline-block;
+                        padding: 12px 15px;
+                        width: 100%;
+                        border-radius: 10px;
+                        background-color: #fff;
+                        border: 1px solid #c4c4c4;
+                      }
+                }
+                p{
+                    font-size: 0.75rem;
+                    font-weight: 500;
+                    line-height: 15px;
+                    text-align: center;
+                    color: #4c4e55;
+                    a{
+                        color: #4c4e55;
+                        font-weight: 700;
+                    }
+                }
+                
+            }
+            .btn-secondary{
+                background-color: $subtitle-purple;
+                border: 1px solid $subtitle-purple; 
+                box-shadow: 0px 1px 4px #84519b;
+                color: $white;
+                // margin-bottom: 4rem;
+            }
+            .trainer-approval{
+                display: flex;
+                justify-content: center;
+                flex-direction: column;
+                align-items: center;
+                .icon{
+                    margin-bottom: 3.75rem;
+                    &:before{
+                       width: 7rem;
+                       height: 7rem;
+                       background-color: #81d087; 
+                    }
+                }
+                p{
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    line-height: 40px;
+                    text-align: center;
+                    color: #7dd18b;
+                    margin-bottom: 7rem;
+                }
+                .btn-primary{
+                    margin-bottom: 10rem;
+                }
+               
+            }
+        }
+        .col-lg-2{
+            flex: 0 0 auto;
+            width: 16.66666667%;
+        }
+    }
+}

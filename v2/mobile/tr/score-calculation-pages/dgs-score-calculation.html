@@ -1,0 +1,392 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="DGS Puan Hesaplama" page="score-calculation-dgs">
+    <h1 class="text-center">
+      DGS Puanını Hesapla!
+    </h1>
+    <div class="container-xxl">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="menu">
+            <ul>
+              <li>
+                <a href="/lgs-puan-hesaplama">
+                  <span>LGS PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+              <li class="active">
+                <a href="/dgs-puan-hesaplama">
+                  <span>DGS PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+              <li>
+                <a href="/kpss-puan-hesaplama">
+                  <span>KPSS PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+              <li>
+                <a href="/ales-puan-hesaplama">
+                  <span>ALES PUAN HESAPLAMA</span>
+                  <i class="icon arrow-right"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-12" id="calc-area">
+          <div class="accordion" id="accordionDgs">
+            <!-- Diploma Puanı -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingDiploma">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDiploma" aria-expanded="true" aria-controls="collapseDiploma">
+                  1. Diploma Puanı
+                </button>
+              </h2>
+              <div id="collapseDiploma" class="accordion-collapse collapse show" aria-labelledby="headingDiploma" data-bs-parent="#accordionDgs">
+                <div class="container">
+                  <div class="accordion-body">
+                    <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                      <p class="">Önce diploma puanınızı seçin.</p>
+                      <div class="slider-container" id="diplomaPoints" data-min="50" data-max="100">
+                        <div class="slider-track"></div>
+                        <div class="slider-thumb"></div>
+                        <div class="slider-value">50</div>
+                      </div>
+                      <p class="mb-4">Geçen sene bir bölüme yerleştim.</p>
+                      <div class="form-check custom-check">
+                        <input id="settled" type="checkbox">
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                      <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-continue" onclick="jump(this)">Devam Et</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Sözel Yetenek -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingVerbalAbility">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVerbalAbility" aria-expanded="true" aria-controls="collapseVerbalAbility">
+                  2. Sözel Yetenek (50 Soru)
+                </button>
+              </h2>
+              <div id="collapseVerbalAbility" class="accordion-collapse collapse" aria-labelledby="headingVerbalAbility" data-bs-parent="#accordionDgs">
+                <div class="accordion-body">
+                  <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                    <p class="">Doğru Sayısını Seç</p>
+                    <div class="slider-container" id="verbalAbilityTrue" data-min="0" data-max="50">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                    <p class="">Yanlış Sayısını Seç</p>
+                    <div class="slider-container" id="verbalAbilityFalse" data-min="0" data-max="50">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateDgs()">Hesapla</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Sayısal Yetenek -->
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="headingNumericalAbility">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNumericalAbility" aria-expanded="true" aria-controls="collapseNumericalAbility">
+                  2. Sayısal Yetenek (50 Soru)
+                </button>
+              </h2>
+              <div id="collapseNumericalAbility" class="accordion-collapse collapse" aria-labelledby="headingNumericalAbility" data-bs-parent="#accordionDgs">
+                <div class="accordion-body">
+                  <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                    <p class="">Doğru Sayısını Seç</p>
+                    <div class="slider-container" id="numericalAbilityTrue" data-min="0" data-max="50">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                    <p class="">Yanlış Sayısını Seç</p>
+                    <div class="slider-container" id="numericalAbilityFalse" data-min="0" data-max="50">
+                      <div class="slider-track"></div>
+                      <div class="slider-thumb"></div>
+                      <div class="slider-value">0</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center">
+                    <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateDgs()">Hesapla</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <article class="card-bg">
+            <figure>
+              <div class="image">
+                <img src="[Kod-Sayfa-Gorsel]" alt="[Kod-Sayfa-Baslik]" class="img-responsive" width="100%" height="100%">
+              </div>
+            </figure>
+            <p>
+              DGS, "Dikey Geçiş Sınavı"nın kısaltmasıdır. Türkiye'de, ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi) tarafından düzenlenen bu sınav, iki yıllık önlisans (ön lisans) programlarından mezun olan öğrencilerin, dört yıllık lisans programlarına dikey geçiş yapabilmeleri için gerçekleştirilir.
+            </p>
+            <p>
+              DGS'nin amacı, önlisans mezunlarını değerlendirerek, ilgili lisans programlarına yerleştirmektir. Öğrencilerin hangi lisans programlarına geçiş yapabileceği, önlisans programlarıyla lisans programları arasındaki eşleşmelere ve kontenjanlara bağlıdır.
+            </p>
+            <p><strong>DGS'de genellikle iki ana test uygulanır:</strong></p>
+            <p>Sayısal Test: Matematik ve geometri konularını içerir.</p>
+            <p>Sözel Test: Türkçe konularını içerir.</p>
+            <p>
+              DGS'nin belirli bir baraj puanı vardır ve adaylar bu barajı geçmeleri durumunda önlisans başarı puanları (ÖBP) ile birlikte yerleştirme işlemi için bir puan elde ederler. Önlisans başarı puanı, adayın önlisans eğitimi boyunca elde ettiği genel not ortalamasına dayanır ve DGS puanının hesaplanmasında önemli bir rol oynar. Bu iki puanın birleşimine dayalı olarak öğrencilerin dört yıllık lisans programlarına yerleştirilmesi gerçekleştirilir.
+            </p>
+            <h3>DGS Puanı Nedir?</h3>
+            <p>DGS puanı, bu sınav sonucunda adayların elde ettikleri puandır ve iki ana bileşenden oluşur: Önlisans Başarı Puanı (ÖBP) ve DGS Test Puanı.</p>
+            <p>
+              DGS'de iki test bulunmaktadır: Sayısal ve Sözel. Her test için ayrı ayrı puanlar hesaplanır. Bu testlerin sonuçlarına göre oluşan puanlarla, adayın önlisans eğitimi sırasında elde ettiği genel not ortalaması esas alınarak Önlisans Başarı Puanı (ÖBP) hesaplanır ve bu puan DGS Test Puanı ile birleştirilerek adayın Dikey Geçiş Sınavı Puanı oluşturulur.
+            </p>
+            <section class="aside">
+              <div class="background">
+                <div class="d-flex justify-content-between align-items-center">
+                  <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                  <a href="/danismanlik-al" class="btn btn-secondary radius">Danışmanlık&nbsp;Al</a>
+                </div>
+              </div>
+            </section>
+            <h3>DGS'de Hangi Konular ve Sorular Çıkıyor?</h3>
+            <p>
+              DGS (Dikey Geçiş Sınavı), önlisans mezunlarının dört yıllık lisans programlarına dikey geçiş yapabilmeleri için ÖSYM tarafından düzenlenir. DGS'de genellikle iki temel test bulunmaktadır: Sayısal ve Sözel. Bu testlerde sorulan konular şunlardır:
+            </p>
+            <p class="mb-2 fs-4">2024 DGS Matematik Konuları</p>
+            <p class="mb-0"><strong>Matematik</strong></p>
+            <ul>
+              <li>Temel Kavramlar (Sayılar)</li>
+              <li>Rasyonel Sayılar ve Ondalık Kesirler</li>
+              <li>Sayı Sistemleri ve Basamak Kavramı</li>
+              <li>Asal Çarpanlar ve Tam Bölen Sayısı</li>
+              <li>Bölme ve Bölünebilme Kuralları</li>
+              <li>Faktöriyel</li>
+              <li>Obeb (Ebob) ve Okek (Ekok)</li>
+              <li>Taban Aritmetiği</li>
+              <li>Denklem Çözme</li>
+              <li>Basit Eşitsizlikler ve Sıralama</li>
+              <li>Mutlak Değer</li>
+              <li>Üslü Sayılar</li>
+              <li>Kareköklü Sayılar</li>
+              <li>Çarpanlara Ayırma ve Özdeşlikler</li>
+              <li>Oran Orantı</li>
+              <li>Sayı Problemleri</li>
+              <li>Kesir Problemleri</li>
+              <li>Sayfa Problemleri</li>
+              <li>Saat Problemleri</li>
+              <li>Yaş Problemleri</li>
+              <li>Yüzde Problemleri</li>
+              <li>Kar ve Zarar Problemleri</li>
+              <li>Faiz Problemleri</li>
+              <li>Karışım Problemleri</li>
+              <li>Hız Hareket Problemleri</li>
+              <li>İşçi ve Havuz Problemleri</li>
+              <li>Kümeler</li>
+              <li>Fonksiyonlar</li>
+              <li>İşlem</li>
+              <li>Modüler Aritmetik</li>
+              <li>Permütasyon</li>
+              <li>Kombinasyon</li>
+              <li>Olasılık</li>
+              <li>Sayısal Mantık</li>
+              <li><strong>Geometri</strong>
+                <ul>
+                  <li>Geometrik Kavramlar ve Doğruda açılar</li>
+                  <li>Çokgenler ve Dörtgenler</li>
+                  <li>Çember ve Daire</li>
+                  <li>Analitik Geometri</li>
+                  <li>Katı Cisimler</li>
+                </ul>
+              </li>
+            </ul>
+            <p class="mb-2 fs-4">2024 DGS Türkçe Konuları</p>
+            <p class="mb-0"><strong>Sözcükte Anlam</strong></p>
+            <ul>
+              <li>Sözcüğün Anlamı</li>
+              <li>Gerçek Anlam</li>
+              <li>Mecaz Anlam</li>
+              <li>Terim Anlam</li>
+              <li>Soyut – Somut Anlam</li>
+              <li>Nitel – Nicel Anlam</li>
+              <li>Sözcüğün Cümleye Kattığı Anlam</li>
+              <li>Sözcüklerde Anlam İlişkileri</li>
+              <li>Eş anlamlı Sözcükler</li>
+              <li>Yakın Anlamlı Sözcükler</li>
+              <li>Karşıt Anlamlı Sözcükler</li>
+              <li>Eş sesli (Sesteş) Sözcükler</li>
+              <li>Genel – Özel İlişkili Sözcükler</li>
+              <li>Söz Sanatları</li>
+              <li>Benzetme (Teşbih)</li>
+              <li>Eğretileme (İstiare)</li>
+              <li>Ad Aktarması (Mecaz-ı Mürsel)</li>
+              <li>Değinmece (Kinaye)</li>
+              <li>Dokundurma (Tariz)</li>
+              <li>Mübalağa (Abartma)</li>
+              <li>Dolaylama</li>
+              <li>Güzel Adlandırma</li>
+              <li>Somutlama</li>
+              <li>Söz Öbekleri</li>
+              <li>Deyimler</li>
+              <li>Atasözleri</li>
+              <li>İkilemeler</li>
+              <li>Pekiştirmeler</li>
+              <li>Sözün Cümleye Kattığı Anlam</li>
+              <li>Cümlede Anlam</li>
+            </ul>
+            <p class="mb-0"><strong>Cümlenin Yorumu</strong></p>
+            <ul>
+              <li>Cümle Vurgusu</li>
+              <li>Yakın Anlamlı Cümleler</li>
+              <li>Cümlenin İletisi</li>
+              <li>Cümle Analizi</li>
+              <li>Karşıt Anlamlı (Çelişen) Cümleler</li>
+              <li>Kesin Yargı</li>
+              <li>Cümlenin Yapısı</li>
+              <li>Eksiltili Cümleler</li>
+              <li>Cümle Tamamlama</li>
+              <li>Cümle Oluşturma</li>
+              <li>Cümlenin Anlamı</li>
+              <li>Anlamlarına Göre Cümleler</li>
+              <li>Anlatım Özelliklerine Göre Cümleler</li>
+              <li>Anlatım Biçimleri</li>
+            </ul>
+            <p class="mb-0"><strong>Anlatım Biçimleri ve Türleri</strong></p>
+            <ul>
+              <li>Öyküleyici Anlatım</li>
+              <li>Betimleyici Anlatım</li>
+              <li>Açıklayıcı Anlatım</li>
+              <li>Tartışmacı Anlatı</li>
+              <li>Düşünceyi Geliştirme Yolları</li>
+              <li>Benzetme</li>
+              <li>Tanımlama</li>
+              <li>Karşılaştırma</li>
+              <li>Örneklendirme</li>
+              <li>Tanık Gösterme (Alıntı Yapma)</li>
+              <li>Sayısal Verilerden Yararlanma</li>
+              <li>Paragraf</li>
+            </ul>
+            <p class="mb-0"><strong>Paragrafta Yapı</strong></p>
+            <ul>
+              <li>Paragrafta Konu</li>
+              <li>Paragrafta Başlık</li>
+              <li>Paragrafta Ana Düşünce</li>
+              <li>Paragrafta Yardımcı Düşünceler</li>
+              <li>Paragrafta Tanıtılan Kişiyle İlgili Sorular</li>
+              <li>Parçaya (Metne) Dayalı Sorular</li>
+              <li>Paragrafın Yapısı</li>
+              <li>Paragrafın Bölümleri</li>
+            </ul>
+            <p class="mb-2"><strong>Sözel Mantık ve Çıkarıma Dayalı Sorular</strong></p>
+            <ul>
+              <li>Sıralama Soruları</li>
+              <li>Yer-Konum Bildiren Sorular</li>
+              <li>Yer-Yön Bildiren Sorular</li>
+              <li>Özne-Nesne İlişkili Sorular</li>
+              <li>Tablo Yorumlama Soruları</li>
+            </ul>
+            <p>
+              Bu konulara hazırlık yaparken, adayların özellikle önlisans eğitimleri boyunca gördükleri konulara ağırlık vermeleri ve DGS'ye özgü soru tipleri ile tanışmaları önerilir. ÖSYM'nin resmi web sitesinde yayınladığı DGS kılavuzunda ve geçmiş yıllara ait sınav sorularında detaylı bilgi ve soru tiplerine ulaşabilirler.
+            </p>
+            <p><strong>DGS Türkçe Çıkmış Sorulara Göre Konu Dağılımı</strong></p>
+            <figure>
+              <img src="/contents/dgs-turkce-konu-dagilimi.webp" alt="DGS Türkçe Konu Dağılımı" class="img-responsive" width="100%" height="100%">
+            </figure>
+            <p><strong>DGS Matematik Çıkmış Sorulara Göre Konu Dağılımı</strong></p>
+            <figure>
+              <img src="/contents/dgs-matematik-konu-dagilimi.webp" alt="DGS Matematik Konu Dağılımı" class="img-responsive" width="100%" height="100%">
+            </figure>
+            <p><strong>DGS Geometri Çıkmış Sorulara Göre Konu Dağılımı</strong></p>
+            <figure>
+              <img src="/contents/dgs-geometri-konu-dagilimi.webp" alt="DGS Geometri Konu Dağılımı" class="img-responsive" width="100%" height="100%">
+            </figure>
+            <h3>DGS Puan Hesaplama Formülü</h3>
+            <p>
+              DGS (Dikey Geçiş Sınavı), ön lisans mezunlarının lisans programlarına dikey geçiş yapabilmeleri için girdikleri bir sınavdır. DGS puan hesaplama, genellikle birkaç bileşenden oluşur: sınavda elde edilen net sayısı, diploma notu ve bu bileşenlerin belirli bir formülle işlenmesi. Öncesinde katsayıları bilmek gereklidir. 
+            </p>
+            <p><strong>Öncelikle Net Hesaplaması Yapılır:</strong></p>
+            <p>Net = Doğru Sayısı − (Yanlış Sayısı / 4)</p>
+            <p><strong>ÖBP Hesaplanır, ÖBP Nasıl hesaplanır?</strong></p>
+            <p>
+              Ön lisans akademik not ortalamaları (en yükseği 100, en düşüğü 50 olarak değerlendirilerek) 0,8 ile çarpılarak Ön lisans Başarı Puanına (ÖBP) dönüştürülecektir. Böylece, 50 olan en düşük notun ÖBP değeri 40 olacak, en yüksek 100 olan notun da ÖBP değeri 80 olacaktır. 50’nin altında olan notlar 50 olarak değerlendirmeye alınacaktır. Bu şekilde hesaplanan Önlisans Başarı Puanı merkezî sınavdan alınan puana
+              eklenerek adayın yerleştirme puanı hesaplanacaktır. Bütün not sistemleri doğru orantı kurularak, 100’lü not sistemine dönüştürülecektir.
+            </p>
+            <p><strong>DGS Ham Puanı Hesaplanır:</strong></p>
+            <p>
+              Her aday için puanlar, tablodaki katsayılar ile çarpılarak toplanacak ve bulunacak toplam, adayın ilgili DGS puanını oluşturacaktır.
+            </p>
+            <figure>
+              <img src="/contents/dgs-ham-puan.webp" alt="DGS Ham Puan Hesaplama" class="img-responsive" width="100%" height="100%">
+            </figure>
+            <p>
+              2022-DGS’de bir yükseköğretim programına yerleştirilen adayların 2023-DGS’de ÖBP’leri 0,45 katsayısı ile çarpılacaktır. 2023-DGS’de bir yükseköğretim programına yerleştirilen adayların 2024-DGS’de ilgili ÖBP’leri 0,45 katsayısı ile çarpılacaktır.
+            </p>
+            <p>
+              DGS sınavında genelde Matematik, Geometri ve Türkçe testleri yer almaktadır, bu yüzden her üç ders için de netleri hesaplayıp, bu bilgilerle yukarıdaki formülü kullanarak puanınızı hesaplayabilirsiniz.
+            </p>
+            <h3>DGS Hakkında Merak Edilenler</h3>
+            <p><strong>DGS sınav geçerlilik süresi ne kadardır?</strong></p>
+            <p>DGS puanı 1 yıl geçerlilik süresine sahip.</p>
+            <p><strong>Sınav süresi ve soru sayısı kaçtır?</strong></p>
+            <p>DGS sınavında 60 sözel 60 sayısal soru soruluyor, sınav süresi ise 150 dakika.</p>
+            <p><strong>DGS sınavında hangi derslerden sorumlusunuz?</strong></p>
+            <p>-Matematik</p>
+            <p>-Geometri</p>
+            <p>-Türkçe</p>
+          </article>
+        </div>
+        <div class="col-lg-12 hidden" id="calc-result">
+          <div class="card-bg">
+            <div class="top d-flex justify-content-between align-items-center">
+              <h2>DGS Puan Hesaplama Sonuçları</h2>
+              <a href="javascript:void(0);" class="btn btn-secondary" onclick="location.reload();">Tekrar&nbsp;Hesapla</a>
+            </div>
+            <div class="result-bg">
+              <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+              <span class="name">DGS Sözel Ağırlık Puanı</span>
+              <span class="point" id="verbalPoints">0</span>
+            </div>
+            <div class="result-bg">
+              <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+              <span class="name">DGS Sayısal Ağırlık Puanı</span>
+              <span class="point" id="numericalPoints">0</span>
+            </div>
+            <div class="result-bg">
+              <!-- <img src="/assets/img/bg/result-bg.png" alt="" width="100%"> -->
+              <span class="name">DGS Eşit Ağırlık Puanı</span>
+              <span class="point" id="equalWeightPoints">0</span>
+            </div>
+            <div class="lesson-result">
+              <ul>
+                <li>
+                  <span class="lesson">Sözel Yetenek (50 Soru)</span>
+                  <span class="net" id="verbalAbilityNet">0</span>
+                </li>
+                <li>
+                  <span class="lesson">Sayısal Yetenek (50 Soru)</span>
+                  <span class="net" id="numericalAbilityNet">0</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="aside hidden" id="aside">
+      <div class="background">
+        <div class="d-flex justify-content-between align-items-center">
+          <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+          <a href="/danismanlik-al" class="btn btn-secondary radius">Danışmanlık&nbsp;Al</a>
+        </div>
+      </div>
+    </section>
+</template>

@@ -1,0 +1,160 @@
+.content{
+    &.city-student-coaching {
+        width: 100%;
+        height: 100%;
+        background-image: url(/assets/img/bg/full-secreen-pink-blue.webp);
+        background-repeat: no-repeat;
+        padding-bottom: 3rem;
+        h1{
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: $purple;
+            line-height: 26px !important;
+            text-align: center;
+            padding-bottom: 3rem;
+            padding-top: 5rem;
+        }
+        h2{
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: $purple;
+            line-height: 19px;
+            text-shadow: 0px 3px 6px rgba(8, 8, 8, 0.16);
+            text-align: center;
+            margin-bottom: 0.7rem;
+        }
+        .aside {
+            .background {
+                background-image: url(/contents/aside-banner.webp) !important;
+            }
+            p {
+                a {
+                    color: #5b4495 !important;
+                    color: #5b4495 !important;
+                }
+            }
+        }
+        .area {
+            h1 {
+                font-size: 3rem;
+                font-weight: 600;
+                color: #a35fc1;
+                line-height: 72px;
+                text-align: center;
+                padding-bottom: 3rem;
+            }
+        }
+        .card {
+            border-radius: 16px;
+            border: none;
+            margin: 0 0rem 1.5rem 0rem;
+            width: 45% !important;
+            height: 45% !important;
+            max-width: 200px;
+            max-height: 200px;
+            display: inline-block;
+            min-width: 144px;
+            min-height: 144px;
+            aspect-ratio: 3 / 3;
+            .packages-card{
+                width: 100%;
+                height: 100%;
+                padding: 1.2rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                border: 2px solid #3854a2;
+                border-radius: 16px;
+                background: #fff;
+                color: #3854a2;
+                transition: all .2s ease-in;
+                .icon {
+                    width: 100%;
+                    &::before{
+                        width: 3.5rem;
+                        height: 3.5rem;
+                        background-color: #3854a2;
+                        margin-right: 0;
+                        margin-bottom: 5px;
+                    }
+                }
+                span{
+                    line-height: 14px;
+                    font-size: calc(.7rem + .2vw) !important;
+                    font-weight: 600;
+                    text-align: center;
+                    display: block;
+                }
+            }
+            .title {
+                text-align: center;
+                padding: 1rem;
+                background-color: #e9c9f7;
+                h3 {
+                    font-size: 1.4rem;
+                    font-weight: 500;
+                    padding: 0.4rem;
+                    color: black;
+                    a {
+                        color: black;
+                    }
+                }
+            }
+            .info-text {
+                padding: 20px;
+                p {
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-align: justify;
+                    color: black;
+                    a {
+                        color: black;
+                    }
+                }
+            }
+        }
+        .box {
+            text-align: center;
+            width: 100%;
+            border-radius: 20px;
+            color: #6d4796;
+            padding: 2.5rem .5rem;
+            margin: .5rem .5rem .5rem 0rem;
+            background: #f0f5fd;
+            filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.16));
+            border: none;
+            transition: all .3s ease-out;
+            &:hover {
+                text-align: center;
+                border-radius: 20px;
+                padding: 2.5rem .5rem;
+                filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.16));
+                border: none;
+                transition: all .3s ease-out;
+                background-color: #6d4796;
+                color: #fff;
+                cursor: pointer;
+                span {
+                    color: white;
+                }
+            }
+            span {
+                color: black;
+                font-weight: 600;
+            }
+        }
+    }
+}
+@media(min-width: 480px) and (max-width:700px){
+    .our-teams{
+        .team-card{
+            .col-6{
+                flex: 0 0 auto;
+                width: 33.33333333%;
+            }
+        }
+    }
+}

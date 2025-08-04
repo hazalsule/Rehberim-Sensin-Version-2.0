@@ -1,0 +1,346 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="Ales Puan Hesaplama Sonuç" page="score-calculation-ales">
+    <div class="content score-calculation">
+        <h1 class="text-center">
+            ALES Puan Hesaplama
+        </h1>
+        <div class="container-xxl">
+            <div class="row">
+            <div class="col-lg-3">
+                <div class="menu">
+                <ul>
+                    <li>
+                    <a href="/lgs-puan-hesaplama">
+                        <span>LGS PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                    </a>
+                    </li>
+                    <li>
+                    <a href="/dgs-puan-hesaplama">
+                        <span>DGS PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                    </a>
+                    </li>
+                    <li>
+                    <a href="/kpss-puan-hesaplama">
+                        <span>KPSS PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                    </a>
+                    </li>
+                    <li class="active">
+                    <a href="/ales-puan-hesaplama">
+                        <span>ALES PUAN HESAPLAMA</span>
+                        <i class="icon arrow-right"></i>
+                    </a>
+                    </li>
+                </ul>
+                </div>
+            </div>
+            <div class="col-lg-9" id="calc-area">
+                <div class="accordion" id="accordionAles">
+                <!-- Sözel Yetenek -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingVerbalAbility">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVerbalAbility" aria-expanded="true" aria-controls="collapseVerbalAbility">
+                        1. Sözel Yetenek (50 Soru)
+                    </button>
+                    </h2>
+                    <div id="collapseVerbalAbility" class="accordion-collapse collapse show" aria-labelledby="headingVerbalAbility" data-bs-parent="#accordionAles">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="verbalAbilityTrue" data-min="0" data-max="50">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="verbalAbilityFalse" data-min="0" data-max="50">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 me-3 btn-continue" onclick="jump(this)">Devam Et</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAles()">Hesapla</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Sayısal Yetenek -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingNumericalAbility">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNumericalAbility" aria-expanded="true" aria-controls="collapseNumericalAbility">
+                        2. Sayısal Yetenek (50 Soru)
+                    </button>
+                    </h2>
+                    <div id="collapseNumericalAbility" class="accordion-collapse collapse" aria-labelledby="headingNumericalAbility" data-bs-parent="#accordionAles">
+                    <div class="accordion-body">
+                        <div class="d-flex justify-content-center align-items-center flex-column mb-5">
+                        <p class="">Doğru Sayısını Seç</p>
+                        <div class="slider-container" id="numericalAbilityTrue" data-min="0" data-max="50">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        <p class="">Yanlış Sayısını Seç</p>
+                        <div class="slider-container" id="numericalAbilityFalse" data-min="0" data-max="50">
+                            <div class="slider-track"></div>
+                            <div class="slider-thumb"></div>
+                            <div class="slider-value">0</div>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                        <a href="javascript:void(0);" class="btn btn-secondary px-5 btn-calculate" onclick="calculateAles()">Hesapla</a>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+                <article class="card-bg">
+                <figure>
+                    <div class="image">
+                    <img src="[Kod-Sayfa-Gorsel]" alt="[Kod-Sayfa-Baslik]" width="800px" height="450px">
+                    </div>
+                </figure>
+                <p>
+                    ALES, "Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı"nın kısaltmasıdır. Türkiye'de ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi) tarafından düzenlenen bu sınav, üniversitelerde akademik personel alımlarında ve lisansüstü (yüksek lisans ve doktora) programlara öğrenci kabulünde kullanılan bir merkezi sınavdır.
+                </p>
+                <p>
+                    ALES, genellikle her yıl ilkbahar ve sonbahar dönemlerinde olmak üzere yılda iki kez gerçekleştirilir. Sınavın amacı, adayların akademik kariyer yapmaya veya lisansüstü eğitime devam etmeye uygunluklarını ölçmektir.
+                </p>
+                <p><strong>ALES'te üç farklı puan türü hesaplanır:</strong></p>
+                <p>
+                    Sayısal ALES: Matematiksel yetenekleri ölçer. Fen, mühendislik ve bazı sosyal bilimler alanlarında yüksek lisans ve doktora programlarına başvuracak adaylar için gereklidir.
+                </p>
+                <p>
+                    Sözel ALES: Sözel yetenekleri ölçer. Sosyal bilimler, sanat ve beşerî bilimler alanlarında yüksek lisans ve doktora programlarına başvuracak adaylar için gereklidir.
+                </p>
+                <p>
+                    Eşit Ağırlıklı ALES: Hem sayısal hem de sözel yetenekleri ölçer. Hem sayısal hem de sözel becerilerin önemli olduğu bazı programlara başvuracak adaylar için gereklidir. Üç farklı alanda olduğu için her testin etkilediği puanlar farklılık gösterir. 
+                </p>
+                <p>
+                    Her test için sınavı geçerli tüm adayların ham puanlarının ortalaması ve standart sapması ayrı ayrı hesaplanarak adayların ham puanları, ortalaması 50, standart sapması 10 olan standart puanlara dönüştürülür. Her aday standart puanlar hesaplanır ve bu standart puanlar kullanılarak sayısal ağırlıklı, sözel ağırlıklı ve eşit ağırlıklı olmak üzere 3 ağırlıklı puan (AP) hesaplanılır. Ağırlıklı puanlar hesaplanırken alttaki gibi baz alınır.
+                </p>
+                <figure>
+                    <img src="/contents/ales-puan-hesaplama.webp" alt="Ales Puan Hesaplama">
+                </figure>
+                <p>
+                    Ağırlıklı puanlar hesaplandıktan sonra aşağıda belirtilen fomül değerlendirilerek çıkan sonucu 100 üzerinden puanlara dönüştürülür.
+                </p>
+                <p>
+                    ALES Puanı = 70+ (30 [ 2 (AP – X ) – S])/ (2 ( B – X ) – S)
+                </p>
+                <p>
+                    ALES: Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı
+                </p>
+                <p>
+                    AP: Adayın ağırlıklı puanı
+                </p>
+                <p>
+                    X: Ağırlıklı puanların ortalaması
+                </p>
+                <p>
+                    S: Ağırlıklı puanların standart sapması
+                </p>
+                <p>
+                    B: Ağırlıklı puanların en büyüğü
+                </p>
+                <p>
+                    ALES sonuçları genellikle 5 yıl geçerlidir, ancak bu süre üniversitelerin ve programların belirlediği kriterlere göre değişiklik gösterebilir. ALES'e başvuran adayların, başvurdukları programın veya pozisyonun ALES puan türü ve geçerlilik süresi hakkındaki spesifik gereksinimlerini kontrol etmeleri önerilir.
+                </p>
+                <h3>ALES Puanı Nedir?</h3>
+                <p>
+                    ALES puanı, ÖSYM (Ölçme, Seçme ve Yerleştirme Merkezi) tarafından düzenlenen Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı (ALES) sonucunda adayların elde ettikleri puandır. ALES, üniversitelerde akademik personel alımı ve lisansüstü programlara (yüksek lisans ve doktora) öğrenci kabulü için kullanılır.
+                </p>
+                <p>
+                    ALES'te üç farklı alan vardır ve testlerin puanları buna göre değişkenlik gösterir. Bu testlerin her biri için ayrı ayrı puanlar hesaplanır:
+                </p>
+                <p>
+                    Sayısal ALES Puanı (ALES-SAY): Sayısal Test'teki performansa göre hesaplanır.
+                </p>
+                <p>
+                    Sözel ALES Puanı (ALES-SÖZ): Sözel Test'teki performansa göre hesaplanır.
+                </p>
+                <p>
+                    Eşit Ağırlıklı ALES Puanı (ALES-EA): Hem Sayısal Test'teki hem de Sözel Test'teki performansa göre hesaplanır.
+                </p>
+                <p>
+                    ALES puanı hesaplanırken, adayın doğru ve yanlış cevapları dikkate alınır. Yanlış cevaplar doğru cevapları etkileyerek bir miktar düşüşe neden olabilir.
+                </p>
+                <p>
+                    Puanların geçerliliği genellikle 3 yıldır, fakat bu süre bazı üniversitelerin veya programların belirlediği kriterlere göre değişebilir. ALES'e katılan adayların, başvurdukları program veya pozisyonun ALES puan türü ve geçerlilik süresi hakkındaki spesifik gereksinimlerini kontrol etmeleri önerilir.
+                </p>
+                <div class="aside">
+                    <!-- <img src="/assets/img/bg/aside.png" alt=""> -->
+                    <div class="background">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                        <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+                    </div>
+                    </div>
+                </div>
+                <h3>ALES'te Hangi Konular ve Sorular Çıkıyor?</h3>
+                <p>
+                    ALES (Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı), adayların sayısal ve sözel yeteneklerini ölçmeye yönelik bir sınavdır. Bu nedenle ALES'te sorulan konular ve soru tipleri, genel yetenek sınavlarına benzer bir yapıya sahiptir. ALES'te, Sayısal, Sözel ve Eşit Ağırlıklı olmak üzere üç farklı test uygulanır. İşte bu testlerde karşılaşılabilecek konular ve soru tipleri:
+                </p>
+                <p class="mb-0 fs-4">Sayısal Test</p>
+                <p>Aleste sayısal kısımda geometri ve matematik toplam 50 soru vardır.</p>
+                <p class="mb-0"><strong>Matematik Konuları</strong></p>
+                <ul>
+                    <li>İşlem Bilgisi</li>
+                    <li>Temel Kavramlar</li>
+                    <li>Basamak Kavramı</li>
+                    <li>Bölme-Bölünebilme</li>
+                    <li>OBEB-OKEK</li>
+                    <li>Rasyonel Sayılar</li>
+                    <li>Basit Eşitsizlikler</li>
+                    <li>Mutlak Değer</li>
+                    <li>Üslü Sayılar</li>
+                    <li>Köklü Sayılar</li>
+                    <li>Çarpanlara Ayırma</li>
+                    <li>I. Dereceden Denklemler</li>
+                    <li>Oran-Orantı</li>
+                    <li>Problemler</li>
+                    <li>Sayı Problemleri
+                    <ul class="mb-0">
+                        <li>Kesir Problemleri</li>
+                        <li>İşçi-Havuz Problemleri</li>
+                        <li>Yaş Problemleri</li>
+                        <li>Yüzde Problemleri</li>
+                        <li>Kar-Zarar Problemleri</li>
+                        <li>Hız Problemleri</li>
+                        <li>Faiz Problemleri</li>
+                        <li>Karışım Problemleri</li>
+                    </ul>
+                    </li>
+                    <li>Kümeler</li>
+                    <li>Fonksiyon</li>
+                    <li>İşlem</li>
+                    <li>Modüler Aritmetik</li>
+                    <li>Permütasyon-Kombinasyon-Olasılık</li>
+                    <li>Tablo ve Grafik Yorumlama</li>
+                    <li><strong>ALES Sayısal Mantık Konuları </strong>
+                    <ul>
+                        <li>Grafik Yorumlama ve Tablo Okuma</li>
+                        <li>Şekil, Yetenek ve Sayı Dizileri</li>
+                        <li>Mantıksal Muhakeme Problemleri</li>
+                    </ul>
+                    </li>
+                </ul>
+                <p class="mb-0"><strong>Geometri Konuları</strong></p>
+                <ul>
+                    <li>Doğruda Açılar</li>
+                    <li>Üçgende Açılar</li>
+                    <li>Üçgenler ve Bağıntılar</li>
+                    <li>Üçgende Uzunluk</li>
+                    <li>Üçgende Benzerlik</li>
+                    <li>Üçgende Alan</li>
+                    <li>Çokgen</li>
+                    <li>Dörtgenler</li>
+                    <li>Özel Dörtgenler</li>
+                    <li>Çemberde Açılar</li>
+                    <li>Çemberde Uzunluk</li>
+                    <li>Dairede Alan</li>
+                    <li>Prizma</li>
+                    <li>Piramit</li>
+                    <li>Küre</li>
+                    <li>Noktanın Analitiği</li>
+                    <li>Doğrunun Analitiği</li>
+                    <li>Simetri</li>
+                    <li>Eşitsizlik</li>
+                    <li>Vektörler</li>
+                </ul>
+                <p class="mb-0 fs-4">Sözel Test</p>
+                <p class="mb-0"><strong>Sözcükte Anlam ve Cümlede Anlam:</strong></p>
+                <ul>
+                    <li>Kelime anlamları</li>
+                    <li>Cümlede anlam kavramları</li>
+                    <li>Atasözü ve deyimler</li>
+                    <li>Cümle tamamlama</li>
+                </ul>
+                <p class="mb-0"><strong>Sözel Akıl Yürütme:</strong></p>
+                <ul>
+                    <li>Benzerlikler</li>
+                    <li>Analojiler</li>
+                    <li>Mantık problemleri</li>
+                </ul>
+                <p class="mb-0"><strong>Paragraf Bilgisi:</strong></p>
+                <ul>
+                    <li>Paragrafın ana düşüncesi</li>
+                    <li>Paragrafın detay bilgileri</li>
+                    <li>Paragrafın yapısı</li>
+                    <li>Cümle tamamlama</li>
+                </ul>
+                <p class="mb-0 fs-4">Eşit Ağırlıklı Test</p>
+                <p>Bu test, sayısal ve sözel testin bir kombinasyonunu içerir ve her iki alandaki yetenekleri ölçer.</p>
+                <p>Önemli bir not olarak, ALES'teki soruların zorluk derecesi lisans düzeyindedir. Adayların sınav konularını daha derinlemesine incelemek için ÖSYM'nin resmî web sitesinde yayınladığı ALES kılavuzunu kontrol etmeleri önerilir. Bu kılavuzda konular, içerik ve soru dağılımları hakkında daha ayrıntılı bilgilere ulaşabilirler.</p>
+                <h3>ALES Puan Hesaplama Formülü</h3>
+                <p>
+                    ALES (Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı) puan hesaplama, doğru ve yanlış sayıları kullanılarak hesaplanan ham puanın belirli bir formülle dönüştürülmesiyle gerçekleştirilir. İlk olarak, ham puanınızı şöyle hesaplayabilirsiniz:
+                </p>
+                <p class="mb-0"><strong>Ham Puan Hesaplama</strong></p>
+                <p>Ham Puan = (Doğru Sayısı) − (Yanlış Sayısı / 4)</p>
+                <p>Daha sonra, bu ham puan standart bir puan formülü kullanılarak dönüştürülür. Standart puan hesaplama formülü genellikle şöyle olur:</p>
+                <p class="mb-0"><strong>Standart Puan Hesaplama</strong></p>
+                <p>ALES Puanı = 50 + 10 × (Adayın Ham Puanı−Grup Ortalaması / Grup Standart Sapması)</p>
+                <p>Doğru Sayısı", ilgili bölümdeki (Sayısal veya Sözel) doğru sayısını temsil eder.</p>
+                <p>"Yanlış Sayısı", ilgili bölümdeki (Sayısal veya Sözel) yanlış sayısını temsil eder.</p>
+                <p>"Grup Ortalaması" ve "Grup Standart Sapması", sınavı gerçekleştiren kurum tarafından sağlanan değerlerdir.</p>
+                <h3>ALES Değerlendirme Puan Hesaplama</h3>
+                <p>ALES Puanı = 70+ (30 [2 (AP – X) – S]) / (2 (B – X ) – S)</p>
+                <p>ALES: Akademik Personel ve Lisansüstü Eğitimi Giriş Sınavı</p>
+                <p>AP: Adayın ağırlıklı puanı</p>
+                <p>X: Ağırlıklı puanların ortalaması</p>
+                <p>S: Ağırlıklı puanların standart sapması</p>
+                <p>B: Ağırlıklı puanların en büyüğü</p>
+                <p>Bu formül, ALES puanınızı hesaplamanıza yardımcı olacaktır. Ancak, formül ve katsayılar zamanla değişebileceğinden, en güncel bilgiler için ÖSYM'nin resmi web sitesini kontrol etmenizi öneririm.</p>
+                </article>
+            </div>
+            <div class="col-lg-9 hidden" id="calc-result">
+                <div class="card-bg">
+                <div class="top d-flex justify-content-between align-items-center">
+                    <h2>ALES Puan Hesaplama Sonuçları</h2>
+                    <a href="javascript:void(0);" class="btn btn-secondary" onclick="location.reload();">Tekrar Hesapla</a>
+                </div>
+                <div class="result-bg">
+                    <span class="name">ALES Sözel Ağırlık Puanı</span>
+                    <span class="point" id="verbalPoints">73.739</span>
+                </div>
+                <div class="result-bg">
+                    <span class="name">ALES Sayısal Ağırlık Puanı</span>
+                    <span class="point" id="numericalPoints">69.590</span>
+                </div>
+                <div class="result-bg">
+                    <span class="name">ALES Eşit Ağırlık Puanı</span>
+                    <span class="point" id="equalWeightPoints">72.448</span>
+                </div>
+                <div class="lesson-result">
+                    <ul>
+                    <li>
+                        <span class="lesson">Sözel Yetenek (50 Soru)</span>
+                        <span class="net" id="verbalAbilityNet">31.75 Net</span>
+                    </li>
+                    <li>
+                        <span class="lesson">Sayısal Yetenek (50 Soru)</span>
+                        <span class="net" id="numericalAbilityNet">23.75 Net</span>
+                    </li>
+                    </ul>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div class="aside hidden" id="aside">
+            <!-- <img src="/assets/img/bg/aside.png" alt=""> -->
+            <div class="background">
+            <div class="d-flex justify-content-between align-items-center">
+                <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+            </div>
+            </div>
+        </div>
+    </div>
+</template>

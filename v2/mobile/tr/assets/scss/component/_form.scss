@@ -1,0 +1,51 @@
+form{
+    .input-field{
+        // position: relative;
+        &.sucess{
+            input{
+                border-color: #c4c4c4 !important;
+            }
+            // .icon.circle-check{
+            //     display: inline-block;
+            //     &:before{
+            //         background-color: #2ecc71;
+            //     }
+            // }
+        } 
+        &.error{
+            input{
+                border-color: #e74c3c !important;
+            }
+            small{
+                display: block;
+            }
+            // .icon.circle-exclamation{
+            //     display: inline-block;
+            //     &:before{
+            //         background-color: #e74c3c;
+            //     }
+            // }
+        } 
+        small{
+            color: #e74c3c;
+            // display: inline;
+            margin: 5px 5px 0 5px;
+            display: none;
+            font-size: 0.6rem;
+        }
+        .icon[class*="eye"] {
+            position: absolute;
+            right: 0px;
+            top: calc(50% + -4px);
+        }
+    }
+    .kvkk{
+        font-size: 0.7rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.01em;
+        line-height: 15px !important;
+        text-align: center !important;
+        color: #4c4e55 !important;
+        margin-bottom: 1rem !important;
+    }
+}

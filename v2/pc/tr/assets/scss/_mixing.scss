@@ -1,0 +1,19 @@
+@mixin icon_mask($name) {
+    &:before {
+        -webkit-mask-image: url('/assets/svg/#{$name}.svg');
+        mask-image: url('/assets/svg/#{$name}.svg'); 
+    }
+}
+
+@mixin icon_color($color) {
+    i:before {
+        background-color: $color;
+    }
+}
+
+@mixin icon_size($size) {
+    i:before {
+        width:$size !important;
+        height:$size !important;
+    }
+}

@@ -1,0 +1,28 @@
+form{
+    .input-field{
+        // position: relative;
+        &.sucess{
+            input{
+                border-color: #c4c4c4 !important;
+            }
+        } 
+        &.error{
+            input{
+                border-color: #e74c3c !important;
+            }
+            small{
+                display: block;
+            }
+        } 
+        small{
+            color: #e74c3c;
+            margin: 5px 5px 0 5px;
+            display: none;
+        }
+        .icon[class*="eye"] {
+            position: absolute;
+            right: 0px;
+            top: calc(50% + -4px);
+        }
+    }
+}

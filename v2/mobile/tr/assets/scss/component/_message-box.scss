@@ -1,0 +1,132 @@
+.wp-box {
+    display: block;
+    background-color: white;
+    z-index: 16000160 !important;
+    margin-bottom: 30px;
+    width: 90%;
+    bottom: 4rem !important;
+    right: 15px; 
+    border-radius: 10px;
+    box-shadow: 2px 2px 6px rgb(0 0 0 / 40%);
+    position: fixed;
+    z-index: 99999999999;
+    display: none;		
+    .icon{
+        &.xmark{
+            position: absolute;
+            right: 0rem;
+            top: 1rem;
+            color: #fff;
+        }
+        &.paper-plane{
+            &:before{
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+        }
+        &:before{
+            background-color: $white;
+        }
+    }
+}
+.wp-box-header {
+    height: 80px;
+    // max-height: 90px;
+    // min-height: 90px;
+    background-color: $light-blue;
+    color: white;
+    border-radius: 10px 10px 0px 0px;
+    display: flex;
+    align-items: center;
+}
+.wp-box-brand {
+    margin-left: 20px;
+    width: 80px;
+    height: auto;
+    img {
+        vertical-align: middle;
+    }
+}
+.wp-box-brand-text {
+    margin-left: 1rem;
+}       
+.wp-box-brand-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+}
+.wp-box-brand-subtitle {
+    font-size: 13px;
+    line-height: 18px;
+    margin-top: 4px;
+}
+.wp-box-content {
+    background: url(https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png);	
+}
+.wp-box-content-chat {
+    background-color: white;
+    display: inline-block;
+    margin: 20px;
+    padding: 10px;
+    border-radius: 10px;
+}
+.wp-box-content-chat-brand {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    color: rgba(0, 0, 0, 0.4);
+}
+.wp-box-content-chat-welcome {
+    font-size: 14px;
+    line-height: 19px;
+    margin-top: 4px;
+    color: rgb(17, 17, 17);
+}  
+.wp-box-chat-send{border-radius: 10px;}
+.wp-box-chat-send-input {
+    background-color: #f0f0f0;
+    height: 4.5rem;
+    padding: 0.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0px 0px 10px 10px;
+} 
+.wp-box-chat-send-input input {
+    width: 90%;
+    height: 45px;
+    border: none;
+    outline: none;
+    border-radius: 30px;
+    padding-left: 1rem;
+}
+.wp-box-chat-send-input button {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    background-color: $light-blue;
+    color: #fff;
+    padding: 11px 11px;
+    margin-left: 7px;
+}
+.wp-box-chat-send-input .gonder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background-color: $light-blue;
+    color: #fff;
+    padding: 8px;
+    margin-left: 5px;
+}
+.wp-box-chat-send-input i.fa {
+    padding: 8px 0px;
+    font-size: 1.7rem;
+}
+
+@media(min-width:420px){
+    .wp-box{
+        width: 360px !important;
+    }
+}

@@ -1,0 +1,216 @@
+<meta charset="UTF-8" />
+<script src="/js/render.js"></script>
+<template layout="_score-calculation" title="YKS (TYT - AYT - YDT) Puan Hesaplama" page="score-calculation-yks">
+    <div class="content score-calculation">
+        <h1 class="text-center">
+            YKS (TYT - AYT - YDT) Puan Hesaplama
+        </h1>
+        <div class="container-xxl">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="menu">
+                        <ul>
+                            <li>
+                                <a href="/tyt-puan-hesaplama">
+                                    <span>TYT PUAN HESAPLAMA</span>
+                                    <i class="icon arrow-right"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/ayt-puan-hesaplama">
+                                    <span>AYT PUAN HESAPLAMA</span>
+                                    <i class="icon arrow-right"></i>
+                                </a>
+                            </li>
+                            <li>
+                              <a href="/ydt-puan-hesaplama">
+                                <span>YDT PUAN HESAPLAMA</span>
+                                <i class="icon arrow-right"></i>
+                              </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-9">
+                    <article class="card-bg">
+                        <p>
+                            YKS, "Yükseköğretim Kurumları Sınavı"nın kısaltmasıdır ve Türkiye'de üniversiteye giriş için
+                            uygulanan merkezi sınav sistemidir. Öğrenci Seçme ve Yerleştirme Merkezi (ÖSYM) tarafından
+                            gerçekleştirilen bu sınav, üniversiteye yerleşmek isteyen adayların katıldığı bir değerlendirme
+                            sistemidir.
+                        </p>
+                        <p><strong>YKS'nin üç aşaması bulunmaktadır:</strong></p>
+                        <p><strong>TYT (Temel Yeterlilik Testi): </strong>Türkçe, matematik, fen bilimleri ve sosyal bilimler
+                            alanlarındaki temel yeterlilikleri ölçer. Tüm adayların katılması gereken bu oturum, YKS'nin ilk
+                            aşamasıdır.</p>
+                        <p><strong>AYT (Alan Yeterlilik Testi): </strong>Öğrencilerin seçtikleri bölümlere yönelik daha
+                            derinlemesine bilgi ve yeteneklerini ölçer. Matematik, Türk dili ve edebiyatı, sosyal bilimler, fen
+                            bilimleri gibi alanlarda sorular içerir.</p>
+                        <p><strong>YDT (Yabancı Dil Testi): </strong>Türkçe, matematik, fen bilimleri ve sosyal bilimler
+                            alanlarındaki temel yeterlilikleri ölçer. Tüm adayların katılması gereken bu oturum, YKS'nin ilk
+                            aşamasıdır.</p>
+                        <p>
+                            Öğrenciler, bu sınavın sonuçlarına göre Türkiye'deki devlet ve vakıf üniversitelerinin lisans ve ön
+                            lisans programlarına yerleştirilirler. Sınav sonuçları, tercihler ve kontenjanlara göre ÖSYM
+                            tarafından yapılan yerleştirme işlemi ile öğrenciler üniversite bölümlerine alınırlar.
+                        </p>
+                        <h3>YKS Puanı Nedir?</h3>
+                        <p>
+                            YKS puanı, Türkiye'de üniversiteye giriş için uygulanan Yükseköğretim Kurumları Sınavı (YKS)
+                            sonucunda öğrencilere verilen puanlardır. Bu puan, öğrencinin sınavdaki başarısını gösteren ve
+                            üniversite yerleştirmelerinde kullanılan bir değerdir. YKS puanı, farklı bileşenlerin bir araya
+                            getirilmesiyle hesaplanır ve her öğrenci için seçtikleri alanlara göre puanları hesaplanılır ve bu
+                            puanlar karşılığında o dönemde sınava giren öğrencilerin sınav becerileri ile çalışmalarına göre
+                            sıralama belirlenir.
+                        </p>
+                        <p>
+                            <strong>TYT Puanı (Temel Yeterlilik Testi Puanı): </strong>
+                            YKS'nin ilk oturumu olan TYT sınavından elde edilen puandır. TYT'de Türkçe, matematik, sosyal
+                            bilimler ve fen bilimleri testleri bulunur. TYT puanı, bu testlerin sonuçlarına göre hesaplanır ve
+                            üniversitelerin ön lisans programlarına yerleştirmede kullanılır. TYT puanının hesaplanabilmesi için
+                            Temel Matematik Testi veya Türkçe Testinden en az 0,5 veya daha fazla ham puan almış olma şartı
+                            vardır. Bu koşullar sağlanırsa TYT puanınız hesaplanır.
+                        </p>
+                        <figure>
+                            <img src="/contents/yks-ham-puan.webp"
+                                alt="Ağırlıklı Puanların Hesaplanabilmesi İçin Hangi Testlerden En Az Kaç Ham Puan Almak Gerekir?">
+                        </figure>
+                        <p>Ağırlıklı puanların ders bazında ÖSYM verilerine göre değerleri:</p>
+                        <figure>
+                            <img src="/contents/yks-puan-turu-hesaplamasinda-testlerin-agirligi.webp"
+                                alt="YKS-TYT Puan Türünün Hesaplanmasında Testlerin Ağırlıkları">
+                        </figure>
+                        <p>
+                            <strong>AYT Puanı (Alan Yeterlilik Testi Puanı):</strong>
+                            YKS'nin ikinci oturumu olan AYT sınavından elde edilen puandır. AYT'de; matematik, fen bilimleri,
+                            Türk dili ve edebiyatı, tarih, coğrafya, felsefe grubu ve din kültürü ve ahlak bilgisi testleri
+                            bulunur. AYT puanı, bu testlerin sonuçlarına göre hesaplanır ve üniversitelerin lisans programlarına
+                            yerleştirmede kullanılır. Sonuçta ise öğrencinin yerleşme puanı TYT’nin %40’ı ve AYT’nin %60
+                            alınarak oluşturulur. Bu noktada öğrencinin OBP (Ortaokul Diploma Puanı) hesaplanarak yerleştirme
+                            puanı belirlenir.
+                        </p>
+                        <figure>
+                            <img src="/contents/yks-say-puan-turunun-hesaplamasinda-testlerin-agirligi.webp"
+                                alt="YKS SAY Puan Türünün Hesaplanmasında Testlerin Ağırlıkları ">
+                        </figure>
+                        <figure>
+                            <img src="/contents/yks-ea-puan-turunun-hesaplanmasinda-testlerin-agirligi.webp"
+                                alt="YKS EA Puan Türünün Hesaplanmasında Testlerin Ağırlıkları ">
+                        </figure>
+                        <figure>
+                            <img src="/contents/yks-sozel-puan-turunun-hesaplanmasinda-testlerin-agirligi.webp"
+                                alt="YKS SOZEL Puan Türünün Hesaplanmasında Testlerin Ağırlıkları ">
+                        </figure>
+                        <p>
+                            <strong>YDT Puanı (Yabancı Dil Testi Puanı): </strong>
+                            YKS'nin diğer bir alanı olan YDT sınavından elde edilen puandır. Bu sınav, yabancı dil bilgisini
+                            ölçer. İngilizce başta olmak üzere Almanca, Fransızca, Arapça, Rusça dillerinde uygulanır. YDT
+                            puanı, bu testin sonucuna göre hesaplanır ve üniversitelerin yabancı dil lisans programlarına
+                            yerleştirmede kullanılır. TYT’de baraj geçilmez ise YDT sınavına giriş yapamaz öğrenciler.
+                            Öğrenciler TYT’de barajı geçtikten sonra TYT’nin %40’ı alınır ve kalan %60 YDT baz alınarak
+                            hesaplanır. Bu noktada öğrencinin OBP (Ortaokul Diploma Puanı) hesaplanarak yerleştirme puanı
+                            belirlenir.
+                        </p>
+                        <figure>
+                            <img src="/contents/yks-dil-puan-turunun-hesaplanmasinda-testlerin-agirligi.webp"
+                                alt="YKS DİL Puan Türünün Hesaplanmasında Testlerin Ağırlıkları ">
+                        </figure>
+                        <p>YKS-3 yani YDT, puanını AYT’deki sözel, sayısal ve eşit ağırlık alanlarında yapılan testlerin
+                            puanları etkilemez. Diğer bir önemli bahsedeceğimiz bilgi ise YDT süresi ile AYT süreleri eşit
+                            değildir. YDT: 120dk, AYT Eşit Ağırlık-Sözel ve Sayısal Alan Sınavları 180 dakikadır. </p>
+                        <p>
+                            Bu puanlar, ÖSYM tarafından belirlenen katsayılarla ve sınavın zorluk derecesine göre yapılan bazı
+                            düzenlemelerle hesaplanır. Öğrencinin elde ettiği ham puan, belirlenen katsayılarla çarpılarak YKS
+                            puanına dönüştürülür. Bu puanlar, üniversite tercihlerinde ve yerleştirmelerde esas alınır.
+                        </p>
+                        <div class="aside">
+                            <div class="background">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <p>Sınava dair her şeyi doğru yaptığınızdan ne kadar eminsiniz? </p>
+                                    <a href="/danismanlik-al" class="btn btn-light">Danışmanlık Al</a>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>YKS'de Hangi Konular ve Sorular Çıkıyor?</h3>
+                        <p>
+                            YKS (Yükseköğretim Kurumları Sınavı), Türkiye'de üniversiteye giriş için gerçekleştirilen bir
+                            sınavdır. YKS'nin üç aşaması vardır: TYT (Temel Yeterlilik Testi), AYT (Alan Yeterlilik Testi) ve
+                            YDT (Yabancı Dil Testi). İşte bu oturumlardaki konular ve soru dağılımları:
+                        </p>
+                        <p class="mb-0"><strong>TYT (Temel Yeterlilik Testi)</strong></p>
+                        <p>Türkçe: Temel dil bilgisi kuralları, paragraf bilgisi, cümlede anlam, sözcükte anlam, dil bilgisi ve
+                            yorumlama becerisiyle ilgili sorular.</p>
+                        <p>Sosyal Bilimler: Tarih, coğrafya, felsefe ve din kültürü ve ahlak bilgisi ders konularından sorular.
+                        </p>
+                        <p>Temel Matematik: Ortaokul ve lise matematik ders konularından sorular.</p>
+                        <p>Fen Bilimleri: Fizik, kimya ve biyoloji dersleri konularından sorular.</p>
+        
+                        <p class="mb-0"><strong>AYT (Alan Yeterlilik Testi)</strong></p>
+                        <p>Türk Dili ve Edebiyatı - Sosyal Bilimler 1: Türk dili ve edebiyatı, tarih 1 ve coğrafya 1
+                            konularından sorular.</p>
+                        <p>Sosyal Bilimler 2: Tarih 2, coğrafya 2, felsefe grubu (felsefe, sosyoloji, mantık, psikoloji)
+                            dersleri konularından sorular.</p>
+                        <p>Matematik: İleri matematik ve geometri dersi konularından sorular.</p>
+                        <p>Fen Bilimleri: Lise düzeyi fizik, kimya ve biyoloji dersleri konularından sorular.</p>
+        
+                        <p class="mb-0"><strong>YDT (Yabancı Dil Testi)</strong></p>
+                        <p>İngilizce, Almanca, Fransızca, Arapça ve Rusça dillerinde sınav yapılır. Bu sınav, adayların seçtiği
+                            yabancı dildeki kelime bilgisi, dil bilgisi, okuduğunu anlama ve çeviri becerilerini ölçer.</p>
+                        <p>Sınavın kapsamı ve içeriği ÖSYM'nin belirlediği YKS kılavuzunda detaylı olarak yer almaktadır.
+                            Sınavın yaklaştığı dönemlerde bu kılavuzun güncellenmiş versiyonuna ÖSYM'nin resmî web sitesinden
+                            ulaşabilirsiniz. Bu kılavuz, hangi konulardan ne kadar soru çıkacağını ve bu soruların hangi
+                            kaynaklardan alındığını detaylı olarak göstermektedir.</p>
+        
+                        <h3>YKS Puan Hesaplama Formülü</h3>
+                        <p>YKS (Yükseköğretim Kurumları Sınavı) puan hesaplamasında birkaç farklı puan türü bulunmaktadır ve bu
+                            puanların hesaplanmasında farklı formüller kullanılır. Bu puanlar TYT, SAY, SÖZ, EA ve DİL
+                            puanlarıdır. İşte bu puanların hesaplanması için genel formüller:</p>
+                        <p class="mb-0"><strong>TYT Puanı (Temel Yeterlilik Testi Puanı):</strong></p>
+                        <p><strong>Matematik:&nbsp;</strong>(3.3 Puan, <strong>Türkçe:&nbsp;</strong> 3.3 Puan,
+                            <strong>Fen:&nbsp;</strong>3.4 Puan, <strong>Sosyal:&nbsp;</strong>3.4 Puan) +100 puan eklenerek
+                            bulunur. AYT hesaplamalarında ise TYT puanının %40’ alınarak AYT’nin de %60’ı dahil edilerek
+                            hesaplamalar yapılır.</p>
+        
+                        <p class="mb-0"><strong>SAY Puanı (Sayısal Alan Puanı):</strong></p>
+                        <p>
+                            (<strong>Matematik:&nbsp;</strong>3 Puan,
+                            <strong>Fizik:&nbsp;</strong>2,85 Puan,
+                            <strong>Kimya:&nbsp;</strong>3,07 Puan,
+                            <strong>Biyoloji:&nbsp;</strong>3,07 Puan) + TYT Puanı x 0.4
+                        </p>
+        
+                        <p class="mb-0"><strong>SÖZ Puanı (Sözel Alan Puanı):</strong></p>
+                        <p>
+                            (<strong>Edebiyat:&nbsp;</strong>3 Puan,
+                            <strong>Tarih-1:&nbsp;</strong>2,08 Puan,
+                            <strong>Coğrafya-1:&nbsp;</strong>3,33 Puan)
+                            <strong>Tarih-2:&nbsp;</strong>2,91 Puan,
+                            <strong>Coğrafya-2:&nbsp;</strong>2,91 Puan,
+                            <strong>Felsefe:&nbsp;</strong>3 Puan,
+                            <strong>DİKAB:&nbsp;</strong>3,33 Puan + TYT Puanı x 0.4
+                        </p>
+        
+                        <p class="mb-0"><strong>EA Puanı (Eşit Ağırlık Alan Puanı):</strong></p>
+                        <p>
+                            (<strong>Matematik:&nbsp;</strong>3 Puan,
+                            <strong>Edebiyat:&nbsp;</strong>3 Puan,
+                            <strong>Tarih-1:&nbsp;</strong>2,08 Puan,
+                            <strong>Coğrafya-1:&nbsp;</strong>3,3 Puan) + TYT Puanı x 0.4
+                        </p>
+        
+                        <p class="mb-0"><strong>DİL Puanı (Yabancı Dil Testi Puanı):</strong></p>
+                        <p>DİL = (AYT Yabancı Dil Neti x 3) + TYT Puanı x 0.4</p>
+                        <p>Ulaştığınız sonuca adaylara ÖSYM tarafından verilen 100 puanı ve OBP’nizi ekleyin. (OBP hesabı için
+                            diploma puanınızı 0,6 ile çarpın. Örneğin: 55×0,6=33) Bu hesaplamalarla yerleştirme puanınıza
+                            ulaşabilirsiniz.</p>
+                        <p>Bu formüllerde yer alan katsayılar ve oranlar, ÖSYM tarafından belirlenir ve yıllara göre
+                            değişebilir. Formüllerdeki "Net" kavramı, doğru sayınızdan yanlış sayınızın dörtte birini çıkararak
+                            bulabilirsiniz. </p>
+                        <p>Özellikle puan hesaplamaları ve katsayı değişiklikleri için ÖSYM'nin resmî duyurularını takip etmek
+                            önemlidir. </p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

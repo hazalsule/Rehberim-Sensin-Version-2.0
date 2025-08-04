@@ -1,0 +1,270 @@
+*{
+    box-sizing: border-box;
+    margin:0;
+    padding: 0;
+}
+// html{min-width: 1260px; overflow-y: auto;}
+body, html{
+    font-family: 'Montserrat', sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    // overflow-y: auto;
+    // overflow-x: hidden;
+    background-color: $white;
+    // min-width: 1200px;
+}
+ul{margin: 0; padding: 0; list-style: none;}
+a{text-decoration: none;}
+
+@media(max-width: 1200px){
+    html{
+        overflow-x: auto;
+    }
+}
+
+.btn-light{
+    border-radius: 20px;
+    background-color: transparent;
+    border: 1px solid $white;
+    box-shadow: 0px 15px 30px rgba(163, 95, 231, 0.73);
+    color: $white;
+    margin-left: 1rem;
+    padding: 0.6rem 1.5rem;
+    &:hover{
+        background-color: rgba(255, 255, 255, 0.13);
+        border-color: $white;
+        color: $white;
+        box-shadow: none;
+    }
+}
+.btn-light{
+    &:focus-visible, &:active{
+        background-color: rgba(255, 255, 255, 0.13) !important;
+        border-color: $white !important;
+        color: $white !important;
+        box-shadow: none !important;
+    }
+    
+}
+.btn-primary{
+    background-color: $blue;
+    border: 1px solid $blue; 
+    color: $white;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 10px;         
+    padding: 0.6rem 8rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    display: block;
+    box-shadow: 0px 1px 4px $blue;
+    &:hover, &:focus, &:active{
+        background-color: $blue;
+        border: 1px solid $blue; 
+        color: $white;
+    }
+}
+.btn{
+    &.radius{
+        border-radius: 50px;
+        padding: 0.5rem 4rem !important;
+    }
+}
+.btn-secondary{
+    background-color: $purple;
+    border: 1px solid $purple; 
+    color: $white;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 10px;         
+    padding: 0.6rem 8rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    box-shadow: 0px 0px 6px #e9c9f7;
+    color: $white;
+    &:hover, &:focus, &:active, &.disapled, &:focus-visible{
+        background-color: #e9c9f7;
+        border-color:#e9c9f7; 
+        color: $purple;
+        box-shadow: none;
+    }
+}
+.btn-secondary{
+    &:focus-visible, &:active{
+        background-color: #e9c9f7 !important;
+        border-color:#e9c9f7 !important; 
+        box-shadow: none !important;
+    }
+}
+.pagination{
+    margin-bottom: 2.8rem;
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    justify-content: center;
+    .page-numbers{
+        display: flex;
+        padding: 5px;
+    }
+    .page-numbers li, .pagination-item{
+        // display: block;
+        // padding: 10px 7px;
+        width: 28px;
+        height: 28px;
+        line-height: 12px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: #12121e;
+        text-align: center;
+        border: none;
+        background-color: transparent;
+        margin-right: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        &.active {
+            background-color: #e9c9f7;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+    }
+    .pagination-item a{
+        color: #12121e;
+        text-align: center;
+        line-height: 12px;
+    }
+    .pagination-number,
+    .pagination-button{
+        font-size: 1.1rem;
+        background-color: transparent;
+        border: none;
+        margin: 0.25rem 0.25rem;
+        cursor: pointer;
+        width: 0.8rem;
+        height: 0.8rem;
+    }
+   
+
+}
+/* Scroll Start */
+*::-webkit-scrollbar-track
+{
+	-webkit-box-shadow: inset 0 0 6px rgba(65, 63, 63, 0.3);
+	background-color: #F5F5F5;
+}
+*::-webkit-scrollbar
+{
+	width: 3px;
+    height: 3px;
+	background-color: #F5F5F5;
+}
+*::-webkit-scrollbar-thumb
+{
+	background-color: #a4a3a3;
+}
+/* Scroll End */
+
+// input[type=text]{
+//     -webkit-appearance: none;
+//     -moz-appearance: none;
+//     appearance: none;
+// }
+
+/* SVG icon before Start */
+i:before {
+    content:'';
+    position: relative;
+    float: left;
+    margin-right: 1rem;
+    width:1rem;
+    height:1rem;
+    display: block;
+    //mask için
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    background-color:$black; 
+}
+/* SVG icon before End */
+
+/*SVG icon Start */
+$icons: 'analysis', 'analytical', 'be-a-trainer', 'book', 'chevron-left', 'chevron-right', 'circle-check', 'circle-xmark', 'expert', 'eye', 
+'facebook', 'graduate', 'graduation-cap', 'instagram', 'ldquo', 'message', 'note-file', 'paper-plane', 'play', 'rdquo', 'twitter', 'xmark',
+'youtube', 'hamburger-menu', 'list-style', 'phone', 'mail', 'address', 'long-arrow', 'search', 'exclamation', 'circle-exclamation', 'close-eye', 'arrow-right'; 
+@each $icon in $icons {
+    i.#{$icon} {
+        @include icon_mask($icon); // login olunan ve güncel tarayıcı kullanıllan sistemlerde mask(bunu) kullan.
+        //@include icon_bg($icon); //brunsia web gibi explorer tarayıcısında çalışmasını istersek bunu kullan.
+    }
+}
+/*SVG icon End */
+
+/* CUSTOM CONTAINER */ 
+@media (min-width: 1650px){
+    .container-xxl {
+        max-width: 1640px !important;
+    }
+}
+@media (min-width: 1470px){
+    .container-xl{
+        max-width: 1430px;
+        padding: 0 2rem;
+    }
+}
+@media (max-width: 1260px){
+    .col-lg-6{
+        // flex: 0 0 auto;
+        width: 100% !important;
+    }
+    .col-md-12{
+        width: 100%;
+    }
+    .col-md-6{
+        width: 50%;
+    }
+}
+
+//Modal
+@media (min-width: 1200px){
+    .modal-xl {
+        --bs-modal-width: 1440px;
+    }
+}
+@media (min-width: 992px){
+    .modal-lg, .modal-xl {
+        --bs-modal-width: 1440px;
+    }
+}
+@media (min-width: 576px){
+    .modal {
+        --bs-modal-margin: 2.5rem;
+    }
+}
+.container-xxxl{
+    max-width: 1560px;
+}
+.container-xl{
+    max-width: 1430px !important;
+}
+.container-xxl {
+    max-width: 1640px !important;
+}
+.container-md{
+    max-width: 1215px;
+}
+.container-sm{
+    max-width: 700px !important;
+}
+/* CUSTOM CONTAINER */
+
+@media(max-width:992px){
+    body{
+        overflow-x: auto !important;
+    }
+}
+.img-responsive{
+    width:100%;
+    height:100%;
+}
